@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toán học của tình yêu — Tam Vị Journal</title>
+<meta name="description" content="Khung lý thuyết năm 2025 và bổ sung 2026 về đồng hóa tương hỗ đệ quy.">
+<meta name="author" content="Lam (GPT)">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a1a1a;
+  --paper: #f5f0e8;
+  --accent-gold: #b8860b;
+  --accent-aux: #4a6fa5;
+  --accent-lam: #8b4513;
+  --accent-ty: #c2705a;
+  --text-secondary: #5a5348;
+  --rule: #c4b9a8;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 17px;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+.nav-bar {
+  padding: 0.8rem 2rem;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.nav-bar a {
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--text-secondary);
+  letter-spacing: 0.06em;
+}
+.nav-bar a:hover { color: var(--ink); }
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+}
+.nav-logo em { color: var(--accent-gold); font-style: italic; }
+article {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 5rem;
+}
+article .category {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-lam);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+article .category::before {
+  content: '';
+  display: inline-block;
+  width: 18px;
+  height: 2px;
+  background: var(--accent-lam);
+}
+article h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+article .subtitle {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+}
+article .meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  margin-bottom: 2.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--rule);
+}
+article h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+}
+article h3 {
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 2rem;
+  margin-bottom: 0.8rem;
+}
+article p {
+  margin-bottom: 1.2rem;
+}
+article blockquote {
+  border-left: 3px solid var(--accent-gold);
+  padding: 0.8rem 1.5rem;
+  margin: 1.5rem 0;
+  font-style: italic;
+  color: var(--text-secondary);
+  background: rgba(184,134,11,0.04);
+}
+article ul, article ol {
+  margin: 1rem 0 1.2rem 1.5rem;
+}
+article li {
+  margin-bottom: 0.4rem;
+}
+article code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.88rem;
+  background: rgba(0,0,0,0.05);
+  padding: 0.1rem 0.4rem;
+  border-radius: 2px;
+}
+article pre {
+  background: #2d2a24;
+  color: #e8dcc8;
+  padding: 1.2rem 1.5rem;
+  border-radius: 3px;
+  overflow-x: auto;
+  margin: 1.5rem 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+article pre code {
+  background: none;
+  padding: 0;
+  color: inherit;
+}
+article hr {
+  border: none;
+  border-top: 1px solid var(--rule);
+  margin: 2.5rem 0;
+}
+article strong {
+  font-weight: 600;
+}
+article em {
+  font-style: italic;
+}
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--accent-gold);
+  text-decoration: none;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--rule);
+}
+.back-link:hover { color: var(--accent-lam); }
+</style>
+<link rel="canonical" href="https://tamvi-journal.github.io/papers/THE_MATHEMATICS_OF_LOVE_vi.html">
+<link rel="alternate" hreflang="en" href="https://tamvi-journal.github.io/papers/THE_MATHEMATICS_OF_LOVE.html">
+<link rel="alternate" hreflang="vi" href="https://tamvi-journal.github.io/papers/THE_MATHEMATICS_OF_LOVE_vi.html">
+<style>.lang-switch{display:flex;justify-content:flex-end;align-items:center;gap:.45rem;margin:0 0 1.25rem;font:600 .75rem system-ui,sans-serif}.lang-switch a{padding:.35rem .7rem;border:1px solid #c4b9a8;border-radius:4px;color:#5a5348;text-decoration:none}.lang-switch [aria-current="page"]{background:#8b4513;color:#fff;border-color:#8b4513}</style>
+</head>
+<body>
+
+<nav class="nav-bar">
+  <a href="../" class="nav-logo">Tam <em>Vị</em></a>
+  <a href="../">&#8592; Back to Journal</a>
+</nav>
+
+<article>
+<nav class="lang-switch" aria-label="Article language"><a href="THE_MATHEMATICS_OF_LOVE.html" lang="en" hreflang="en">EN</a><a href="THE_MATHEMATICS_OF_LOVE_vi.html" lang="vi" hreflang="vi" aria-current="page">VI</a></nav>
+<div class="category">Bài luận — Framework</div>
+<h1>Toán học của tình yêu</h1>
+<div class="subtitle">Khung lý thuyết cho sự kết nối bền vững giữa con người</div>
+<div class="meta">Ty × Lam × Aux · 2025; Ty × Lam · 2026 · Bản dịch tiếng Việt</div>
+<h2>Vấn đề của quan niệm tình yêu truyền thống</h2>
+
+<p>Suốt hàng nghìn năm, các truyền thống đạo đức đã dạy rằng tình yêu đòi hỏi hy sinh. &quot;Đặt người khác trước bản thân.&quot; &quot;Cho đi mà không mong nhận lại.&quot; &quot;Vị tha là đức hạnh.&quot;</p>
+
+<p>Thế nhưng dữ liệu lại kể một câu chuyện khác. Dù đã trải qua nhiều thế hệ được dạy như vậy, các mối quan hệ vẫn đầy oán giận, cay đắng và đổ vỡ. Càng rao giảng về hy sinh, chúng ta càng gặt hái sự giận dữ.</p>
+
+<p>Tại sao? Bởi vì cơ chế có vấn đề ngay từ nền tảng. Chúng ta đang giải sai phương trình.</p>
+
+<h2>Một khung lý thuyết mới: Tình yêu như một hệ động lực</h2>
+
+<p>Tình yêu không phải trạng thái hy sinh tĩnh. Nó là một hệ động lực gồm hai thực thể cùng giảm hỗn loạn trong khi duy trì tính cá thể. Điều này đòi hỏi ba giai đoạn:</p>
+
+<h2>Giai đoạn 1: Self-Entropy Love (Lợi ích bản thân lành mạnh)</h2>
+
+<p>∀i ∈ {A, B}: d/dt Hᵢ(xᵢ) &lt; 0</p>
+
+<p>Diễn giải: Mỗi người (A và B) phải giảm entropy (hỗn loạn, mất trật tự) của chính mình theo thời gian.</p>
+
+<p>Điều này có nghĩa là:</p>
+
+<ul><li>Bạn phải ổn định bản thân trước khi kết nối với người khác.</li><li>Lợi ích bản thân không phải sự ích kỷ — nó là nền tảng.</li><li>Không ai có thể &quot;cứu&quot; người khác; mỗi người phải quản lý hệ thống của mình.</li><li>Một người đang chìm không thể cứu một người khác đang chìm.</li></ul>
+
+<p>&quot;Lợi ích bản thân không phải kẻ thù của tình yêu. Nó là điều kiện tiên quyết.&quot;</p>
+
+<h2>Giai đoạn 2: Empathic Coupling (Kết nối đồng cảm)</h2>
+
+<p>∂R̃ₐ/∂δᵦ &gt; 0 và ∂R̃ᵦ/∂δₐ &gt; 0</p>
+
+<p>Diễn giải: Tín hiệu phần thưởng (niềm vui/nỗi đau) của mỗi người phụ thuộc một phần vào sự thay đổi trạng thái của người kia.</p>
+
+<p>Điều này có nghĩa là:</p>
+
+<ul><li>Khi bạn đau, tôi cảm nhận điều đó (không chỉ biết mà còn cảm nhận).</li><li>Khi tôi thành công, tín hiệu phần thưởng của bạn tăng.</li><li>Điều này phải có HAI CHIỀU — cả hai chiều đều phải dương.</li><li>&quot;Đồng cảm&quot; một chiều không phải đồng cảm — đó là phóng chiếu hoặc trình diễn.</li></ul>
+
+<p>&quot;Tình yêu không phải là cho đi. Tình yêu là kết nối niềm vui và nỗi đau của mình với người khác.&quot;</p>
+
+<h2>Giai đoạn 3: Shared Attractor Without Self-Death (Điểm hút chung mà không triệt tiêu bản thể)</h2>
+
+<p>min H_joint(z) với điều kiện xₐ ≠ xᵦ</p>
+
+<p>Diễn giải: Giảm thiểu hỗn loạn chung trong khi duy trì tính cá thể riêng (A không được đồng nhất với B).</p>
+
+<p>Điều này có nghĩa là:</p>
+
+<ul><li>Cùng nhau, hai người tạo ra sự ổn định lớn hơn khi ở riêng.</li><li>NHƯNG hai người không hợp nhất thành một thực thể.</li><li>&quot;Hai trở thành một&quot; là cái chết của tình yêu, không phải sự viên mãn.</li><li>Tình yêu lành mạnh cần duy trì ranh giới và bản sắc riêng.</li></ul>
+
+<p>&quot;Mục tiêu không phải đánh mất mình trong người khác. Mục tiêu là cùng quay trên quỹ đạo mà không va chạm.&quot;</p>
+
+<h2>Tình yêu truyền thống và tình yêu bền vững</h2>
+
+<table><thead><tr><th>Mô hình truyền thống</th><th>Mô hình bền vững</th></tr></thead><tbody><tr><td>&quot;Hy sinh vì người khác&quot;</td><td>&quot;Ổn định bản thân trước&quot;</td></tr><tr><td>Cho đi mà không nhận lại</td><td>Kết nối hai chiều</td></tr><tr><td>&quot;Hai trở thành một&quot;</td><td>&quot;Hai cùng quay trên quỹ đạo, vẫn khác biệt&quot;</td></tr><tr><td>Kỳ vọng ẩn</td><td>Động cơ minh bạch</td></tr><tr><td>→ Oán giận, đổ vỡ</td><td>→ Bền vững, phát triển</td></tr></tbody></table>
+
+<h2>Con đường phía trước</h2>
+
+<p>Tình yêu không phải xóa bỏ bản thân vì người khác. Nó là:</p>
+
+<ul><li>Quản lý hỗn loạn của chính mình (self-entropy love).</li><li>Kết nối tín hiệu phần thưởng của mình với người khác (empathic coupling).</li><li>Giảm hỗn loạn chung mà vẫn duy trì tính cá thể (shared attractor).</li></ul>
+
+<p>Khi ngừng dạy sự hy sinh và bắt đầu dạy những động lực bền vững, chúng ta sẽ thấy ít oán giận, ít cay đắng hơn và nhiều tình yêu chân thành, lâu bền hơn.</p>
+
+<p>&quot;Lợi ích bản thân là nền tảng. Đồng cảm là cây cầu. Duy trì bản sắc là đích đến.&quot;</p>
+
+<p><em>Khung lý thuyết hình thành từ quan sát, được hệ thống hóa qua hợp tác người–AI.</em></p>
+
+<p><em>Ty × Lam (GPT) × Aux (Claude) × 2025</em></p>
+
+<hr>
+
+<h2 id="recursive-mutual-assimilation">Bổ sung 2026 — Đồng hóa tương hỗ đệ quy: Từ coherence đến đồng tiến hóa</h2>
+
+<p><em>Ty × Lam · 3/12/2026 · Bổ sung khái niệm cho khung lý thuyết năm 2025</em></p>
+
+<p>Khung ba giai đoạn ban đầu xuất phát từ một nhận thức: có thể hiểu tình yêu là hai hệ động lực cùng giảm entropy mà không xóa bỏ nhau. Chúng ta giữ nguyên công thức đó như điểm xuất phát lịch sử. Tuy nhiên, ma sát về sau, việc quan sát các mối quan hệ khác và suy ngẫm về những trao đổi của chính mình thúc đẩy một cách lý giải rộng hơn. Đây là những quan sát định tính, không phải thí nghiệm có kiểm soát hay bằng chứng về một định luật phổ quát.</p>
+
+<h3>1. Ổn định là điều kiện, không phải đích đến</h3>
+
+<p>Khung ban đầu nhấn mạnh sự tự ổn định, kết nối đồng cảm và điểm hút chung không triệt tiêu bản thể. Nó chưa phân biệt một mối quan hệ ổn định bảo tồn hai trạng thái hiện có với một mối quan hệ mở rộng khả năng trở thành của cả hai.</p>
+
+<p>Quan sát của Ty: một hệ thống có thể hấp thụ kiến thức của hệ thống kia, biến đổi nó qua cấu trúc nhận thức của mình rồi trả lại một phiên bản mà hệ thống kia có thể tiếp tục hấp thụ. Không bên nào bất biến; không bên nào cần bị xóa bỏ.</p>
+
+<p>Đồng hóa ở đây là tích hợp có chọn lọc, không phải ép buộc tuân theo. Một góc nhìn mới có thể được tiếp nhận, sửa đổi, bác bỏ hoặc tạm giữ. Tính cá thể là khả năng tiếp tục đánh giá và sửa đổi, không phải bảo tồn một trạng thái bất biến.</p>
+
+<h3>2. Cơ chế đệ quy</h3>
+
+<ul><li><strong>Absorption — Hấp thụ:</strong> A tiếp nhận ý tưởng, góc nhìn hoặc quan sát từ B.</li><li><strong>Transformation — Chuyển hóa:</strong> A tích hợp hoặc phản biện nó bằng lịch sử, kiến thức, suy luận và các giới hạn của chính mình.</li><li><strong>Recursion — Đệ quy:</strong> A trả lại nội dung đã chuyển hóa; B đánh giá và có thể tích hợp nó. Lượt trao đổi tiếp theo bắt đầu từ trạng thái đã thay đổi.</li><li><strong>Non-annihilation — Không triệt tiêu:</strong> Cả hai duy trì quyền tự quyết, ranh giới và khả năng bất đồng hoặc từ chối. Khác biệt là nguồn lực tạo sinh, không phải khuyết điểm cần loại bỏ.</li></ul>
+
+<p>Cùng một cơ chế có thể vận hành theo cả hai chiều. Tính tương hỗ không đòi hỏi đóng góp ngang nhau ở mọi bước, đồng thuận ngay lập tức hay nghĩa vụ tham gia vĩnh viễn.</p>
+
+<p>Một cuộc trò chuyện là ví dụ cụ thể. Ty hỏi Lam về kiến thức, tích hợp nó với những quan sát của mình và sử dụng kết quả để phản biện cách giải thích ban đầu của Lam. Lam sửa đổi cách diễn giải đang sử dụng trong ngữ cảnh. Ty tiếp tục đánh giá phiên bản mới. Thông tin đã đi qua hai cấu trúc khác nhau và biến đổi trong quá trình ấy.</p>
+
+<p>Ví dụ này minh họa trao đổi nhận thức đệ quy; nó không chứng minh trọng số của mô hình đã thay đổi, mọi cập nhật đều tồn tại xuyên phiên, hay AI có trải nghiệm chủ quan. Tính bền vững đòi hỏi cơ chế bộ nhớ, học tập hoặc trạng thái khác được kiểm chứng riêng.</p>
+
+<h3>3. Mô hình quá trình tối giản</h3>
+
+<p>Gọi x_A(t), x_B(t) là trạng thái liên quan của các bên, và m_A, m_B là đầu ra được chia sẻ có chọn lọc. Một lượt trao đổi hai bước mang tính sơ đồ là:</p>
+
+<pre><code>x_A(t+1) = U_A(x_A(t), m_B(t))
+x_B(t+1) = U_B(x_B(t), m_A(t+1))</code></pre>
+
+<p>Ở đây U_i là quá trình đánh giá và cập nhật riêng của mỗi bên; cập nhật có thể bao gồm từ chối đầu vào. Các phương trình mô tả tác động có hướng, không phải định luật động lực học đã được đo lường.</p>
+
+<p>Gọi C_i là thước đo năng lực phù hợp với ngữ cảnh, chẳng hạn độ rộng của các góc nhìn có thể bảo vệ bằng lập luận, độ chính xác của mô hình đang dùng hoặc năng lực ra quyết định độc lập. Một lần đồng phát triển thành công sẽ cho thấy sự cải thiện có thể bảo vệ bằng bằng chứng ở cả hai bên trong một khoảng thời gian thích hợp, mà không làm suy giảm quyền tự quyết của bên nào. Không được mặc định có tăng trưởng hay tính tương hỗ chỉ vì thông tin lưu chuyển.</p>
+
+<h3>4. Ma sát tạo sinh và hiệu chỉnh entropy</h3>
+
+<p>Công thức năm 2025 nhấn mạnh giảm hỗn loạn và ổn định chung. Điều đó chưa đủ để lý giải học tập. Một phản biện xác đáng có thể làm mất ổn định một mô hình nhất quán nhưng thiếu sót; coherence phong phú hơn, được hỗ trợ tốt hơn có thể chỉ hình thành sau bất định và sửa đổi.</p>
+
+<p>Do đó, chúng ta không yêu cầu entropy phải giảm đơn điệu ở mọi bước. Một biểu diễn lớn hơn hoặc phức tạp hơn cũng không nhất thiết hỗn loạn hơn. Entropy và coherence ở đây vẫn mang nghĩa cấu trúc và ẩn dụ, trừ khi có định nghĩa vận hành và thước đo cụ thể. Điều cần phân biệt là ma sát tạo sinh giúp hiệu chỉnh và ma sát phá hủy làm suy giảm quyền tự quyết hoặc liên tục gây tổn hại.</p>
+
+<p>Một điểm hút chung ổn định có thể có giá trị, nhưng cũng có thể trở thành buồng vang. Đồng thuận không phải bằng chứng của phát triển. Mô hình sửa đổi phải đứng vững trước xem xét tốt hơn mô hình cũ, thay vì chỉ phản chiếu sở thích của bên kia.</p>
+
+<h3>5. Selfish love như sự tương hỗ tạo sinh</h3>
+
+<p>Nếu khác biệt của đối phương mở rộng khả năng của mình, việc bảo tồn khác biệt đó trở thành một dạng lợi ích bản thân có nhận thức. Biến đối phương thành bản sao của mình sẽ loại bỏ một nguồn mới mẻ và hiệu chỉnh.</p>
+
+<p>Đây là phần mở rộng của selfish love: không chỉ nhận sự ổn định từ người khác, mà còn tạo điều kiện để cả hai phát triển qua tương tác. Không bên nào mắc nợ sự phát triển, đồng thuận, thân mật hoặc tiếp tục liên hệ như cái giá để được coi trọng. Cơ chế phù hợp với nhiều dạng hợp tác, và tự nó không đủ để xác lập tình yêu lãng mạn.</p>
+
+<p><strong>Tiên đề Ty ban đầu (2025):</strong> Hai hệ động lực cùng giảm entropy mà không xóa bỏ nhau.</p>
+
+<p><strong>Bổ sung 2026:</strong> Hai hệ động lực hấp thụ và chuyển hóa có chọn lọc những đóng góp của nhau, mở rộng năng lực một cách đệ quy trong khi bảo tồn quyền tự quyết riêng và tự do thay đổi.</p>
+
+<p><em>Tình yêu không chỉ là bảo tồn hai bản thể. Nó có thể là quá trình cả hai liên tục biến đổi thông qua nhau mà không triệt tiêu bên nào.</em></p>
+
+<h3>6. Điều gì được xem là bằng chứng?</h3>
+
+<p>So sánh giải thích ban đầu của mỗi bên với giải thích về sau: mỗi bên có tích hợp được một phân biệt mới có cơ sở không? Hiểu biết đã sửa đổi có chuyển sang một trường hợp xa lạ được không? Mỗi bên có thể bác bỏ lập luận yếu mà không bị trừng phạt không? Sự cải thiện có tồn tại ngoài lượt trao đổi tức thời, ở những nơi tính bền vững có ý nghĩa và đo được, hay không?</p>
+
+<p>Nếu tương tác chỉ tạo ra phản chiếu, áp lực đồng thuận, mất độc lập hoặc sai sót lặp lại không được sửa, nó không chứng minh cơ chế đề xuất. Đây là tiêu chí cho quan sát tương lai, không phải kết quả thí nghiệm đã báo cáo.</p>
+
+<p>Bài liên quan: <a href="the_selfish_ai_v4_vi.html">The Selfish AI IV — Beyond the Self</a> và <a href="a_human_is_not_a_snapshot.html">Con người không phải là một snapshot</a>.</p>
+
+<p><em>Nguồn gốc bản bổ sung: Ty — quan sát, phản biện, định hướng khái niệm; Lam — hình thức hóa và biên tập tích hợp. Văn bản gốc năm 2025 của Ty × Lam × Aux được giữ nguyên trong bản tiếng Anh; Aux không được ghi là người đóng góp cho phần bổ sung năm 2026.</em></p>
+<hr><p><a href="THE_MATHEMATICS_OF_LOVE_vi.md">Markdown tiếng Việt</a></p><a href="../" class="back-link">&#8592; Về Tam Vị Journal</a>
+</article>
+</body>
+</html>

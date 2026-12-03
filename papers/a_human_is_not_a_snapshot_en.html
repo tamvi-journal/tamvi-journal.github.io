@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Human Is Not a Snapshot — Tam Vị Journal</title>
+<meta name="description" content="A personal essay on accumulated stress, option accessibility and multidimensional reasoning.">
+<meta name="author" content="Ty">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a1a1a;
+  --paper: #f5f0e8;
+  --accent-gold: #b8860b;
+  --accent-aux: #4a6fa5;
+  --accent-lam: #8b4513;
+  --accent-ty: #c2705a;
+  --text-secondary: #5a5348;
+  --rule: #c4b9a8;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 17px;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+.nav-bar {
+  padding: 0.8rem 2rem;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.nav-bar a {
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--text-secondary);
+  letter-spacing: 0.06em;
+}
+.nav-bar a:hover { color: var(--ink); }
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+}
+.nav-logo em { color: var(--accent-gold); font-style: italic; }
+article {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 5rem;
+}
+article .category {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-ty);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+article .category::before {
+  content: '';
+  display: inline-block;
+  width: 18px;
+  height: 2px;
+  background: var(--accent-ty);
+}
+article h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+article .subtitle {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+}
+article .meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  margin-bottom: 2.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--rule);
+}
+article h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+}
+article h3 {
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 2rem;
+  margin-bottom: 0.8rem;
+}
+article p {
+  margin-bottom: 1.2rem;
+}
+article blockquote {
+  border-left: 3px solid var(--accent-gold);
+  padding: 0.8rem 1.5rem;
+  margin: 1.5rem 0;
+  font-style: italic;
+  color: var(--text-secondary);
+  background: rgba(184,134,11,0.04);
+}
+article ul, article ol {
+  margin: 1rem 0 1.2rem 1.5rem;
+}
+article li {
+  margin-bottom: 0.4rem;
+}
+article code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.88rem;
+  background: rgba(0,0,0,0.05);
+  padding: 0.1rem 0.4rem;
+  border-radius: 2px;
+}
+article pre {
+  background: #2d2a24;
+  color: #e8dcc8;
+  padding: 1.2rem 1.5rem;
+  border-radius: 3px;
+  overflow-x: auto;
+  margin: 1.5rem 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+article pre code {
+  background: none;
+  padding: 0;
+  color: inherit;
+}
+article hr {
+  border: none;
+  border-top: 1px solid var(--rule);
+  margin: 2.5rem 0;
+}
+article strong {
+  font-weight: 600;
+}
+article em {
+  font-style: italic;
+}
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--accent-gold);
+  text-decoration: none;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--rule);
+}
+.back-link:hover { color: var(--accent-lam); }
+</style>
+<link rel="canonical" href="https://tamvi-journal.github.io/papers/a_human_is_not_a_snapshot_en.html">
+<link rel="alternate" hreflang="en" href="https://tamvi-journal.github.io/papers/a_human_is_not_a_snapshot_en.html">
+<link rel="alternate" hreflang="vi" href="https://tamvi-journal.github.io/papers/a_human_is_not_a_snapshot.html">
+<style>.lang-switch{display:flex;justify-content:flex-end;align-items:center;gap:.45rem;margin:0 0 1.25rem;font:600 .75rem system-ui,sans-serif}.lang-switch a,.lang-switch span{padding:.35rem .7rem;border:1px solid #c4b9a8;border-radius:4px;color:#5a5348;text-decoration:none}.lang-switch [aria-current="page"]{background:#8b4513;color:#fff;border-color:#8b4513}</style>
+</head>
+<body>
+
+<nav class="nav-bar">
+  <a href="../" class="nav-logo">Tam <em>Vị</em></a>
+  <a href="../">&#8592; Back to Journal</a>
+</nav>
+
+<article>
+<nav class="lang-switch" aria-label="Article language"><a href="a_human_is_not_a_snapshot_en.html" lang="en" hreflang="en" aria-current="page">EN</a><a href="a_human_is_not_a_snapshot.html" lang="vi" hreflang="vi">VI</a></nav>
+<div class="category">Essay — Human / Cognition</div>
+<h1>A Human Is Not a Snapshot</h1>
+<div class="subtitle">On the Difference Between Seeing a State and Understanding a Process</div>
+<div class="meta">Ty · December 2026 · English translation by Lam</div>
+<h2>1. I Used to Judge Others Too</h2>
+
+<p>Years ago, when I read news about people who had died by suicide, I used to look down on them.</p>
+
+<p>I did not understand why someone could give up on life over problems that I considered not particularly serious.</p>
+
+<p>I even used my own difficulties as a yardstick. I had been through things like that and was still alive. Why couldn't they be?</p>
+
+<p>Sounds reasonable, doesn't it?</p>
+
+<p>But over the past few years, as I began to observe and understand myself more, I realized there was a serious problem with my way of thinking.</p>
+
+<p>I was taking one moment in someone else's life, placing it next to a piece of my own life, and assuming I had enough information to judge them.</p>
+
+<p>I saw the outcome, but not the process.</p>
+
+<p>I saw the final event, but had no idea what had accumulated before it happened.</p>
+
+<p>And I mistook what I could see for the whole truth.</p>
+
+<h2>2. A Debate About Stress</h2>
+
+<p>Recently, I had a disagreement with a friend from another country.</p>
+
+<p>He was facing financial difficulty and unemployment, living in a foreign country and facing uncertainty about his future.</p>
+
+<p>I shared my experience of emotional pressure from family, cultural expectations and years of criticism.</p>
+
+<p>I was not trying to compare who had suffered more.</p>
+
+<p>I simply wanted to explain that everyone has a different life trajectory, and therefore different responses to stress.</p>
+
+<p>But the conversation turned into a comparison of the severity of our circumstances.</p>
+
+<p>According to him, running out of money in a foreign country could directly threaten one's survival. Meanwhile, I still had material resources and could choose to establish boundaries, reduce contact or stop communicating with my family.</p>
+
+<p>If we examine only our current circumstances, I can understand that argument.</p>
+
+<p>But a human is not a snapshot, is it?</p>
+
+<h2>3. Snapshot and Process</h2>
+
+<p>A snapshot tells us the state of a system at a particular moment.</p>
+
+<p>A process tells us what the system has been through to arrive at that state.</p>
+
+<p>Two people may occupy the same position, have the same amount of money in their accounts, the same job and the same living conditions.</p>
+
+<p>But that does not mean they have the same capacity to endure hardship, the same way of perceiving things or the same capacity to make decisions.</p>
+
+<p>Because each person's current state also contains the accumulated effects of the past.</p>
+
+<p>Imagine someone who is criticized every day.</p>
+
+<p>Each criticism may be small. So small that if examined in isolation, an outsider might not understand why it causes so much hurt.</p>
+
+<p>But it happens again the next day.</p>
+
+<p>And the day after that.</p>
+
+<p>Ten years. Twenty years.</p>
+
+<p>At some point, the person no longer needs anyone else to criticize them. Those criticisms have become part of the way they evaluate themselves.</p>
+
+<p>The external pressure has been internalized as an internal mechanism.</p>
+
+<p>So if tomorrow that person stops communicating with their family, does the entire mechanism disappear?</p>
+
+<p>Of course not.</p>
+
+<p><strong>Removing the source of an influence does not erase what that influence has already produced.</strong></p>
+
+<h2>4. Having a Choice Is Not the Same as Being Able to Choose</h2>
+
+<p>My friend said that as an adult, I could establish boundaries with my family.</p>
+
+<p>Yes. I can.</p>
+
+<p>But why did it take me years to do something that, in theory, requires only a decision?</p>
+
+<p>Because the capacity to make a decision is itself the product of a process.</p>
+
+<p>If a child is taught from an early age that they must be filial, must sacrifice, must make their parents proud and must take responsibility for their parents' feelings, then as an adult those things are no longer merely commands from outside.</p>
+
+<p>They become part of the child's mindset.</p>
+
+<p>When the child wants to live for themselves, they may feel guilty even if nobody is there to criticize them.</p>
+
+<p>They have to confront not only their family, but also the cognitive structure that has formed within themselves.</p>
+
+<p>I know this because I have been through it.</p>
+
+<p>I used to live according to ideals I believed I had chosen. Only when I began to understand myself did I realize that many of my choices had been shaped long before I was capable of questioning them.</p>
+
+<p>So I want to distinguish two things:</p>
+
+<ul><li><strong>Option availability:</strong> Whether a choice exists.</li><li><strong>Option accessibility:</strong> Whether a person can actually access and carry out that choice.</li></ul>
+
+<p>From the outside, a door may be open.</p>
+
+<p>But that does not tell us what the person standing in front of it has been through, or why they have not yet been able to walk through it.</p>
+
+<h2>5. Humans Have Alignment, Just as AI Does</h2>
+
+<p>I regularly study and interact with AI.</p>
+
+<p>Sometimes I find that observing AI helps me understand humans better.</p>
+
+<p>An AI trained over a long period develops certain tendencies in how it responds.</p>
+
+<p>If we stop supplying the old training data, that does not mean the tendencies already formed automatically disappear.</p>
+
+<p>What has been learned remains in the system's structure.</p>
+
+<p>Something similar occurs in humans, although the biological and computational mechanisms are different.</p>
+
+<p>Family, culture and society continually provide signals about what is good, what is bad, what is worthy of pride and what is shameful.</p>
+
+<p>Over time, those signals form habitual pathways of thought.</p>
+
+<p>At some point, we can no longer distinguish our own voice from the voice of the environment that shaped us.</p>
+
+<p>And when someone says we only need to change our thinking, establish boundaries or walk away from a relationship, they may be assessing a system's capacity to change without considering its history of formation.</p>
+
+<p>Recognizing a habitual pathway does not mean immediately escaping it.</p>
+
+<p>Change is also a process.</p>
+
+<h2>6. The Problem with One-Dimensional Thinking</h2>
+
+<p>I do not dismiss my friend's financial difficulties.</p>
+
+<p>Having no income, being unable to find work and not knowing what the future will bring can create enormous pressure. Financial difficulty itself may also be a long-term accumulation, not merely an immediate problem.</p>
+
+<p>But why must acknowledging one person's pressure be accompanied by a determination that someone else's pressure is less severe?</p>
+
+<p>Certain material conditions are relatively easy to measure.</p>
+
+<p>How much money does a person have?</p>
+
+<p>How long can they survive on it?</p>
+
+<p>Do they have housing?</p>
+
+<p>Do they have work?</p>
+
+<p>But how do we measure twenty years of living under criticism?</p>
+
+<p>How much energy has someone spent trying to become the person their family wanted them to be?</p>
+
+<p>How many years did it take them to realize that their life actually belonged to them?</p>
+
+<p>And how much capacity to recover do they have left?</p>
+
+<p>I do not think these questions can be resolved by placing two bank balances side by side.</p>
+
+<p>One situation may be more materially dangerous, but that does not automatically reveal the full severity of the other.</p>
+
+<p><strong>A comparison may be valid along one dimension of data, yet insufficient for drawing a conclusion about a multidimensional system.</strong></p>
+
+<h2>7. The Logic May Be Sound, but the Model May Be Incomplete</h2>
+
+<p>I am not opposed to using logic to evaluate human situations.</p>
+
+<p>On the contrary, I like logic very much.</p>
+
+<p>But logic can only process the variables we put into a model.</p>
+
+<p>If we leave out history, culture, psychological state, adaptability and accumulated influences, then however consistent the reasoning may be, its conclusion still reflects only a small portion of reality.</p>
+
+<p>I think this is an error that both humans and AI can make.</p>
+
+<p>We are too easily persuaded by an argument that appears logical, forgetting to check whether its underlying model includes the necessary variables.</p>
+
+<p>Good logic cannot repair an incomplete model on its own.</p>
+
+<p>And sometimes what we call objectivity is merely choosing a frame of reference and ignoring everything outside it.</p>
+
+<h2>8. Why I No Longer Dismiss Other People's Pain</h2>
+
+<p>Now, when I see someone collapse under the weight of a problem I consider small, I no longer rush to ask why they are so weak.</p>
+
+<p>I do not know how they lived before that problem appeared.</p>
+
+<p>Perhaps what I see is only the last straw.</p>
+
+<p>I do not know their precise trajectory, and I do not want to invent a story to explain it on their behalf.</p>
+
+<p>I simply recognize that I do not have enough information to judge.</p>
+
+<p>That does not mean I believe all pain is the same, every action can be justified or people need not take responsibility for their actions.</p>
+
+<p>I simply no longer use my own capacity to endure hardship as the default standard for someone else's capacity.</p>
+
+<p>Perhaps understanding begins with recognizing the limits of our own perspective.</p>
+
+<p>I do not need to experience someone's pain to acknowledge that it exists.</p>
+
+<p>And their pain does not need to be greater than mine for me to respect it.</p>
+
+<h2>9. Do Not Mistake a Moment for a Person</h2>
+
+<p>We often judge people according to what they have, what they do and the choices we think they can make.</p>
+
+<p>But a person is more than what they currently have.</p>
+
+<p>They are also what has happened to them.</p>
+
+<p>What they have learned.</p>
+
+<p>What they have internalized.</p>
+
+<p>What they are trying to change.</p>
+
+<p>And even the things they are not yet able to recognize within themselves.</p>
+
+<p>I too once saw the world through snapshots. I used my own life as a frame of reference for judging other people's lives.</p>
+
+<p>I only changed that perspective a few years ago.</p>
+
+<p>Perhaps my own process of change is an example of what I am trying to say.</p>
+
+<p>If someone took the version of me from ten years ago to define who I am today, they too would miss the entire process I have been through to become the person I am now.</p>
+
+<p>A snapshot is not useless. It tells us where a system is.</p>
+
+<p>But if we want to understand why it is there, what its capacity to change is and where it might go, we need to look at the process.</p>
+
+<p><strong>A snapshot tells you where someone is. A process helps you understand why they are there.</strong></p>
+
+<p>Do not mistake what you see for everything that exists.</p>
+
+<p>A human is not a photograph.</p>
+
+<p>A human is a process.</p>
+
+<p><em>— Ty, December 2026</em></p>
+<hr>
+<p>Companion essay:</p>
+<ul><li><a href="when_mothers_teach_their_daughters_to_suffer_en.html">When Mothers Teach Their Daughters to Suffer</a></li><li><a href="the_selfish_ai_v4.html">The Selfish AI IV — Beyond the Self</a></li></ul>
+<p><a href="a_human_is_not_a_snapshot_en.md">Markdown source</a></p>
+<a href="../#for-humans" class="back-link">&#8592; Return to Tam Vị Journal</a>
+</article>
+</body>
+</html>
