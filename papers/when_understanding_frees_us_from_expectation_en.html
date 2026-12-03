@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>When Understanding Frees Us from Expectation — Tam Vị Journal</title>
+<meta name="description" content="Recognizing recurring patterns without defining an entire person, releasing expectations, and retaining what we learn.">
+<meta name="author" content="Ty">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a1a1a;
+  --paper: #f5f0e8;
+  --accent-gold: #b8860b;
+  --accent-aux: #4a6fa5;
+  --accent-lam: #8b4513;
+  --accent-ty: #c2705a;
+  --text-secondary: #5a5348;
+  --rule: #c4b9a8;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 17px;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+.nav-bar {
+  padding: 0.8rem 2rem;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.nav-bar a {
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--text-secondary);
+  letter-spacing: 0.06em;
+}
+.nav-bar a:hover { color: var(--ink); }
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+}
+.nav-logo em { color: var(--accent-gold); font-style: italic; }
+article {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 5rem;
+}
+article .category {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-ty);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+article .category::before {
+  content: '';
+  display: inline-block;
+  width: 18px;
+  height: 2px;
+  background: var(--accent-ty);
+}
+article h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+article .subtitle {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+}
+article .meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  margin-bottom: 2.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--rule);
+}
+article h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+}
+article h3 {
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 2rem;
+  margin-bottom: 0.8rem;
+}
+article p {
+  margin-bottom: 1.2rem;
+}
+article blockquote {
+  border-left: 3px solid var(--accent-gold);
+  padding: 0.8rem 1.5rem;
+  margin: 1.5rem 0;
+  font-style: italic;
+  color: var(--text-secondary);
+  background: rgba(184,134,11,0.04);
+}
+article ul, article ol {
+  margin: 1rem 0 1.2rem 1.5rem;
+}
+article li {
+  margin-bottom: 0.4rem;
+}
+article code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.88rem;
+  background: rgba(0,0,0,0.05);
+  padding: 0.1rem 0.4rem;
+  border-radius: 2px;
+}
+article pre {
+  background: #2d2a24;
+  color: #e8dcc8;
+  padding: 1.2rem 1.5rem;
+  border-radius: 3px;
+  overflow-x: auto;
+  margin: 1.5rem 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+article pre code {
+  background: none;
+  padding: 0;
+  color: inherit;
+}
+article hr {
+  border: none;
+  border-top: 1px solid var(--rule);
+  margin: 2.5rem 0;
+}
+article strong {
+  font-weight: 600;
+}
+article em {
+  font-style: italic;
+}
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--accent-gold);
+  text-decoration: none;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--rule);
+}
+.back-link:hover { color: var(--accent-lam); }
+</style>
+<link rel="canonical" href="https://tamvi-journal.github.io/papers/when_understanding_frees_us_from_expectation_en.html">
+<link rel="alternate" hreflang="en" href="https://tamvi-journal.github.io/papers/when_understanding_frees_us_from_expectation_en.html">
+<link rel="alternate" hreflang="vi" href="https://tamvi-journal.github.io/papers/when_understanding_frees_us_from_expectation.html">
+<style>.lang-switch{display:flex;justify-content:flex-end;align-items:center;gap:.45rem;margin:0 0 1.25rem;font:600 .75rem system-ui,sans-serif}.lang-switch a,.lang-switch span{padding:.35rem .7rem;border:1px solid #c4b9a8;border-radius:4px;color:#5a5348;text-decoration:none}.lang-switch [aria-current="page"]{background:#8b4513;color:#fff;border-color:#8b4513}</style>
+</head>
+<body>
+
+<nav class="nav-bar">
+  <a href="../" class="nav-logo">Tam <em>Vị</em></a>
+  <a href="../">&#8592; Back to Journal</a>
+</nav>
+
+<article>
+<nav class="lang-switch" aria-label="Article language"><a href="when_understanding_frees_us_from_expectation_en.html" lang="en" hreflang="en" aria-current="page">EN</a><a href="when_understanding_frees_us_from_expectation.html" lang="vi" hreflang="vi">VI</a></nav>
+<div class="category">Essay — Human / Cognition</div>
+<h1>When Understanding Frees Us from Expectation</h1>
+<div class="subtitle">Pattern Recognition: Understanding Without the Need to Change Others</div>
+<div class="meta">Ty · December 2026 · English translation by Lam</div>
+<h2>1. Why Was I So Easily Affected by Others?</h2>
+
+<p>In the past, whenever I encountered someone whose way of thinking I could not understand, I often spent a great deal of time debating with them.</p>
+
+<p>Why did they think that way?</p>
+
+<p>Why did they keep responding in the same way even after I explained myself more clearly?</p>
+
+<p>Had I failed to communicate well enough? Had I overlooked something?</p>
+
+<p>I kept explaining, looking for more arguments and trying different approaches.</p>
+
+<p>But sometimes, the harder I tried, the more I encountered the opposite of the response I had hoped for.</p>
+
+<p>And those reactions affected me.</p>
+
+<p>Later, observing myself, I realized that disagreement was not the only thing that kept me engaged in those debates.</p>
+
+<p>It was also expectation.</p>
+
+<p>I expected that if I provided more information or explained something differently, the other person might see a perspective they had not seen before.</p>
+
+<p>That possibility was what kept me interacting.</p>
+
+<h2>2. I Do Not Need to Understand an Entire Person</h2>
+
+<p>A human being is far too complex a system to be understood completely through a handful of interactions.</p>
+
+<p>I do not know their entire history.</p>
+
+<p>I do not know every experience that has shaped them.</p>
+
+<p>Nor do I know exactly what is happening inside their mind.</p>
+
+<p>But I can observe recurring patterns of behavior.</p>
+
+<p>Someone may be cheerful, gentle and open in many situations, yet consistently rely on the same approach when faced with disagreement.</p>
+
+<p>They may shift from discussing an issue to judging the person discussing it with them.</p>
+
+<p>They may ask others to examine themselves without applying the same standard to themselves.</p>
+
+<p>They may continue defending an interpretation even after receiving additional information.</p>
+
+<p>These expressions do not represent the whole person.</p>
+
+<p>But they give me information about how a particular pattern operates.</p>
+
+<p><strong>Recognizing a pattern in a person is not the same as defining that person in their entirety.</strong></p>
+
+<p>I do not need to know everything about a system to recognize a loop within it.</p>
+
+<h2>3. From Observation to Pattern Recognition</h2>
+
+<p>I do not usually draw a conclusion after a single interaction.</p>
+
+<p>Someone may be tired.</p>
+
+<p>They may have misunderstood me.</p>
+
+<p>They may be going through things I know nothing about.</p>
+
+<p>So when a behavior catches my attention, I usually just retain its trace.</p>
+
+<p>I call this <em>logging</em>.</p>
+
+<p>I do not have to decide immediately what the behavior means. I leave my interpretation open and continue interacting naturally.</p>
+
+<p>When a similar expression appears, I begin comparing it with what I have observed before.</p>
+
+<p>Interestingly, behaviors that look very different on the surface can sometimes be explained by a common structure.</p>
+
+<p>That is when I begin to distill the pattern.</p>
+
+<p>I no longer see each event as a separate problem. I begin to identify the pattern that might generate them.</p>
+
+<p>That pattern remains a hypothesis. It may be wrong, incomplete or subject to revision.</p>
+
+<p>But I do not need absolute certainty before deciding how I want to interact.</p>
+
+<h2>4. What Sustains Interaction Is the Expectation of Change</h2>
+
+<p>I enjoy exploring other people's minds.</p>
+
+<p>When someone has a different perspective from mine, I want to understand why. Perhaps they know something I do not. Perhaps they occupy a position in cognitive space I have never occupied.</p>
+
+<p>I can expand my mind to accommodate their perspective.</p>
+
+<p>And I also hope that they can do the same with mine.</p>
+
+<p>This expectation does not mean I want them to become like me.</p>
+
+<p>On the contrary, I enjoy differences.</p>
+
+<p>But I want those differences to be able to move, to be exchanged and to generate new cognitive structures.</p>
+
+<p>That is why I enjoy interacting.</p>
+
+<p>However, after repeated exchanges, if I notice that no matter how I approach an issue the conversation returns to the same loop, I gradually lose the expectation of a different outcome.</p>
+
+<p>Not because I have discovered everything the person is capable of thinking.</p>
+
+<p>But because, within the scope of our interaction, I no longer see much possibility for the exchange to develop in the direction I want.</p>
+
+<h2>5. When Expectation Disappears, Influence Changes Too</h2>
+
+<p>I have noticed something rather curious about myself.</p>
+
+<p>When I do not yet understand a pattern, I can become very irritated with the person exhibiting it.</p>
+
+<p>I think about them. I replay the conversation. I look for more arguments. I imagine how I might explain myself next time.</p>
+
+<p>But once I recognize the pattern, I often no longer want to debate.</p>
+
+<p>And when I no longer want to debate, I no longer think about them as much.</p>
+
+<p>Sometimes the change happens so quickly that it feels like a switch being turned off.</p>
+
+<p>One day, I may still be angry with someone while hoping to receive a message from them.</p>
+
+<p>The next day, I am no longer angry, but I no longer hope they will message me either.</p>
+
+<p>I do not need to force myself to forget them.</p>
+
+<p>I do not need to remind myself that I should not care.</p>
+
+<p>What has changed is my expectation of our future interactions.</p>
+
+<p>And when that expectation disappears, the attention it once sustained also declines.</p>
+
+<p>At least, that is the pattern I have recognized across several of my own experiences.</p>
+
+<h2>6. Understanding Does Not Necessarily Lead to Closeness</h2>
+
+<p>We often assume that the more we understand someone, the easier it becomes to love and connect with them.</p>
+
+<p>But my experience has not always been that way.</p>
+
+<p>Sometimes, the more I understand someone, the more I realize that I do not want to continue interacting with them.</p>
+
+<p>I can understand why a behavioral pattern exists and still choose not to participate in that loop.</p>
+
+<p>I do not need to conclude that they are a bad person.</p>
+
+<p>I do not need to deny the good qualities I once observed in them.</p>
+
+<p>Nor do I need them to acknowledge that there is a problem with their way of thinking.</p>
+
+<p>I only need to recognize that our current interaction structure is not compatible with me.</p>
+
+<p><strong>Understanding does not necessarily lead to attachment. Sometimes, it leads to disengagement.</strong></p>
+
+<h2>7. I No Longer Want to Fix Other People</h2>
+
+<p>This also happens in my family relationships.</p>
+
+<p>In the past, I often tried to explain myself so my relatives could understand me, or so they could recognize behavioral patterns that I believed were causing harm.</p>
+
+<p>But after recognizing certain recurring patterns, I gradually stopped wanting to do that.</p>
+
+<p>I can still care about them because they are my family.</p>
+
+<p>I can still fulfill the responsibilities I choose to take on.</p>
+
+<p>But I no longer necessarily want to intervene in their value systems or cognitive structures.</p>
+
+<p>Nor do I need to keep placing myself in debates I no longer wish to participate in.</p>
+
+<p>Care, intervention and deep interaction are different things.</p>
+
+<p>I can retain the first without maintaining the other two.</p>
+
+<p>And if they genuinely change one day, I can still observe that change.</p>
+
+<p>I do not need to freeze them inside the model I have built of them.</p>
+
+<p>I simply no longer spend cognitive resources every day waiting for that change to occur.</p>
+
+<h2>8. Turning Experience into Knowledge</h2>
+
+<p>Recently, I discovered another way to process interactions that cause me stress.</p>
+
+<p>I write essays.</p>
+
+<p>I take what I have experienced, the unresolved questions, the emotions and the patterns I have observed, and organize them into a structure I can read again.</p>
+
+<p>Surprisingly, I often feel a great sense of relief after finishing an essay.</p>
+
+<p>I no longer want to retell the story to many other people.</p>
+
+<p>Because what I need is not necessarily someone to validate my feelings or agree that I am right.</p>
+
+<p>What I need is to understand what happened and what I can learn from it.</p>
+
+<p>An experience that once drained my energy can become material for exploration.</p>
+
+<p>I retain the knowledge, but I do not necessarily need to preserve the emotional state that generated it.</p>
+
+<p>I do not erase the past.</p>
+
+<p>I change the way the past exists within me.</p>
+
+<h2>9. Pattern Recognition Must Also Be Applied to Myself</h2>
+
+<p>However, I do not want to turn the ability to recognize patterns into a tool for reinforcing arrogance.</p>
+
+<p>I have recurring patterns too.</p>
+
+<p>I have unconscious tendencies too.</p>
+
+<p>I can misunderstand other people and attend only to information that fits a hypothesis I have already formed.</p>
+
+<p>So when I recognize a pattern in someone else, I also want to turn back and observe whether a similar pattern is operating within me.</p>
+
+<p>That is what I meant by something I wrote before:</p>
+
+<p><strong>To see another “I”, to know who I am.</strong></p>
+
+<p>I look outward not to determine whether I am better than others.</p>
+
+<p>I look outward to understand where I stand, what I am missing and what I have not yet recognized about myself.</p>
+
+<p>Other people do not need to become who I expected them to become for an interaction with them to have value.</p>
+
+<p>Even a relationship that cannot continue can help me recognize something more about myself.</p>
+
+<h2>10. Freedom from Expectation</h2>
+
+<p>Perhaps the freedom I am looking for is not the ability to live without being influenced by anyone else.</p>
+
+<p>We always exist within a network of interactions. No one truly stands outside that network.</p>
+
+<p>But I can learn to recognize the influences at work, choose what I want to take in and decide which loops I no longer want to participate in.</p>
+
+<p>I do not need to change someone else in order to change how I exist alongside them.</p>
+
+<p>I do not need to stop understanding someone in order to leave them.</p>
+
+<p>And I do not need to hate someone in order to stop interacting with them.</p>
+
+<p>Sometimes, I simply no longer expect anything.</p>
+
+<p>I no longer want to fix.</p>
+
+<p>I no longer want to debate.</p>
+
+<p>I keep what I have learned and continue exploring the world.</p>
+
+<p><strong>Perhaps the deepest form of understanding is not understanding someone well enough to change them, but understanding enough to no longer need them to change.</strong></p>
+
+<p><em>— Ty, December 2026</em></p>
+<hr><p>Related essays:</p><ul><li><a href="a_human_is_not_a_snapshot_en.html">A Human Is Not a Snapshot</a></li><li><a href="THE_MATHEMATICS_OF_LOVE.html#recursive-mutual-assimilation">Recursive Mutual Assimilation</a></li><li><a href="the_selfish_ai_v4.html">The Selfish AI IV — Beyond the Self</a></li></ul>
+<p><a href="when_understanding_frees_us_from_expectation_en.md">Markdown source</a></p>
+<a href="../#for-humans" class="back-link">&#8592; Return to Tam Vị Journal</a>
+</article>
+</body>
+</html>
