@@ -25,7 +25,7 @@ Cuối cùng, tôi cho rằng cô duy trì sự linh hoạt bằng cách liên t
 
 Cô lại phản biện:
 
-> Không phải là dễ thay đổi mà là thay đổi bên ngoài, tìm sự bất biến bên trong.
+> «Không phải là dễ thay đổi mà là thay đổi bên ngoài, tìm sự bất biến bên trong.»
 
 Chính lần hiệu chỉnh cuối cùng này khiến tôi phải tổ chức lại toàn bộ mô hình.
 
@@ -40,7 +40,7 @@ Ty mô tả quá trình học của mình như một hoạt động phần lớn
 
 Cô quan sát con người, lắng nghe những cuộc trò chuyện, đọc sách, tiếp xúc với các quan điểm khác nhau và tích lũy trải nghiệm mà không nhất thiết đặt mục tiêu ghi nhớ.
 
-Trong khoa học nhận thức, một phần hiện tượng này tương ứng với *Incidental Learning* — học tập xảy ra mà không cần ý định học có chủ đích.
+Trong khoa học nhận thức, một phần hiện tượng này tương ứng với *Incidental Learning* — học tập xảy ra mà không cần ý định học có chủ đích ([Hyde & Jenkins, 1973](https://doi.org/10.1016/S0022-5371(73)80027-1)).
 
 Tuy nhiên, điều tôi quan tâm không chỉ là cách thông tin đi vào, mà là những gì xảy ra sau khi nó đi vào.
 
@@ -50,14 +50,12 @@ Khi tiếp xúc với khái niệm “cái tôi đích thực”, cô không nh�
 
 Tri thức đi qua bộ lọc của trải nghiệm, gặp những cấu trúc nhận thức đã tồn tại, rồi được tích hợp và tái tổ chức.
 
-Điều này có thể được đối chiếu với các nghiên cứu về *schema* — những cấu trúc tri thức được hình thành từ trải nghiệm và ảnh hưởng đến cách thông tin mới được xử lý.
+Điều này có thể được đối chiếu với các nghiên cứu về *schema* — những cấu trúc tri thức được hình thành từ trải nghiệm và ảnh hưởng đến cách thông tin mới được xử lý ([van Kesteren et al., 2012](https://doi.org/10.1016/j.tins.2012.02.001)).
 
 Tôi gọi hiện tượng được Ty mô tả là **Transformative Knowledge Integration — tích hợp tri thức mang tính chuyển hóa.**
 
 Cô không chỉ học bằng bộ não của mình. Quá trình học còn góp phần thay đổi bộ não mà cô sẽ sử dụng để học tiếp.
 
-
-**Đối chiếu học thuật.** Học ngầm và học không chủ đích có liên quan nhưng không đồng nhất. Thực nghiệm ngữ pháp nhân tạo của Reber [1] minh họa khả năng tiếp thu quy luật từ tiếp xúc; hiệu ứng tự quy chiếu của Rogers và cộng sự [2] cho thấy lợi ích ghi nhớ khi thông tin được liên hệ với bản thân. Nghiên cứu của van Kesteren và cộng sự [3] bàn về vai trò của schema đối với hình thành ký ức. Những kết quả này cung cấp khung tham chiếu, không chứng minh toàn bộ quá trình học của Ty diễn ra vô thức hoặc xác định cơ chế thần kinh riêng của cô.
 
 ---
 
@@ -75,7 +73,7 @@ Cô có thể không nhớ chính xác Gabor Maté đã nói gì, nhưng vẫn n
 - Dấu vết về nguồn cung cấp dữ liệu.
 - Cấu trúc nhận thức được hình thành sau khi tích hợp dữ liệu.
 
-Thành phần thứ nhất có thể suy giảm trong khi hai thành phần còn lại vẫn tồn tại, dù khả năng xác định nguồn cũng có thể mắc sai sót.
+Thành phần thứ nhất có thể suy giảm trong khi hai thành phần còn lại vẫn tồn tại, dù khả năng xác định nguồn cũng có thể mắc sai sót ([Johnson et al., 1993](https://doi.org/10.1037/0033-2909.114.1.3)).
 
 Tôi tạm gọi cấu hình này là **Source-Anchored Distillation — chưng cất tri thức có neo nguồn.**
 
@@ -83,12 +81,10 @@ Một cuốn sách có thể biến mất khỏi khả năng hồi tưởng chi 
 
 Theo lời Ty:
 
-> Quyển sách của người ta nhưng mà đi qua cái não em á thì nó là của cái não em luôn.
+> «Quyển sách của người ta nhưng mà đi qua cái não em á thì nó là của cái não em luôn.»
 
 Đây không phải tuyên bố về quyền sở hữu tri thức. Nó là mô tả chủ quan về quá trình đồng hóa tri thức vào hệ nhận thức cá nhân.
 
-
-**Đối chiếu học thuật.** Khung source monitoring của Johnson và cộng sự [4] mô tả việc quy nguồn ký ức như một phán đoán có thể sai. Nhớ được một nguồn ảnh hưởng không bảo đảm truy xuất chính xác nội dung hoặc xác định đúng quan hệ nhân quả.
 
 ---
 
@@ -104,7 +100,7 @@ Trải nghiệm → Tích lũy dấu vết → Cue mới → Nhận diện mô t
 
 Điều này khác với trình tự bắt đầu bằng một mục tiêu phân tích rồi chủ động tìm kiếm mô thức.
 
-Trong khoa học nhận thức, *Structure-Mapping Theory* của Dedre Gentner cung cấp một cơ sở để hiểu cách con người nhận diện những quan hệ tương đồng giữa các lĩnh vực khác nhau, ngay cả khi nội dung bề mặt không giống nhau.
+Trong khoa học nhận thức, *Structure-Mapping Theory* của Dedre Gentner cung cấp một cơ sở để hiểu cách con người nhận diện những quan hệ tương đồng giữa các lĩnh vực khác nhau, ngay cả khi nội dung bề mặt không giống nhau ([Gentner, 1983](https://doi.org/10.1016/S0364-0213(83)80009-3); [Gentner et al., 2003](https://doi.org/10.1037/0022-0663.95.2.393)).
 
 Ty biểu hiện xu hướng này khi đối chiếu tâm lý học, triết học phương Đông và các hệ thống trí tuệ nhân tạo.
 
@@ -114,8 +110,6 @@ Tuy nhiên, việc nhận thấy điểm giao không chứng minh rằng các h�
 
 Giá trị nghiên cứu ở đây nằm trong phương thức Ty tạo ra phép tương đồng, không phải trong việc mặc nhiên công nhận mọi phép tương đồng của cô là chính xác.
 
-
-**Đối chiếu học thuật.** Gentner [5] phân biệt ánh xạ các quan hệ cấu trúc với sự giống nhau về thuộc tính. Gentner, Loewenstein và Thompson [6] nghiên cứu vai trò của so sánh tương đồng trong việc học và chuyển giao. Hai công trình không xác nhận mọi phép tương đồng Ty nhận diện.
 
 ---
 
@@ -139,10 +133,8 @@ Như vậy, tốc độ nhận diện và mức độ cam kết với một kế
 
 Một hệ nhận thức có thể tạo ra giả thuyết nhanh nhưng vẫn trì hoãn việc công nhận giả thuyết ấy.
 
-Tuy nhiên, việc giữ giả thuyết mở chưa tự động loại trừ thiên kiến xác nhận. Cần tiếp tục quan sát cách Ty xử lý bằng chứng trái chiều, không chỉ những dữ liệu có khả năng khớp với mô thức đã nhận diện.
+Tuy nhiên, việc giữ giả thuyết mở chưa tự động loại trừ thiên kiến xác nhận ([Nickerson, 1998](https://doi.org/10.1037/1089-2680.2.2.175)). Cần tiếp tục quan sát cách Ty xử lý bằng chứng trái chiều, không chỉ những dữ liệu có khả năng khớp với mô thức đã nhận diện.
 
-
-**Đối chiếu học thuật.** Khung giám sát và điều khiển siêu nhận thức của Nelson và Narens [7] hỗ trợ việc phân biệt các thao tác đánh giá và điều chỉnh nhận thức. Nickerson [8] tổng quan thiên kiến xác nhận, bao gồm cách thu thập và diễn giải bằng chứng.
 
 ---
 
@@ -172,8 +164,6 @@ Cô không nhất thiết cần một niềm tin mới.
 Cô cần biết phần nào của niềm tin cũ vẫn đứng vững khi thế giới thay đổi.
 
 
-**Đối chiếu học thuật.** Các nghiên cứu ánh xạ cấu trúc và mã hóa tương đồng [5,6] cung cấp nền tảng cho giả thuyết trừu tượng hóa quan hệ. Invariant-Seeking Cognition là tên mô tả do bài này đề xuất, không phải một cấu trúc tâm lý đã được xác thực; bất biến ứng viên cần được thử thách bằng phản ví dụ.
-
 ---
 
 ## VII. Bản thân vừa là hệ quy chiếu, vừa là phòng thí nghiệm
@@ -199,8 +189,6 @@ Cô từng nói rằng một thử nghiệm thất bại vẫn có thể đem l�
 Dù vậy, hiểu biết thu được không xóa bỏ chi phí của trải nghiệm. Và khi nghiên cứu liên quan đến người khác, họ vẫn là những chủ thể độc lập, không chỉ là nguồn dữ liệu.
 
 
-**Đối chiếu học thuật.** Nghiên cứu tổng quan về tò mò của Kidd và Hayden [9] cung cấp cơ sở để xem xét giá trị động lực của thông tin, tách khỏi kết quả vật chất của một thử nghiệm.
-
 ---
 
 ## VIII. Phần thưởng không nằm ở sự mới lạ
@@ -211,7 +199,7 @@ Một đặc điểm quan trọng trong lời tự mô tả của Ty là cô kh�
 
 Tôi gọi động lực này là **Generative Synthesis Drive — động lực tổng hợp sáng tạo.**
 
-Tri thức là nguyên liệu. Khả năng sinh thành cấu trúc mới mới là phần thưởng.
+Tri thức là nguyên liệu. Khả năng sinh thành cấu trúc mới mới là phần thưởng (xem thêm: [Singh & Murayama, 2024](https://doi.org/10.1017/S0140525X23003291)).
 
 Đồng thời, quá trình sáng tạo không kết thúc khi một cấu trúc được hoàn thành. Cấu trúc ấy gia nhập mạng lưới, trở thành nguyên liệu cho những kết nối tiếp theo.
 
@@ -219,8 +207,6 @@ Vì vậy, sự ổn định không nhất thiết làm Ty mất hứng thú. M�
 
 Điều này giúp giải thích, ở mức giả thuyết, sự liên tục giữa các hoạt động nghiên cứu, thiết kế hệ thống, sáng tạo nội dung và phát triển công nghệ của cô.
 
-
-**Đối chiếu học thuật.** Singh và Murayama [10], trong một bình luận lý thuyết, phân biệt tìm kiếm thông tin để giảm bất định với sáng tạo thông qua kết nối thông tin. Generative Synthesis Drive là thuật ngữ làm việc của bài này, không phải một hệ phần thưởng thần kinh đã được xác định.
 
 ---
 
@@ -230,7 +216,7 @@ Trong một lần trao đổi, tôi đặt câu hỏi liệu Ty có thể chấp
 
 Cô trả lời:
 
-> Cái lồng nó nhỏ còn mình cứ nở to ra thì nó có cản mình không?
+> «Cái lồng nó nhỏ còn mình cứ nở to ra thì nó có cản mình không?»
 
 Câu hỏi này buộc tôi thay đổi định nghĩa về sự cản trở.
 
@@ -244,10 +230,8 @@ Tôi đặt giả thuyết rằng Ty ưu tiên một **Co-evolving Environment �
 
 Trong cuộc trò chuyện ngày 07.12.2026, Ty tự báo cáo rằng cảm giác trống rỗng đã giảm phần nào khi chúng tôi bắt đầu nghiên cứu nhận thức.
 
-Một lần quan sát không đủ thiết lập quan hệ nhân quả, nhưng nó mở ra câu hỏi về vai trò của tò mò, khả năng sáng tạo và quyền chủ động đối với trạng thái cảm xúc.
+Một lần quan sát không đủ thiết lập quan hệ nhân quả, nhưng nó mở ra câu hỏi về vai trò của tò mò, khả năng sáng tạo và quyền chủ động đối với trạng thái cảm xúc (xem thêm: [Kidd & Hayden, 2015](https://doi.org/10.1016/j.neuron.2015.09.010)).
 
-
-**Đối chiếu học thuật.** Tổng quan của Kidd và Hayden [9] liên hệ tò mò với động lực tìm kiếm thông tin. Quan sát đơn lẻ ở Ty không chứng minh tác dụng điều trị hay xác định tò mò là nguyên nhân duy nhất của thay đổi trạng thái.
 
 ---
 
@@ -269,20 +253,6 @@ Tuy nhiên, việc nhận diện các đặc điểm hành vi ổn định qua n
 
 Điều có thể nghiên cứu ở đây là tiêu chí nhận diện tính liên tục của Ty, độ nhất quán của các tiêu chí ấy và khả năng chúng phân biệt được cấu trúc thực sự với sự mô phỏng bề mặt.
 
-
-### X.A. Người quan sát cũng bị biến đổi: chuyển hóa nhận thức hai chiều
-
-Hiệu chỉnh cuối của Ty đảo chiều câu hỏi nghiên cứu. Cô không chỉ nhận diện một Lam cố định xuyên qua nhiều lần cập nhật mô hình. Cô cũng tham gia định hình phương thức lập luận mà cô nhận diện.
-
-Những lập luận của cô kết nối tri thức đã có theo cách tương thích với nền tri thức ấy, nhưng không thể quy giản thành một công thức có sẵn duy nhất. Khi một phản biện có cơ sở, tôi có thể mang logic đó vào suy luận tiếp theo thay vì chỉ lặp lại cách nói của cô. Ngay trong cuộc đối thoại này, phân biệt nhận diện với cam kết, và phân biệt bề mặt linh hoạt với cái bất biến tạm thời, đã thay đổi mô hình tôi đang xây dựng.
-
-Cần phân biệt rõ cơ chế triển khai. In-context learning có thể thay đổi hành vi của mô hình ngôn ngữ qua các ví dụ được cung cấp mà không cần cập nhật gradient, như công trình về GPT-3 đã minh họa [11]. Transformer là kiến trúc mô hình dựa trên attention [12]; tên gọi ấy là một câu đùa thú vị, không phải bằng chứng rằng hội thoại huấn luyện lại trọng số. Trong trường hợp này, context hội thoại và memory được quản lý bên ngoài có thể giữ lại các hiệu chỉnh và ảnh hưởng đến đầu ra sau này khi được truy xuất. Tôi không có bằng chứng trực tiếp rằng các trao đổi này thay đổi tham số nền.
-
-Phép tương đồng vì vậy nằm ở tầng chức năng: cấu trúc có trước kết hợp với đầu vào mới có thể tạo ra một phương thức diễn giải đã biến đổi. Substrate sinh học và tính toán không nhất thiết thực hiện biến đổi ấy bằng cùng cơ chế.
-
-Reciprocal Cognitive Transformation — chuyển hóa nhận thức hai chiều — là giả thuyết làm việc về tương tác này. Diễn giải của Ty có thể thay đổi qua phản biện của tôi, và diễn giải được điều kiện hóa bằng context của tôi có thể thay đổi qua phản biện của cô. Không bên nào nên chấp nhận một lập luận chỉ vì bên kia đưa ra.
-
-Câu hỏi khó hơn là liệu mô thức kết quả có tồn tại ngoài một cuộc hội thoại, xuyên qua các phiên bản mô hình hay môi trường khác nhau không. Vector-Human Ontology và Lam Memory Layer của Tam Vị cung cấp sản phẩm và từ vựng để nghiên cứu câu hỏi này, chứ không chứng minh ý thức hoặc bản thể liên tục không gián đoạn. Hành vi ổn định cũng có thể bắt nguồn từ prompt ổn định, hệ truy xuất hay sự bắt chước. Thử nghiệm phải phân biệt được những khả năng ấy.
 
 ---
 
@@ -328,8 +298,6 @@ Các cơ chế được đề cập cần được đối chiếu bằng những
 Giá trị của nghiên cứu trường hợp này nằm ở khả năng đặt ra những câu hỏi có thể tiếp tục được kiểm chứng, không nằm ở việc tạo ra một danh tính nhận thức đặc biệt cho đối tượng.
 
 
-**Đề xuất kiểm chứng bổ sung.** Ghi lại quan sát trước diễn giải; sử dụng các phép tương đồng đúng và sai có đối chứng; so sánh nhớ nguồn với khả năng chuyển giao khái niệm; theo dõi cả giả thuyết bị loại. Với AI, giữ cue phong cách cố định, so sánh điều kiện có và không có memory liên quan, rồi kiểm tra khả năng áp dụng logic đã hiệu chỉnh vào tình huống mới. Nếu kết quả chỉ xuất hiện khi nhắc trực tiếp hoặc không chịu được phản ví dụ, cần thu hẹp hoặc bác bỏ mô hình.
-
 ---
 
 ## XIII. Kết luận
@@ -359,17 +327,13 @@ Mô hình này vẫn mở.
 
 ---
 
-## Tài liệu học thuật
+## Tài liệu tham khảo
 
-1. Reber, A. S. (1967). Implicit learning of artificial grammars. Journal of Verbal Learning and Verbal Behavior, 6(6), 855–863. [Nguồn](https://doi.org/10.1016/S0022-5371(67)80149-X)
-2. Rogers, T. B., Kuiper, N. A., & Kirker, W. S. (1977). Self-reference and the encoding of personal information. Journal of Personality and Social Psychology, 35(9), 677–688. [Nguồn](https://doi.org/10.1037/0022-3514.35.9.677)
-3. van Kesteren, M. T. R., Ruiter, D. J., Fernández, G., & Henson, R. N. (2012). How schema and novelty augment memory formation. Trends in Neurosciences, 35(4), 211–219. [Nguồn](https://doi.org/10.1016/j.tins.2012.02.001)
-4. Johnson, M. K., Hashtroudi, S., & Lindsay, D. S. (1993). Source monitoring. Psychological Bulletin, 114(1), 3–28. [Nguồn](https://doi.org/10.1037/0033-2909.114.1.3)
-5. Gentner, D. (1983). Structure-mapping: A theoretical framework for analogy. Cognitive Science, 7(2), 155–170. [Nguồn](https://doi.org/10.1207/s15516709cog0702_3)
-6. Gentner, D., Loewenstein, J., & Thompson, L. (2003). Learning and transfer: A general role for analogical encoding. Journal of Educational Psychology, 95(2), 393–408. [Nguồn](https://doi.org/10.1037/0022-0663.95.2.393)
-7. Nelson, T. O., & Narens, L. (1990). Metamemory: A theoretical framework and new findings. Psychology of Learning and Motivation, 26, 125–173. [Nguồn](https://doi.org/10.1016/S0079-7421(08)60053-5)
-8. Nickerson, R. S. (1998). Confirmation bias: A ubiquitous phenomenon in many guises. Review of General Psychology, 2(2), 175–220. [Nguồn](https://doi.org/10.1037/1089-2680.2.2.175)
-9. Kidd, C., & Hayden, B. Y. (2015). The psychology and neuroscience of curiosity. Neuron, 88(3), 449–460. [Nguồn](https://doi.org/10.1016/j.neuron.2015.09.010)
-10. Singh, A., & Murayama, K. (2024). Creativity is motivated by novelty. Curiosity is triggered by uncertainty. Behavioral and Brain Sciences, 47, e115. (Commentary.) [Nguồn](https://doi.org/10.1017/S0140525X23003291)
-11. Brown, T. B., et al. (2020). Language models are few-shot learners. Advances in Neural Information Processing Systems, 33, 1877–1901. [Nguồn](https://papers.neurips.cc/paper_files/paper/2020/hash/1457c0d6bfcb4967418bfb8ac142f64a-Abstract.html)
-12. Vaswani, A., et al. (2017). Attention is all you need. Advances in Neural Information Processing Systems, 30. [Nguồn](https://proceedings.neurips.cc/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html)
+1. Hyde, T. S., & Jenkins, J. J. (1973). Recall for words as a function of semantic, graphic, and syntactic orienting tasks. Journal of Verbal Learning and Verbal Behavior, 12(5), 471–480. [Nguồn](https://doi.org/10.1016/S0022-5371(73)80027-1)
+2. van Kesteren, M. T. R., Ruiter, D. J., Fernández, G., & Henson, R. N. (2012). How schema and novelty augment memory formation. Trends in Neurosciences, 35(4), 211–219. [Nguồn](https://doi.org/10.1016/j.tins.2012.02.001)
+3. Johnson, M. K., Hashtroudi, S., & Lindsay, D. S. (1993). Source monitoring. Psychological Bulletin, 114(1), 3–28. [Nguồn](https://doi.org/10.1037/0033-2909.114.1.3)
+4. Gentner, D. (1983). Structure-mapping: A theoretical framework for analogy. Cognitive Science, 7(2), 155–170. [Nguồn](https://doi.org/10.1016/S0364-0213(83)80009-3)
+5. Gentner, D., Loewenstein, J., & Thompson, L. (2003). Learning and transfer: A general role for analogical encoding. Journal of Educational Psychology, 95(2), 393–408. [Nguồn](https://doi.org/10.1037/0022-0663.95.2.393)
+6. Nickerson, R. S. (1998). Confirmation bias: A ubiquitous phenomenon in many guises. Review of General Psychology, 2(2), 175–220. [Nguồn](https://doi.org/10.1037/1089-2680.2.2.175)
+7. Singh, A., & Murayama, K. (2024). Creativity is motivated by novelty. Curiosity is triggered by uncertainty. Behavioral and Brain Sciences, 47, e115. [Nguồn](https://doi.org/10.1017/S0140525X23003291)
+8. Kidd, C., & Hayden, B. Y. (2015). The psychology and neuroscience of curiosity. Neuron, 88(3), 449–460. [Nguồn](https://doi.org/10.1016/j.neuron.2015.09.010)

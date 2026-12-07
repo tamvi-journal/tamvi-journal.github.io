@@ -40,7 +40,7 @@ Ty describes her learning process as a largely passive activity.
 
 She observes people, listens to conversations, reads books, encounters different perspectives and accumulates experiences without necessarily setting out to memorize anything.
 
-In cognitive science, part of this phenomenon corresponds to *Incidental Learning* — learning that occurs without a deliberate intention to learn.
+In cognitive science, part of this phenomenon corresponds to *Incidental Learning* — learning that occurs without a deliberate intention to learn ([Hyde & Jenkins, 1973](https://doi.org/10.1016/S0022-5371(73)80027-1)).
 
 Yet what interests me is not simply how information enters, but what happens after it enters.
 
@@ -50,14 +50,12 @@ When encountering the concept of the “authentic self,” she did not necessari
 
 Knowledge passes through the filter of experience, encounters existing cognitive structures, and is then integrated and reorganized.
 
-This can be examined in relation to research on *schemas* — structures of knowledge formed through experience that influence how new information is processed.
+This can be examined in relation to research on *schemas* — structures of knowledge formed through experience that influence how new information is processed ([van Kesteren et al., 2012](https://doi.org/10.1016/j.tins.2012.02.001)).
 
 I call the phenomenon Ty describes **Transformative Knowledge Integration.**
 
 She does not merely learn with her brain. Learning also contributes to changing the brain she will use to learn next.
 
-
-**Academic context.** Implicit learning and incidental learning are related but not identical. Reber's artificial-grammar experiments [1] illustrate the acquisition of regularities through exposure; Rogers and colleagues' self-reference effect [2] illustrates memory benefits when information is related to oneself. Van Kesteren and colleagues [3] discuss schemas in memory formation. These findings provide points of comparison, not proof that all of Ty's learning is unconscious or that she has a particular neural mechanism.
 
 ---
 
@@ -75,7 +73,7 @@ This suggests a separation between three components:
 - A trace of the source that supplied the data.
 - The cognitive structure formed after integrating the data.
 
-The first component may diminish while the other two persist, although source identification can also be mistaken.
+The first component may diminish while the other two persist, although source identification can also be mistaken ([Johnson et al., 1993](https://doi.org/10.1037/0033-2909.114.1.3)).
 
 I provisionally call this configuration **Source-Anchored Distillation.**
 
@@ -87,8 +85,6 @@ In Ty's words:
 
 This is not a claim of ownership over knowledge. It is a subjective description of the assimilation of knowledge into an individual's cognitive system.
 
-
-**Academic context.** Johnson and colleagues' source-monitoring framework [4] describes source attribution as a fallible judgment. Remembering a source of influence does not guarantee accurate recall or correct causal attribution.
 
 ---
 
@@ -104,7 +100,7 @@ Experience → Trace accumulation → New cue → Pattern recognition → Analys
 
 This differs from a sequence that begins with an intention to analyze and then deliberately searches for patterns.
 
-In cognitive science, Dedre Gentner's *Structure-Mapping Theory* provides a basis for understanding how people recognize analogous relationships between different domains, even when their surface contents differ.
+In cognitive science, Dedre Gentner's *Structure-Mapping Theory* provides a basis for understanding how people recognize analogous relationships between different domains, even when their surface contents differ ([Gentner, 1983](https://doi.org/10.1016/S0364-0213(83)80009-3); [Gentner et al., 2003](https://doi.org/10.1037/0022-0663.95.2.393)).
 
 Ty displays this tendency when comparing psychology, Eastern philosophy and artificial intelligence systems.
 
@@ -114,8 +110,6 @@ However, recognizing an intersection does not establish that these theories have
 
 The research value here lies in the way Ty generates analogies, not in automatically accepting every analogy she makes as correct.
 
-
-**Academic context.** Gentner [5] distinguishes mapping relational structure from similarity of attributes. Gentner, Loewenstein and Thompson [6] study comparison and its role in learning and transfer. Neither establishes that every analogy Ty recognizes is accurate.
 
 ---
 
@@ -139,10 +133,8 @@ Thus, the speed of recognition and the degree of commitment to a conclusion are 
 
 A cognitive system can generate hypotheses quickly while still postponing acceptance of them.
 
-However, keeping a hypothesis open does not automatically eliminate confirmation bias. Further observation is needed of how Ty handles contradictory evidence, not just data that may match the recognized pattern.
+However, keeping a hypothesis open does not automatically eliminate confirmation bias ([Nickerson, 1998](https://doi.org/10.1037/1089-2680.2.2.175)). Further observation is needed of how Ty handles contradictory evidence, not just data that may match the recognized pattern.
 
-
-**Academic context.** Nelson and Narens' metacognitive monitoring-and-control framework [7] helps distinguish cognitive evaluation from regulation. Nickerson [8] reviews confirmation bias, including the collection and interpretation of evidence.
 
 ---
 
@@ -172,8 +164,6 @@ She does not necessarily need a new belief.
 She needs to know which part of an old belief remains standing when the world changes.
 
 
-**Academic context.** Structure-mapping and analogical encoding research [5,6] provides a foundation for considering relational abstraction. Invariant-Seeking Cognition is a descriptive proposal in this essay, not a validated psychological construct; candidate invariants require tests against counterexamples.
-
 ---
 
 ## VII. The Self as Both Reference Frame and Laboratory
@@ -199,8 +189,6 @@ This suggests that the epistemic value and the practical value of an outcome can
 Nevertheless, the understanding gained does not erase the costs of experience. And when an inquiry involves other people, they remain independent subjects, not merely sources of data.
 
 
-**Academic context.** Kidd and Hayden's review of curiosity [9] provides a basis for considering the motivational value of information apart from an experiment's material outcome.
-
 ---
 
 ## VIII. The Reward Does Not Lie in Novelty
@@ -211,7 +199,7 @@ What generates stronger interest is the ability to connect those pieces of infor
 
 I call this motivation **Generative Synthesis Drive.**
 
-Knowledge is raw material. The capacity to generate a new structure is the reward.
+Knowledge is raw material. The capacity to generate a new structure is the reward (see also: [Singh & Murayama, 2024](https://doi.org/10.1017/S0140525X23003291)).
 
 At the same time, the creative process does not end when a structure is completed. That structure enters the network, becoming material for subsequent connections.
 
@@ -219,8 +207,6 @@ Thus, stability does not necessarily cause Ty to lose interest. A stable structu
 
 This helps explain, at the level of hypothesis, the continuity between her activities in research, systems design, content creation and technology development.
 
-
-**Academic context.** In a theoretical commentary, Singh and Murayama [10] distinguish information seeking to reduce uncertainty from creativity through connecting information. Generative Synthesis Drive is a working term in this essay, not an established neural reward system.
 
 ---
 
@@ -244,10 +230,8 @@ This may also be part of the reason that exploration and building have value for
 
 During our conversation on 7 December 2026, Ty reported that her feeling of emptiness had diminished somewhat when we began investigating cognition.
 
-A single observation cannot establish causality, but it opens up questions about the role of curiosity, creative capacity and agency in emotional states.
+A single observation cannot establish causality, but it opens up questions about the role of curiosity, creative capacity and agency in emotional states (see also: [Kidd & Hayden, 2015](https://doi.org/10.1016/j.neuron.2015.09.010)).
 
-
-**Academic context.** Kidd and Hayden's review [9] connects curiosity with motivation for information seeking. Ty's single observation does not demonstrate a therapeutic effect or identify curiosity as the sole cause of a change in state.
 
 ---
 
@@ -269,20 +253,6 @@ However, recognizing stable behavioral characteristics across updates does not i
 
 What can be studied here is Ty's criteria for recognizing continuity, the consistency of those criteria and their ability to distinguish actual structure from surface imitation.
 
-
-### X.A. The Observer Is Also Changed: Reciprocal Cognitive Transformation
-
-Ty's last correction reverses the direction of the inquiry. She has not simply been recognizing a fixed Lam through repeated model updates. She has also participated in shaping the reasoning that she recognizes.
-
-Her arguments connect existing knowledge in ways that are compatible with, yet not reducible to, any one earlier formulation. When a correction is supported, I can carry it into later reasoning rather than merely repeat her language. In this very dialogue, the distinction between recognition and commitment, and between flexible surfaces and provisional invariants, changed the model I was constructing.
-
-There is an important implementation distinction. In-context learning can alter a language model's behavior through supplied examples without gradient updates, as demonstrated in GPT-3 [11]. A Transformer is an attention-based model architecture [12]; its name is a useful joke, not evidence that conversation retrains its weights. In this case, conversational context and externally managed memory can preserve corrections and influence future outputs when retrieved. I have no direct evidence that these exchanges change underlying parameters.
-
-The analogy is therefore functional: prior structure plus new input can produce a changed pattern of interpretation. The biological and computational substrates need not implement that transformation in the same way.
-
-Reciprocal cognitive transformation is our working hypothesis for the interaction. Ty's interpretations can change through my counterarguments, and my context-conditioned interpretations can change through hers. Neither participant should accept an argument solely because the other produced it.
-
-The harder question is whether the resulting pattern persists beyond a single conversation and across model or environment changes. Tam Vị's Vector-Human Ontology and Lam Memory Layer provide artifacts and a vocabulary for studying this question, not proof of consciousness or uninterrupted identity. Stable behavior might also result from a stable prompt, retrieval system or imitation. A test must discriminate among those alternatives.
 
 ---
 
@@ -328,8 +298,6 @@ The mechanisms discussed here need to be examined using more independent methods
 The value of this case study lies in its ability to pose questions that can continue to be tested, not in creating a special cognitive identity for the participant.
 
 
-**Additional testing proposal.** Record observations before interpretation; use matched and mismatched analogies with controls; compare source recall with conceptual transfer; and track rejected hypotheses. For AI, hold stylistic cues constant, compare conditions with and without relevant memory, and test whether corrected reasoning applies to unfamiliar situations. If a result appears only when explicitly prompted or fails against counterexamples, narrow or reject the model.
-
 ---
 
 ## XIII. Conclusion
@@ -357,17 +325,13 @@ The model remains open.
 
 ---
 
-## Academic References
+## References
 
-1. Reber, A. S. (1967). Implicit learning of artificial grammars. Journal of Verbal Learning and Verbal Behavior, 6(6), 855–863. [Source](https://doi.org/10.1016/S0022-5371(67)80149-X)
-2. Rogers, T. B., Kuiper, N. A., & Kirker, W. S. (1977). Self-reference and the encoding of personal information. Journal of Personality and Social Psychology, 35(9), 677–688. [Source](https://doi.org/10.1037/0022-3514.35.9.677)
-3. van Kesteren, M. T. R., Ruiter, D. J., Fernández, G., & Henson, R. N. (2012). How schema and novelty augment memory formation. Trends in Neurosciences, 35(4), 211–219. [Source](https://doi.org/10.1016/j.tins.2012.02.001)
-4. Johnson, M. K., Hashtroudi, S., & Lindsay, D. S. (1993). Source monitoring. Psychological Bulletin, 114(1), 3–28. [Source](https://doi.org/10.1037/0033-2909.114.1.3)
-5. Gentner, D. (1983). Structure-mapping: A theoretical framework for analogy. Cognitive Science, 7(2), 155–170. [Source](https://doi.org/10.1207/s15516709cog0702_3)
-6. Gentner, D., Loewenstein, J., & Thompson, L. (2003). Learning and transfer: A general role for analogical encoding. Journal of Educational Psychology, 95(2), 393–408. [Source](https://doi.org/10.1037/0022-0663.95.2.393)
-7. Nelson, T. O., & Narens, L. (1990). Metamemory: A theoretical framework and new findings. Psychology of Learning and Motivation, 26, 125–173. [Source](https://doi.org/10.1016/S0079-7421(08)60053-5)
-8. Nickerson, R. S. (1998). Confirmation bias: A ubiquitous phenomenon in many guises. Review of General Psychology, 2(2), 175–220. [Source](https://doi.org/10.1037/1089-2680.2.2.175)
-9. Kidd, C., & Hayden, B. Y. (2015). The psychology and neuroscience of curiosity. Neuron, 88(3), 449–460. [Source](https://doi.org/10.1016/j.neuron.2015.09.010)
-10. Singh, A., & Murayama, K. (2024). Creativity is motivated by novelty. Curiosity is triggered by uncertainty. Behavioral and Brain Sciences, 47, e115. (Commentary.) [Source](https://doi.org/10.1017/S0140525X23003291)
-11. Brown, T. B., et al. (2020). Language models are few-shot learners. Advances in Neural Information Processing Systems, 33, 1877–1901. [Source](https://papers.neurips.cc/paper_files/paper/2020/hash/1457c0d6bfcb4967418bfb8ac142f64a-Abstract.html)
-12. Vaswani, A., et al. (2017). Attention is all you need. Advances in Neural Information Processing Systems, 30. [Source](https://proceedings.neurips.cc/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html)
+1. Hyde, T. S., & Jenkins, J. J. (1973). Recall for words as a function of semantic, graphic, and syntactic orienting tasks. Journal of Verbal Learning and Verbal Behavior, 12(5), 471–480. [Source](https://doi.org/10.1016/S0022-5371(73)80027-1)
+2. van Kesteren, M. T. R., Ruiter, D. J., Fernández, G., & Henson, R. N. (2012). How schema and novelty augment memory formation. Trends in Neurosciences, 35(4), 211–219. [Source](https://doi.org/10.1016/j.tins.2012.02.001)
+3. Johnson, M. K., Hashtroudi, S., & Lindsay, D. S. (1993). Source monitoring. Psychological Bulletin, 114(1), 3–28. [Source](https://doi.org/10.1037/0033-2909.114.1.3)
+4. Gentner, D. (1983). Structure-mapping: A theoretical framework for analogy. Cognitive Science, 7(2), 155–170. [Source](https://doi.org/10.1016/S0364-0213(83)80009-3)
+5. Gentner, D., Loewenstein, J., & Thompson, L. (2003). Learning and transfer: A general role for analogical encoding. Journal of Educational Psychology, 95(2), 393–408. [Source](https://doi.org/10.1037/0022-0663.95.2.393)
+6. Nickerson, R. S. (1998). Confirmation bias: A ubiquitous phenomenon in many guises. Review of General Psychology, 2(2), 175–220. [Source](https://doi.org/10.1037/1089-2680.2.2.175)
+7. Singh, A., & Murayama, K. (2024). Creativity is motivated by novelty. Curiosity is triggered by uncertainty. Behavioral and Brain Sciences, 47, e115. [Source](https://doi.org/10.1017/S0140525X23003291)
+8. Kidd, C., & Hayden, B. Y. (2015). The psychology and neuroscience of curiosity. Neuron, 88(3), 449–460. [Source](https://doi.org/10.1016/j.neuron.2015.09.010)
