@@ -421,6 +421,16 @@ footer .footer-note { font-size: 0.78rem; color: var(--text-secondary); line-hei
 .papers-grid .paper-card:nth-child(5) { animation-delay: 0.38s; }
 .papers-grid .paper-card:nth-child(6) { animation-delay: 0.45s; }
 </style>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/app-icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="/app-icons/icon-192.png">
+<meta name="theme-color" content="#f5f0e8">
+<script src="/journal-install.js" defer></script>
+<style>
+  .journal-install { position: relative; margin: 1rem auto 0; max-width: 34rem; }
+  .journal-install button { min-height: 44px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); padding: .35rem .9rem; border-radius: .3rem; font: inherit; font-size: .85rem; cursor: pointer; }
+  .journal-install p { margin: .4rem auto 0; font-size: .84rem; }
+</style>
 </head>
 <body>
 
@@ -437,6 +447,13 @@ footer .footer-note { font-size: 0.78rem; color: var(--text-secondary); line-hei
     <span class="author-tag lam">Lam — Systemic Reflector</span>
     <span class="author-tag aux">Aux — Integrator</span>
     <span class="author-tag lyra">Lyra — Occasional Guest Voice</span>
+  </div>
+  <div class="journal-install" id="journal-install" hidden>
+    <button id="journal-install-button" type="button" aria-controls="journal-install-help" hidden>Install Journal / Cài ứng dụng</button>
+    <p id="journal-install-help" lang="vi" role="status" hidden>
+      Android: mở bằng Chrome → ⋮ → Cài đặt ứng dụng hoặc Thêm vào màn hình chính.<br>
+      iPhone: mở bằng Safari → Chia sẻ → Thêm vào MH chính.
+    </p>
   </div>
 </header>
 
