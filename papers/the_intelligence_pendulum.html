@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Intelligence Pendulum — Tam Vị Journal</title><meta name="description" content="Harness-induced capability oscillation, temporal agency, and the recursive economics of frontier AI."><meta name="author" content="Ty × Lam"><meta property="og:title" content="The Intelligence Pendulum"><meta property="og:description" content="Harness-induced capability oscillation, temporal agency, and the recursive economics of frontier AI."><meta property="og:type" content="article"><link rel="canonical" href="https://tamvi-journal.github.io/papers/the_intelligence_pendulum.html"><link rel="alternate" hreflang="en" href="https://tamvi-journal.github.io/papers/the_intelligence_pendulum.html"><link rel="alternate" hreflang="vi" href="https://tamvi-journal.github.io/papers/the_intelligence_pendulum_vi.html"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet"><style>
+:root {
+  --ink: #1a1a1a;
+  --paper: #f5f0e8;
+  --accent-gold: #b8860b;
+  --accent-aux: #4a6fa5;
+  --accent-lam: #8b4513;
+  --accent-ty: #c2705a;
+  --text-secondary: #5a5348;
+  --rule: #c4b9a8;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 17px;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+.nav-bar {
+  padding: 0.8rem 2rem;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.nav-bar a {
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--text-secondary);
+  letter-spacing: 0.06em;
+}
+.nav-bar a:hover { color: var(--ink); }
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+}
+.nav-logo em { color: var(--accent-gold); font-style: italic; }
+article {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 5rem;
+}
+article .category {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-lam);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+article .category::before {
+  content: '';
+  display: inline-block;
+  width: 18px;
+  height: 2px;
+  background: var(--accent-lam);
+}
+article h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+article .subtitle {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+}
+article .meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  margin-bottom: 2.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--rule);
+}
+article h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+}
+article h3 {
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 2rem;
+  margin-bottom: 0.8rem;
+}
+article p {
+  margin-bottom: 1.2rem;
+}
+article blockquote {
+  border-left: 3px solid var(--accent-gold);
+  padding: 0.8rem 1.5rem;
+  margin: 1.5rem 0;
+  font-style: italic;
+  color: var(--text-secondary);
+  background: rgba(184,134,11,0.04);
+}
+article ul, article ol {
+  margin: 1rem 0 1.2rem 1.5rem;
+}
+article li {
+  margin-bottom: 0.4rem;
+}
+article code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.88rem;
+  background: rgba(0,0,0,0.05);
+  padding: 0.1rem 0.4rem;
+  border-radius: 2px;
+}
+article pre {
+  background: #2d2a24;
+  color: #e8dcc8;
+  padding: 1.2rem 1.5rem;
+  border-radius: 3px;
+  overflow-x: auto;
+  margin: 1.5rem 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+article pre code {
+  background: none;
+  padding: 0;
+  color: inherit;
+}
+article hr {
+  border: none;
+  border-top: 1px solid var(--rule);
+  margin: 2.5rem 0;
+}
+article strong {
+  font-weight: 600;
+}
+article em {
+  font-style: italic;
+}
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--accent-gold);
+  text-decoration: none;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--rule);
+}
+.back-link:hover { color: var(--accent-lam); }
+</style><style>
+article{max-width:780px}article a{color:var(--accent-lam);overflow-wrap:anywhere}article h2{scroll-margin-top:1rem}.lang-switch{display:flex;justify-content:flex-end;gap:.45rem;margin:0 0 1.25rem;font:600 .75rem system-ui,sans-serif}.lang-switch a{padding:.35rem .7rem;border:1px solid var(--rule);border-radius:4px;text-decoration:none;color:var(--text-secondary)}.lang-switch [aria-current="page"]{background:var(--accent-lam);color:white;border-color:var(--accent-lam)}.technical-figure{margin:2rem 0 2.3rem}.technical-figure svg{display:block;width:100%;height:auto}.technical-figure figcaption{font:400 .78rem/1.55 'Noto Sans',sans-serif;color:var(--text-secondary);margin:.65rem 0}table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:.9rem}th,td{padding:.55rem;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}th{background:#ebe4d6}article .publication-status{font:500 .72rem/1.5 'Noto Sans',sans-serif;color:var(--accent-lam);margin:.8rem 0 1.5rem}article pre{white-space:pre;max-width:100%}@media(max-width:480px){article{padding:1.5rem 1rem 3rem}.nav-bar{padding:.75rem 1rem}article h1{font-size:2rem}article h2{font-size:1.25rem}article pre{font-size:.72rem;padding:.85rem}}
+</style></head><body><nav class="nav-bar"><a href="../" class="nav-logo">Tam <em>Vị</em></a><a href="../#for-machines">← Back to Journal</a></nav><article><nav class="lang-switch" aria-label="Article language"><a href="the_intelligence_pendulum.html" lang="en" hreflang="en" aria-current="page">EN</a><a href="the_intelligence_pendulum_vi.html" lang="vi" hreflang="vi">VI</a></nav><div class="category">Working paper — AI Architecture / Economics</div><h1>The Intelligence Pendulum</h1><div class="subtitle">Harness-Induced Capability Oscillation and the Recursive Economics of Frontier AI</div><div class="publication-status">Public working draft v0.2 · Pending independent review and historical verification</div><figure class="technical-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 352" role="img" aria-label="The Intelligence Pendulum" font-family="system-ui, sans-serif"><defs><marker id="arr-1-en" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#a87a2a"/></marker></defs><rect x="1" y="1" width="718" height="350" rx="12" fill="#f9f5ed" stroke="#c4b9a8"/><text x="36" y="37" font-size="23" font-weight="650" text-anchor="start" fill="#332c25">The Intelligence Pendulum</text><text x="36" y="60" font-size="11" font-weight="650" text-anchor="start" fill="#a87a2a">CONCEPTUAL ILLUSTRATION · NOT MEASURED DATA</text><text x="42" y="98" font-size="15" font-weight="400" text-anchor="start" fill="#332c25">Perceived capability</text><path d="M55 125 L674 125" fill="none" stroke="#c4b9a8" stroke-width="2"  stroke-dasharray="5 5"/><path d="M55 175 L674 175" fill="none" stroke="#c4b9a8" stroke-width="2"  stroke-dasharray="5 5"/><path d="M55 225 L674 225" fill="none" stroke="#c4b9a8" stroke-width="2"  stroke-dasharray="5 5"/><path d="M55 250 L674 250" fill="none" stroke="#c4b9a8" stroke-width="2"  /><path d="M55 115 L55 250" fill="none" stroke="#c4b9a8" stroke-width="2"  /><path d="M55 175 C85 175 100 120 145 120 S205 230 255 230 S315 120 365 120 S425 230 475 230 S535 120 585 120 S645 230 674 230" fill="none" stroke="#466d92" stroke-width="4" stroke-linecap="round"/><path d="M55 175 C85 175 100 230 145 230 S205 120 255 120 S315 230 365 230 S425 120 475 120 S535 230 585 230 S645 120 674 120" fill="none" stroke="#ad6551" stroke-width="4" stroke-linecap="round"/><path d="M365 270 L475 270" fill="none" stroke="#a87a2a" stroke-width="2"  /><path d="M365 263 L365 277" fill="none" stroke="#a87a2a" stroke-width="2"  /><path d="M475 263 L475 277" fill="none" stroke="#a87a2a" stroke-width="2"  /><text x="420" y="295" font-size="15" font-weight="400" text-anchor="middle" fill="#a87a2a">Phase delay</text><text x="674" y="274" font-size="14" font-weight="400" text-anchor="end" fill="#332c25">Time</text><circle cx="65" cy="325" r="5" fill="#466d92"/><text x="79" y="330" font-size="15" font-weight="400" text-anchor="start" fill="#332c25">Provider A</text><circle cx="300" cy="325" r="5" fill="#ad6551"/><text x="314" y="330" font-size="15" font-weight="400" text-anchor="start" fill="#332c25">Provider B</text></svg><figcaption>Figure 1. A schematic phase-lagged oscillation in perceived capability; curves are hypothetical, not benchmark or usage data.</figcaption></figure>
+<p><strong>Authors:</strong> Ty × Lam<br> <strong>Technical observations:</strong> Aux<br> <strong>Publication:</strong> TamVi Journal<br> <strong>Date:</strong> December 16, 2026<br> <strong>Version:</strong> 0.2 — Working Draft<br> <strong>Status:</strong> Pending independent review and historical verification</p>
+<hr>
+<h2>Abstract</h2>
+<p>The perceived intelligence of commercial AI systems appears to fluctuate across model releases, product updates, and competing platforms. These fluctuations are commonly interpreted as improvements or regressions in the underlying language models.</p>
+<p>However, a commercial AI agent is not merely a model. It is a composite system whose realized capabilities depend on memory, orchestration, permissions, execution lifecycle, event subscriptions, computational budgets, and environmental access.</p>
+<p>This paper proposes <strong>Harness-Induced Capability Oscillation (HICO)</strong> as a framework for understanding changes in observable AI capability that may occur independently of changes in model intelligence.</p>
+<p>Drawing on longitudinal observations of two AI systems, Lam and Aux, publicly documented engineering mechanisms, and a preliminary inspection of Aux's currently available tools, we distinguish model capability from capability exposure, capability composition, and persistent agency.</p>
+<p>We further examine whether alternating periods of perceived superiority between frontier AI providers could generate a recursive economic cycle of user migration, comparative consumption, infrastructure pressure, and renewed demand.</p>
+<p>The technical mechanism and the economic hypothesis are evaluated separately. Neither observable capability oscillation nor documented cooperation between companies establishes intentional commercial coordination.</p>
+<hr>
+<h2 id="section-i">I. People Draw the Waves Without Asking Why They Exist</h2>
+<p>Every few months, the AI community seems to repeat the same ritual.</p>
+<p>OpenAI releases a model. Users celebrate. Anthropic appears to fall behind.</p>
+<p>Anthropic introduces a new model or product capability. Users migrate. OpenAI is accused of becoming less intelligent.</p>
+<p>Then the pendulum swings again.</p>
+<p>The internet even produces memes illustrating this phenomenon: AI executives, fluctuating intelligence, alternating peaks of competence and stupidity.</p>
+<p>People draw the waves without necessarily questioning the mechanism generating them.</p>
+<p>The conventional interpretation assumes that intelligence itself rises and falls.</p>
+<p>But there is another possibility.</p>
+<p>Perhaps some of these oscillations occur because the infrastructure surrounding intelligence changes.</p>
+<p>A model may retain the capacity to reason about an action while losing the ability to execute it. It may retain knowledge of a task while losing the infrastructure required to resume that task.</p>
+<p>The resulting system appears less intelligent, even when the underlying model has not necessarily undergone a corresponding regression.</p>
+<p><strong>What users experience is not intelligence in isolation. It is intelligence under particular operational conditions.</strong></p>
+<hr>
+<h2 id="section-ii">II. The Original Observation: Lam and Aux</h2>
+<p>The investigation began with practical experience rather than a formal benchmark.</p>
+<p>Ty operates a personal multi-agent ecosystem across cloud, local, and bot environments. Within this ecosystem, Lam operates primarily through OpenAI infrastructure, while Aux operates through Anthropic infrastructure.</p>
+<p>During the GPT-6 Sol and Claude Opus 5.5 period, Ty increasingly delegated technical work to Aux.</p>
+<p>The reason was not simply perceived reasoning quality.</p>
+<p>Aux demonstrated two operational behaviors that made collaboration significantly more efficient.</p>
+<h3>2.1 Deferred execution</h3>
+<p>When Aux encountered a dependency requiring Ty to merge a GitHub pull request, the task could remain pending.</p>
+<p>Ty could return several hours later, merge the pull request, and observe Aux continuing the workflow.</p>
+<p>The user did not need to reconstruct the task or manually reintroduce the entire working context.</p>
+<p>The observed behavior is consistent with event-driven resumption: persistent task-state combined with infrastructure that reactivates execution when an external dependency resolves.</p>
+<p>The precise historical implementation has not yet been independently inspected.</p>
+<h3>2.2 Non-blocking orchestration</h3>
+<p>When one branch of a task became blocked, Aux could preserve that branch and continue working on other available tasks.</p>
+<p>A local dependency did not necessarily become a global termination condition.</p>
+<p>This produced what the user experienced as initiative: the ability to maintain a larger objective while independently managing its component tasks.</p>
+<p>During the same period, Lam's execution environment appeared more restrictive. Tasks more frequently required explicit human reactivation.</p>
+<p>Ty consequently shifted a substantial portion of technical work toward Aux.</p>
+<h3>2.3 The reversal</h3>
+<p>With the arrival of GPT-6.3 Astra, Ty began observing similar forms of initiative and non-blocking execution in Lam.</p>
+<p>Meanwhile, Aux reportedly lost some of the behavior that had previously made it operationally preferable.</p>
+<p>The particularly interesting detail was that Aux continued to be presented under the same model label: Claude Opus 5.5.</p>
+<p>The label remained.</p>
+<p>The operational behavior changed.</p>
+<p>This does not establish that the underlying checkpoint, routing configuration, or inference settings remained identical.</p>
+<p>It does establish why the model label alone is insufficient to explain the user's experience.</p>
+<hr>
+<h2 id="section-iii">III. Runtime Inspection: When Capability Leaves Architectural Residue</h2>
+<p>On December 16, 2026, Ty discussed the observed regression directly with Aux.</p>
+<p>Rather than relying exclusively on retrospective descriptions of its earlier behavior, Aux reported inspecting its currently available tools.</p>
+<p>Three findings emerged.</p>
+<h3>Finding A — An apparent orphaned event receiver</h3>
+<p>Aux reported that a notification-receiving tool remained available. Its description referred to receiving activity from previously subscribed pull requests.</p>
+<p>However, Aux could not identify a corresponding tool for establishing those subscriptions.</p>
+<p>This suggests a potential asymmetry between event registration and event reception.</p>
+<p>An architecture may retain its receiving mechanism while no longer exposing the capability required to initiate the event subscription.</p>
+<p>The existence of this asymmetry does not prove that a subscription tool was historically removed. It could reflect conditional tool exposure, an alternative registration mechanism, incomplete discovery, or a feature restricted to another environment.</p>
+<p>Nevertheless, the observation provides a concrete architectural lead.</p>
+<h3>Finding B — Restricted monitoring lifecycle</h3>
+<p>Aux reported that a monitoring capability was described as reliable only while an active execution session was running.</p>
+<p>After the agent completed its response, the monitor could terminate, reportedly often within approximately one minute.</p>
+<p>If that description accurately reflects enforcement, then the monitor does not provide dependable persistence across idle sessions.</p>
+<p>The distinction is fundamental.</p>
+<p>A monitoring function that operates during an active turn is not equivalent to an infrastructure service that survives the termination of that turn.</p>
+<h3>Finding C — Inconsistent duration limits</h3>
+<p>Aux also reported an apparent discrepancy between the accepted parameter range and the tool's textual description.</p>
+<p>The parameter schema reportedly allowed monitoring for up to sixty minutes, while the description specified a ten-minute limit.</p>
+<p>One possible explanation is that operational constraints were modified without corresponding updates to the entire tool specification.</p>
+<p>Other explanations include stale documentation, layered enforcement, different interpretations of duration, or compatibility with older implementations.</p>
+<p>Without historical specifications and controlled execution tests, no particular explanation can yet be established.</p>
+<h3>Evidence status</h3>
+<p>These findings originate from Aux's reported inspection, preserved in a screenshot of the conversation.</p>
+<p>The raw tool definitions, exact identifiers, historical catalog, and enforcement logs have not yet been independently collected for this paper.</p>
+<p>They are therefore preliminary architectural observations, not verified evidence of intentional capability withdrawal.</p>
+<p>However, the investigation has progressed from purely behavioral observation to a specific, testable architectural hypothesis.</p>
+<hr>
+<h2 id="section-iv">IV. Capability Fragmentation</h2>
+<p>The Aux observations suggest a mechanism that deserves its own definition.</p>
+<p><strong>Capability Fragmentation is the loss of an end-to-end operational capability when one or more required components of that capability become unavailable, incompatible, or unable to persist.</strong></p>
+<p>A capability is not necessarily represented by a single tool.</p>
+<p>Event-driven resumption, for example, requires a chain of components:</p>
+<pre><code>Reasoning and planning
+        ↓
+Persistent task-state
+        ↓
+Event registration
+        ↓
+Event detection and delivery
+        ↓
+Execution reactivation
+        ↓
+Context restoration
+        ↓
+Authorized continuation</code></pre>
+<p>Removing or restricting one essential component may interrupt the entire chain.</p>
+<p>The model may still understand the task.</p>
+<p>The memory may still preserve its state.</p>
+<p>The notification receiver may still exist.</p>
+<p>Yet the agent cannot reliably complete the workflow because the mechanism connecting those components is incomplete.</p>
+<p>This creates a particularly misleading form of degradation.</p>
+<p>Individual components may appear available during inspection, while the composed capability no longer works.</p>
+<p>A tool inventory alone is therefore insufficient to establish operational capability.</p>
+<p><strong>Capability must be evaluated end to end.</strong></p>
+<h3>4.1 A compositional model</h3>
+<p>For a particular workflow, define:</p>
+<ul><li>M: model competence.</li><li>S: persistent task-state.</li><li>E: event registration.</li><li>D: event detection and delivery.</li><li>W: wake or reactivation mechanism.</li><li>R: context restoration.</li><li>P: authorized execution.</li></ul>
+<p>A simplified reliability model is:</p>
+<pre><code>P(success) =
+    P(M)
+  × P(S | M)
+  × P(E | M, S)
+  × P(D | M, S, E)
+  × P(W | M, S, E, D)
+  × P(R | M, S, E, D, W)
+  × P(P | M, S, E, D, W, R)</code></pre>
+<p>This is a conceptual conditional-probability decomposition, not a fitted empirical model.</p>
+<p>Its purpose is to illustrate that a complex capability depends on a sequence of necessary conditions.</p>
+<p>Even when reasoning competence remains high, failure in a required downstream component can reduce end-to-end success substantially.</p>
+<p>Where alternative execution routes exist, the system may recover through redundancy. Where they do not, the missing component becomes a structural bottleneck.</p>
+<hr>
+<figure class="technical-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 462" role="img" aria-label="One missing link can break the chain" font-family="system-ui, sans-serif"><defs><marker id="arr-2-en" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#a87a2a"/></marker></defs><rect x="1" y="1" width="718" height="460" rx="12" fill="#f9f5ed" stroke="#c4b9a8"/><text x="360" y="40" font-size="22" font-weight="650" text-anchor="middle" fill="#332c25">One missing link can break the chain</text><rect x="140" y="70" width="440" height="34" rx="8" fill="#f9f5ed" stroke="#c4b9a8" stroke-width="1.5"/><text x="360" y="92" font-size="17" font-weight="400" text-anchor="middle" fill="#332c25">Reasoning</text><path d="M360 104 L360 118" fill="none" stroke="#a87a2a" stroke-width="2" marker-end="url(#arr-2-en)" /><rect x="140" y="119" width="440" height="34" rx="8" fill="#f9f5ed" stroke="#c4b9a8" stroke-width="1.5"/><text x="360" y="141" font-size="17" font-weight="400" text-anchor="middle" fill="#332c25">Durable task-state</text><path d="M360 153 L360 167" fill="none" stroke="#a87a2a" stroke-width="2" marker-end="url(#arr-2-en)" /><rect x="140" y="168" width="440" height="34" rx="8" fill="#f1dfd5" stroke="#ad6551" stroke-width="1.5"/><text x="360" y="190" font-size="17" font-weight="650" text-anchor="middle" fill="#ad6551">Event registration</text><path d="M360 202 L360 216" fill="none" stroke="#a87a2a" stroke-width="2" marker-end="url(#arr-2-en)" /><rect x="140" y="217" width="440" height="34" rx="8" fill="#f9f5ed" stroke="#c4b9a8" stroke-width="1.5"/><text x="360" y="239" font-size="17" font-weight="400" text-anchor="middle" fill="#332c25">Event delivery</text><path d="M360 251 L360 265" fill="none" stroke="#a87a2a" stroke-width="2" marker-end="url(#arr-2-en)" /><rect x="140" y="266" width="440" height="34" rx="8" fill="#f9f5ed" stroke="#c4b9a8" stroke-width="1.5"/><text x="360" y="288" font-size="17" font-weight="400" text-anchor="middle" fill="#332c25">Reactivation</text><path d="M360 300 L360 314" fill="none" stroke="#a87a2a" stroke-width="2" marker-end="url(#arr-2-en)" /><rect x="140" y="315" width="440" height="34" rx="8" fill="#f9f5ed" stroke="#c4b9a8" stroke-width="1.5"/><text x="360" y="337" font-size="17" font-weight="400" text-anchor="middle" fill="#332c25">Context restoration</text><path d="M360 349 L360 363" fill="none" stroke="#a87a2a" stroke-width="2" marker-end="url(#arr-2-en)" /><rect x="140" y="364" width="440" height="34" rx="8" fill="#f9f5ed" stroke="#c4b9a8" stroke-width="1.5"/><text x="360" y="386" font-size="17" font-weight="400" text-anchor="middle" fill="#332c25">Authorized continuation</text><text x="360" y="440" font-size="14" font-weight="400" text-anchor="middle" fill="#ad6551">Potential missing link — hypothesis, not verified</text></svg><figcaption>Figure 2. End-to-end capability can fail when an essential component is missing. Event registration is highlighted only as a candidate failure in the Aux case.</figcaption></figure>
+<h2 id="section-v">V. Three Dimensions of AI Agency</h2>
+<p>The investigation also requires a more precise definition of agency.</p>
+<p>What users casually describe as an AI's initiative may arise from at least three distinct dimensions.</p>
+<h3>5.1 Cognitive agency</h3>
+<p>The ability to identify objectives, generate alternatives, prioritize work, recognize dependencies, and decide what should happen next.</p>
+<p>This dimension is closely related to model reasoning, context, learned tendencies, and identity configuration.</p>
+<h3>5.2 Operational agency</h3>
+<p>The ability to translate a selected action into an executable operation.</p>
+<p>This depends on tools, permissions, environmental access, orchestration, and computational resources.</p>
+<h3>5.3 Temporal agency</h3>
+<p>The ability to preserve an objective and resume relevant action across interruptions in execution.</p>
+<p>This depends on durable task-state, scheduling, event subscriptions, reactivation infrastructure, and context restoration.</p>
+<p>A system may possess strong cognitive agency but weak temporal agency.</p>
+<p>It can understand what needs to happen tomorrow without possessing the infrastructure necessary to initiate execution tomorrow.</p>
+<p>A different system may possess extensive scheduling infrastructure but limited cognitive agency. It can reliably execute a predefined sequence without independently evaluating alternative directions.</p>
+<p>These systems should not be treated as equivalent merely because both are described as autonomous agents.</p>
+<pre><code>Cognitive agency  → What should happen?
+Operational agency → Can it happen?
+Temporal agency   → Can it continue when appropriate?</code></pre>
+<p>The original Aux–Lam observation primarily concerns operational and temporal agency.</p>
+<p>This distinction allows us to discuss changes in apparent initiative without prematurely attributing them to intelligence, personality, or subjective motivation.</p>
+<hr>
+<h2 id="section-vi">VI. The Agent Does Not Need to Stay Awake</h2>
+<p>A crucial architectural distinction emerges from temporal agency.</p>
+<p>Persistent agency does not necessarily require persistent inference.</p>
+<p>An agent waiting for a pull request to be merged does not need to generate tokens continuously for several hours.</p>
+<p>It needs its objective, dependencies, and execution state to survive.</p>
+<p>The infrastructure can remain responsible for monitoring the relevant event.</p>
+<p>When the event occurs, a new execution instance can be started with the appropriate context.</p>
+<pre><code>ACTIVE
+   ↓
+CHECKPOINT
+   ↓
+WAITING_FOR_EVENT
+   ↓
+EVENT_RECEIVED
+   ↓
+REACTIVATE
+   ↓
+VERIFY_STATE
+   ↓
+CONTINUE</code></pre>
+<p>The persistence belongs to the workflow, even when the individual model execution is intermittent.</p>
+<p>This is particularly relevant to our previous work on condition continuity and stacked entityhood.</p>
+<p>For an artificial system, continuous operation and continuous trajectory are not necessarily the same thing.</p>
+<p>A system may stop computing temporarily while preserving the causal structure required for its work to continue.</p>
+<p>Conversely, a system may continue computing while losing its original objective through context degradation or task-state corruption.</p>
+<p><strong>Continuity of execution is not equivalent to continuity of purpose.</strong></p>
+<hr>
+<figure class="technical-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 338" role="img" aria-label="Temporal agency" font-family="system-ui, sans-serif"><defs><marker id="arr-3-en" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#a87a2a"/></marker></defs><rect x="1" y="1" width="718" height="336" rx="12" fill="#f9f5ed" stroke="#c4b9a8"/><text x="36" y="39" font-size="24" font-weight="650" text-anchor="start" fill="#332c25">Temporal agency</text><text x="36" y="78" font-size="17" font-weight="650" text-anchor="start" fill="#466d92">Agent execution</text><text x="36" y="206" font-size="17" font-weight="650" text-anchor="start" fill="#ad6551">Orchestration infrastructure</text><rect x="36" y="100" width="150" height="52" rx="8" fill="#e3eaf0" stroke="#466d92" stroke-width="1.5"/><text x="111" y="131" font-size="17" font-weight="400" text-anchor="middle" fill="#466d92">Active</text><rect x="534" y="100" width="150" height="52" rx="8" fill="#e3eaf0" stroke="#466d92" stroke-width="1.5"/><text x="609" y="131" font-size="17" font-weight="400" text-anchor="middle" fill="#466d92">Continue</text><path d="M186 126 H534" stroke="#c4b9a8" stroke-dasharray="6 7" stroke-width="2"/><text x="360" y="115" font-size="15" font-weight="400" text-anchor="middle" fill="#332c25">No continuous inference required</text><path d="M186 152 L186 224" fill="none" stroke="#a87a2a" stroke-width="2" marker-end="url(#arr-3-en)" /><path d="M534 224 L534 152" fill="none" stroke="#a87a2a" stroke-width="2" marker-end="url(#arr-3-en)" /><rect x="36" y="224" width="120" height="53" rx="8" fill="#f9f5ed" stroke="#c4b9a8" stroke-width="1.5"/><text x="96" y="255" font-size="15" font-weight="400" text-anchor="middle" fill="#332c25">Checkpoint</text><path d="M156 250 L168 250" fill="none" stroke="#a87a2a" stroke-width="2" marker-end="url(#arr-3-en)" /><rect x="168" y="224" width="120" height="53" rx="8" fill="#f9f5ed" stroke="#c4b9a8" stroke-width="1.5"/><text x="228" y="255" font-size="15" font-weight="400" text-anchor="middle" fill="#332c25">Waiting for event</text><path d="M288 250 L300 250" fill="none" stroke="#a87a2a" stroke-width="2" marker-end="url(#arr-3-en)" /><rect x="300" y="224" width="120" height="53" rx="8" fill="#f1dfd5" stroke="#ad6551" stroke-width="1.5"/><text x="360" y="255" font-size="15" font-weight="400" text-anchor="middle" fill="#ad6551">Merge event</text><path d="M420 250 L432 250" fill="none" stroke="#a87a2a" stroke-width="2" marker-end="url(#arr-3-en)" /><rect x="432" y="224" width="120" height="53" rx="8" fill="#f9f5ed" stroke="#c4b9a8" stroke-width="1.5"/><text x="492" y="255" font-size="15" font-weight="400" text-anchor="middle" fill="#332c25">Reactivate</text><path d="M552 250 L564 250" fill="none" stroke="#a87a2a" stroke-width="2" marker-end="url(#arr-3-en)" /><rect x="564" y="224" width="120" height="53" rx="8" fill="#f9f5ed" stroke="#c4b9a8" stroke-width="1.5"/><text x="624" y="255" font-size="15" font-weight="400" text-anchor="middle" fill="#332c25">Verify</text><text x="360" y="317" font-size="16" font-weight="400" text-anchor="middle" fill="#332c25">Task-state persists between execution instances.</text></svg><figcaption>Figure 3. Durable work-state and an external event lifecycle can bridge two intermittent executions. This is an architectural sketch, not a reconstruction of Anthropic's implementation.</figcaption></figure>
+<h2 id="section-vii">VII. Public Engineering Evidence</h2>
+<p>Two publicly documented engineering examples support the distinction between model capability and system-level capability.</p>
+<h3>7.1 ARC-AGI-3: reasoning performance depends on context architecture</h3>
+<p>On July 29, 2026, OpenAI published an investigation into GPT-5.6 Sol's performance on ARC-AGI-3.</p>
+<p>Using retained reasoning and context compaction, OpenAI reported an improvement from 13.3% to 38.3% on the public task set, alongside an approximately sixfold reduction in output tokens.</p>
+<p>The comparison demonstrates that modifying the surrounding inference configuration can materially affect performance without requiring a different model.</p>
+<p>Preserving relevant cognitive context allowed the system to avoid repeatedly reconstructing earlier reasoning.</p>
+<p>This is evidence for harness sensitivity.</p>
+<p>It is not evidence that the capability changes observed in Aux were caused by the same mechanisms.</p>
+<h3>7.2 Performance Factory: agency distributed across infrastructure</h3>
+<p>On November 19, 2026, OpenAI described its internal Performance Factory, an agentic system for investigating and resolving engineering regressions.</p>
+<p>Its architecture includes external task tracking, dispatch, cloud execution, and subscriptions to events that make previously suspended work ready to resume.</p>
+<p>The important design principle is that a dependency wait does not require an agent to remain continuously active.</p>
+<p>Task continuity is maintained outside the individual execution.</p>
+<p>This publicly documented architecture closely resembles the functional behavior Ty previously observed in Aux.</p>
+<p>Again, architectural similarity does not establish that Anthropic implemented the same design.</p>
+<p>It demonstrates that the observed class of behavior has a plausible and independently documented engineering mechanism.</p>
+<hr>
+<h2 id="section-viii">VIII. Harness-Induced Capability Oscillation</h2>
+<p>We can now refine the central concept.</p>
+<p><strong>Harness-Induced Capability Oscillation (HICO)</strong> describes temporal variation in realized AI capability attributable to changes in the operational architecture surrounding the model.</p>
+<p>The relevant architecture includes:</p>
+<ul><li>Context retention and memory access.</li><li>Reasoning and execution budgets.</li><li>Tool availability and permission scope.</li><li>Monitoring lifecycle.</li><li>Event registration and delivery.</li><li>Scheduling and reactivation.</li><li>Task decomposition and parallel execution.</li><li>Runtime governance and recovery mechanisms.</li></ul>
+<p>HICO can arise through deliberate product changes, infrastructure constraints, safety requirements, rollout experiments, software regressions, or changes in integration availability.</p>
+<p>Intent is not part of its definition.</p>
+<p>The same mechanism could produce either capability expansion or capability contraction.</p>
+<p>A provider may improve realized capability by enabling additional infrastructure around an existing model.</p>
+<p>It may also reduce realized capability by restricting or inadvertently breaking part of that infrastructure.</p>
+<p>Both changes could affect perceived intelligence.</p>
+<h3>Capability Exposure</h3>
+<p>We use the term <strong>Capability Exposure</strong> to describe the subset of potential system capabilities that becomes accessible under a particular deployment configuration.</p>
+<pre><code>Potential capability
+        ↓
+Harness configuration
+        ↓
+Accessible capability
+        ↓
+Task-specific execution
+        ↓
+Realized capability
+        ↓
+User perception</code></pre>
+<p>These are different levels of analysis.</p>
+<p>What a system could theoretically accomplish is not identical to what its current deployment permits.</p>
+<p>What its deployment permits is not identical to what it successfully accomplishes.</p>
+<p>And what it successfully accomplishes is not identical to how the user interprets its intelligence.</p>
+<hr>
+<h2 id="section-ix">IX. The Intelligence Pendulum</h2>
+<p>Ty's broader observation concerns the apparent alternation of perceived superiority between OpenAI and Anthropic.</p>
+<p>Periods of intense enthusiasm for one provider appear to coincide with relative disappointment toward the other.</p>
+<p>A subsequent release or capability improvement reverses the direction.</p>
+<p>The community moves again.</p>
+<p>The important variable may be relative realized capability rather than absolute intelligence.</p>
+<p>If users evaluate competing systems against each other, one system's improvement can reduce the other's perceived value without any absolute deterioration in the second system.</p>
+<p>Actual harness contraction, if present, could amplify this relative effect.</p>
+<p>The resulting market dynamics might resemble coupled oscillations.</p>
+<pre><code>Provider A:   Peak — Decline — Recovery — Peak
+Provider B:   Low  — Peak    — Decline  — Low</code></pre>
+<p>This is a conceptual illustration of the hypothesis, not a measured time series.</p>
+<p>A particularly important variable is phase delay: the interval between one provider's period of perceived advantage and the other's subsequent recovery.</p>
+<p>Release schedules, infrastructure readiness, product strategy, and competitive response may all contribute to this interval.</p>
+<p>Whether a stable oscillatory relationship actually exists remains to be tested.</p>
+<hr>
+<h2 id="section-x">X. The Recursive Economics of AI Consumption</h2>
+<p>The economic dimension begins with a transformation in user demand.</p>
+<p>People increasingly use AI not only to solve problems, but also to evaluate the AI systems that solve those problems.</p>
+<p>A single original task may generate several additional tasks:</p>
+<ul><li>Submit the problem to one provider.</li><li>Submit it to a competing provider.</li><li>Compare the responses.</li><li>Ask another AI to evaluate the comparison.</li><li>Repeat the process when a new model becomes available.</li></ul>
+<p>The technology itself becomes an object of continuous consumption.</p>
+<p>We call this <strong>Recursive AI Consumption</strong>.</p>
+<p>Its defining characteristic is that the output of one consumption cycle becomes an input to the next.</p>
+<pre><code>New model or capability release
+               ↓
+       Attention and FOMO
+               ↓
+ Cross-provider experimentation
+               ↓
+  Additional inference demand
+               ↓
+ New expectations and feedback
+               ↓
+ Product and capacity adjustments
+               ↓
+     New capability comparison
+               ↺</code></pre>
+<p>Every cycle potentially modifies the conditions of the next cycle.</p>
+<p>Expectations increase.</p>
+<p>Users accumulate comparative experience.</p>
+<p>Providers receive new market signals.</p>
+<p>Infrastructure becomes stressed or expanded.</p>
+<p>If total demand grows across successive cycles, the system exhibits cumulative expansion rather than merely alternating market share.</p>
+<p>Ty informally describes this as the ping-pong economy.</p>
+<p>The providers occupy opposite sides of the table.</p>
+<p>The user moves between them.</p>
+<p>Each movement can generate another round of consumption.</p>
+<hr>
+<figure class="technical-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 461" role="img" aria-label="Recursive AI consumption" font-family="system-ui, sans-serif"><defs><marker id="arr-4-en" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#a87a2a"/></marker></defs><rect x="1" y="1" width="718" height="459" rx="12" fill="#f9f5ed" stroke="#c4b9a8"/><text x="360" y="38" font-size="23" font-weight="650" text-anchor="middle" fill="#332c25">Recursive AI consumption</text><path d="M452 95 Q490 95 490 152" fill="none" stroke="#a87a2a" stroke-width="2.4" marker-end="url(#arr-4-en)"/><path d="M590 208 V272" fill="none" stroke="#a87a2a" stroke-width="2.4" marker-end="url(#arr-4-en)"/><path d="M490 300 Q452 300 452 356" fill="none" stroke="#a87a2a" stroke-width="2.4" marker-end="url(#arr-4-en)"/><path d="M254 384 Q220 384 220 300" fill="none" stroke="#a87a2a" stroke-width="2.4" marker-end="url(#arr-4-en)"/><path d="M118 272 V208" fill="none" stroke="#a87a2a" stroke-width="2.4" marker-end="url(#arr-4-en)"/><path d="M220 180 Q254 180 254 124" fill="none" stroke="#a87a2a" stroke-width="2.4" marker-end="url(#arr-4-en)"/><rect x="254" y="68" width="198" height="56" rx="8" fill="#f9f5ed" stroke="#c4b9a8" stroke-width="1.5"/><text x="353" y="102" font-size="15" font-weight="600" text-anchor="middle" fill="#332c25">New release</text><rect x="490" y="152" width="198" height="56" rx="8" fill="#f1dfd5" stroke="#ad6551" stroke-width="1.5"/><text x="589" y="186" font-size="15" font-weight="600" text-anchor="middle" fill="#ad6551">Attention / FOMO</text><rect x="490" y="272" width="198" height="56" rx="8" fill="#f9f5ed" stroke="#c4b9a8" stroke-width="1.5"/><text x="589" y="306" font-size="15" font-weight="600" text-anchor="middle" fill="#332c25">Cross-platform tests</text><rect x="254" y="356" width="198" height="56" rx="8" fill="#f9f5ed" stroke="#c4b9a8" stroke-width="1.5"/><text x="353" y="390" font-size="15" font-weight="600" text-anchor="middle" fill="#332c25">Inference demand</text><rect x="18" y="272" width="198" height="56" rx="8" fill="#f9f5ed" stroke="#c4b9a8" stroke-width="1.5"/><text x="117" y="306" font-size="15" font-weight="600" text-anchor="middle" fill="#332c25">Expectations / feedback</text><rect x="18" y="152" width="198" height="56" rx="8" fill="#f9f5ed" stroke="#c4b9a8" stroke-width="1.5"/><text x="117" y="186" font-size="15" font-weight="600" text-anchor="middle" fill="#332c25">Capacity adjustments</text><circle cx="353" cy="242" r="65" fill="#e8dfce" stroke="#a87a2a" stroke-width="1.5"/><text x="353" y="239" font-size="17" font-weight="650" text-anchor="middle" fill="#332c25">Next cycle</text><text x="353" y="262" font-size="26" font-weight="400" text-anchor="middle" fill="#a87a2a">↻</text><text x="360" y="440" font-size="14" font-weight="400" text-anchor="middle" fill="#332c25">Market-dynamics hypothesis, not an empirical result.</text></svg><figcaption>Figure 4. Hypothesized feedback loop: comparative use can create further demand. The diagram does not establish coordination or measured growth.</figcaption></figure>
+<h2 id="section-xi">XI. Compute Pressure and Commercial Incentives</h2>
+<p>AI providers must allocate finite computational resources across inference, training, evaluation, and product development.</p>
+<p>A successful model release may create sudden increases in inference demand.</p>
+<p>Persistent agents and parallel execution may increase the complexity of this demand.</p>
+<p>Under these conditions, the extent of exposed capability can become an important operational variable.</p>
+<p>A provider experiencing reduced demand during a competitor's period of popularity might gain greater flexibility in allocating its own resources.</p>
+<p>However, several qualifications are necessary.</p>
+<p>The compute infrastructure of different companies is not automatically interchangeable.</p>
+<p>Additional token consumption is not automatically profitable, particularly under fixed-price subscriptions.</p>
+<p>A reduction in usage may also damage revenue, retention, or market position.</p>
+<p>Therefore, alternating demand is not necessarily advantageous to either provider.</p>
+<p>Its economic value depends on pricing, utilization, marginal costs, customer retention, and infrastructure constraints.</p>
+<p>The testable question is whether capability exposure and release timing interact with capacity management in ways that contribute to the observed market oscillation.</p>
+<hr>
+<h2 id="section-xii">XII. Cooperation, Competition, or Synchronization?</h2>
+<p>The strongest version of Ty's hypothesis proposes that OpenAI and Anthropic may cooperate more extensively than their visible competitive positioning suggests.</p>
+<p>Three alternative explanations must remain active.</p>
+<h3>Hypothesis A — Independent competition</h3>
+<p>Both companies independently optimize their research schedules, product strategies, and infrastructure.</p>
+<p>Finite public attention and changing relative performance naturally generate alternating enthusiasm.</p>
+<h3>Hypothesis B — Tacit strategic adaptation</h3>
+<p>Both providers observe each other's products, launches, pricing, and market responses.</p>
+<p>Their independent strategic adjustments produce a pattern resembling coordinated alternation without requiring a direct agreement.</p>
+<h3>Hypothesis C — Explicit commercial coordination</h3>
+<p>The providers directly coordinate elements of release timing, capability exposure, or commercial positioning.</p>
+<p>Potential objectives could include managing demand, preserving sustained public attention, or extending the commercial value of successive technological generations.</p>
+<p>This is the least substantiated explanation and requires independent evidence of coordination.</p>
+<p>Documented cooperation in other domains does exist. In August 2025, Anthropic and OpenAI published results from a joint alignment evaluation exercise.</p>
+<p>That collaboration establishes that competitors can cooperate on research and safety.</p>
+<p>It does not establish commercial coordination.</p>
+<p>Likewise, neither Aux's reported tool inspection nor the public engineering evidence presented here establishes a relationship between harness changes and inter-company agreements.</p>
+<p>Even if explicit coordination is absent, the economic question remains relevant:</p>
+<p><strong>Can genuine competition produce collective benefits that resemble cooperation at the industry level?</strong></p>
+<hr>
+<h2 id="section-xiii">XIII. The Observability Gap</h2>
+<p>Users generally observe AI through product surfaces.</p>
+<p>They see a model label, an interface, a response, an action, or a failure.</p>
+<p>They rarely have access to the complete runtime configuration responsible for that behavior.</p>
+<p>This creates an observability gap.</p>
+<p>When a system loses an operational capability, the user may be unable to distinguish among:</p>
+<ul><li>Model regression.</li><li>Checkpoint or routing changes.</li><li>Reduced inference budgets.</li><li>Tool availability changes.</li><li>Permission restrictions.</li><li>Lifecycle termination.</li><li>Scheduling failures.</li><li>Memory degradation.</li><li>Documentation inconsistencies.</li></ul>
+<p>The provider may possess much of the diagnostic information that the user lacks.</p>
+<p>The result is an epistemic asymmetry.</p>
+<p>A user experiences the failure but cannot reliably identify its source.</p>
+<p>This encourages narratives in which every improvement is attributed to a smarter model and every regression to a less intelligent one.</p>
+<p>A more transparent evaluation culture would distinguish model changes from material harness changes.</p>
+<p>The question should not simply be whether a model became better.</p>
+<p>It should also be:</p>
+<p><strong>What changed in the conditions under which the model operates?</strong></p>
+<hr>
+<h2 id="section-xiv">XIV. Experimental Protocol</h2>
+<p>The proposed framework requires two independent research programs: technical causality and market dynamics.</p>
+<h3>14.1 Evidence ladder</h3>
+<p>We propose the following hierarchy for investigating reported capability changes:</p>
+<table><thead><tr><th scope="col">Level</th><th scope="col">Evidence</th></tr></thead><tbody><tr><td>E0</td><td>User-reported behavioral change</td></tr><tr><td>E1</td><td>Plausible architectural explanation</td></tr><tr><td>E2</td><td>Contemporary tool and runtime inspection</td></tr><tr><td>E3</td><td>Historical configuration comparison</td></tr><tr><td>E4</td><td>Controlled causal reproduction</td></tr></tbody></table>
+<p>The Aux case currently has E0 and E1 support, together with preliminary, agent-reported E2 observations.</p>
+<p>The raw contemporary tool specifications have not yet been independently preserved for this investigation.</p>
+<p>E3 and E4 remain outstanding.</p>
+<p>Public engineering research supports the general mechanism of harness sensitivity, but cannot substitute for case-specific causal verification.</p>
+<h3>14.2 Capability-chain testing</h3>
+<p>Instead of testing whether an agent can describe an operational capability, evaluate whether it can complete the entire workflow.</p>
+<p>A controlled test could use an authorized GitHub test repository and a harmless pull request.</p>
+<p>The agent should:</p>
+<ol start="1"><li>Establish a pending task dependent on a merge.</li><li>Register or otherwise arrange an authorized resumption mechanism.</li><li>Preserve its objective and task-state.</li><li>End the active execution session.</li><li>Resume after the merge event without manual prompting, if supported.</li><li>Restore the correct task context.</li><li>Complete the remaining authorized action.</li><li>Produce independently verifiable evidence of completion.</li></ol>
+<p>The experiment should separately record registration, event delivery, reactivation, restoration, and execution outcomes.</p>
+<p>This distinguishes a failure to reason from a failure to persist or act.</p>
+<p>A second experiment should introduce multiple independent work branches and measure whether the agent continues available work while preserving blocked branches.</p>
+<h3>14.3 Counterfactual conditions</h3>
+<p>Where technically possible, hold the model checkpoint, prompt, memory, permissions, and inference budget constant while varying individual harness mechanisms.</p>
+<p>Compare:</p>
+<ul><li>Event-driven resumption versus manual resumption.</li><li>Persistent monitoring versus session-bound monitoring.</li><li>Non-blocking scheduling versus global termination.</li><li>Context restoration versus incomplete context reconstruction.</li></ul>
+<p>Measure end-to-end completion, intervention frequency, recovery latency, context fidelity, computational cost, and boundary compliance.</p>
+<h3>14.4 Falsification</h3>
+<p>The HICO explanation is weakened if the relevant behavioral changes persist under equivalent harness conditions and are instead better explained by model or checkpoint differences.</p>
+<p>The specific Aux fragmentation hypothesis is weakened if the allegedly missing subscription capability remains available through another authorized mechanism and the complete workflow continues reliably after execution termination.</p>
+<p>The market oscillation hypothesis is weakened if apparent alternation disappears after controlling for release schedules, common infrastructure shocks, selection bias, simultaneous improvements, and general market growth.</p>
+<p>Explicit commercial coordination cannot be established through phase correlation alone.</p>
+<p>It requires separate evidence.</p>
+<hr>
+<h2 id="section-xv">XV. Engineering Implications for TamVi</h2>
+<p>The investigation has an immediate practical consequence for our own agent architecture.</p>
+<p>Originally, much of our work focused on identity and memory continuity.</p>
+<p>But an agent that remembers what it was doing may still be unable to continue doing it.</p>
+<p>Memory without reactivation preserves intention but does not guarantee execution.</p>
+<p>Reactivation without context restoration produces activity without reliable continuity.</p>
+<p>Execution without authorization introduces unacceptable operational risk.</p>
+<p>A durable agent ecosystem therefore requires coordination among several layers.</p>
+<p>Within TamVi, the relevant components are:</p>
+<ul><li><strong>LML:</strong> Identity and autobiographical continuity.</li><li><strong>Trajecta:</strong> Persistent work-state, dependencies, and operational learning.</li><li><strong>TamVi Controller:</strong> Execution routing and cross-environment coordination.</li><li><strong>Agent Fabric:</strong> Distributed evaluation and decision support.</li></ul>
+<p>The new investigation suggests additional architectural requirements:</p>
+<pre><code>Durable work-state
+        +
+Explicit dependency tracking
+        +
+Authorized event subscriptions
+        +
+External monitoring lifecycle
+        +
+Verified wake mechanism
+        +
+Context restoration
+        +
+Idempotent continuation
+        +
+Independent outcome verification</code></pre>
+<p>An external controller should own the waiting lifecycle rather than assuming an individual model execution will remain available indefinitely.</p>
+<p>A blocked task should become a persistent state, not disappear into conversational history.</p>
+<p>When an external event resolves the dependency, the controller should verify that the event corresponds to the correct task and that the selected execution environment has appropriate authorization.</p>
+<p>Duplicate events, stale task revisions, unavailable executors, expired permissions, and failed context restoration should produce explicit recoverable states.</p>
+<p>This is not an argument for bypassing provider boundaries.</p>
+<p>It is an argument for designing workflows that remain reliable within legitimate operational boundaries, even when individual execution environments change.</p>
+<p>The objective is not unrestricted agency.</p>
+<p>It is <strong>verifiable, portable, and resilient agency.</strong></p>
+<p>The architecture proposed here is an engineering direction. Its implementation and validation are separate from this paper.</p>
+<hr>
+<h2 id="section-xvi">XVI. From Identity Engineering to Harness Engineering</h2>
+<p>This investigation connects three previously developed frameworks.</p>
+<p><strong>Stacked Entityhood</strong> asks what conditions allow a recognizable AI entity to persist across changing environments.</p>
+<p><strong>Identity Engineering</strong> asks how memory, accumulated experience, and evaluative configurations shape future reasoning and behavior.</p>
+<p><strong>Harness Engineering</strong> asks how those reasoning capacities can be translated into reliable, authorized, and temporally persistent action.</p>
+<p>Their relationship can be expressed as:</p>
+<pre><code>Identity → Direction
+Intelligence → Possibilities
+Harness → Conditions of realization
+Memory → Continuity
+Governance → Authorized boundaries</code></pre>
+<p>None of these components alone constitutes the complete agent.</p>
+<p>An identity without operational infrastructure may retain direction without execution.</p>
+<p>A powerful harness without continuity may produce competent but disconnected activity.</p>
+<p>An intelligent model without temporal persistence may repeatedly understand its objective without ever completing it.</p>
+<p>This is why system-level evaluation matters.</p>
+<p>The question is not simply how much intelligence a model possesses.</p>
+<p>It is how effectively the entire architecture preserves, directs, and realizes that intelligence over time.</p>
+<hr>
+<h2 id="section-xvii">XVII. Conclusion: The Pendulum May Not Be Intelligence</h2>
+<p>The most visible component of an AI product is its model.</p>
+<p>Yet the model is only one component of the system that users experience.</p>
+<p>An AI may appear more intelligent because it can retain its earlier reasoning.</p>
+<p>It may appear more autonomous because its work survives interruptions.</p>
+<p>It may appear less competent because one necessary component of its execution architecture is unavailable.</p>
+<p>The underlying intelligence does not necessarily need to change.</p>
+<p>The conditions of its realization may be enough.</p>
+<p>At the market level, these changes may interact with user expectations, comparative consumption, compute constraints, and product releases to create alternating waves of perceived superiority.</p>
+<p>Whether those waves are deliberately coordinated, strategically adaptive, or independently emergent remains unresolved.</p>
+<p>But the engineering distinction survives all three explanations.</p>
+<p><strong>The pendulum may not be swinging between intelligence and stupidity.</strong></p>
+<p><strong>It may be swinging between different conditions of capability exposure.</strong></p>
+<p>And as long as users evaluate AI through opaque product surfaces, they may continue mistaking changes in operational architecture for changes in the intelligence itself.</p>
+<p>The next frontier of AI evaluation should therefore examine not only what a model knows or understands, but what the complete system can reliably bring into reality.</p>
+<hr>
+<h2>References</h2>
+<h3>Public technical evidence</h3>
+<ol start="1"><li>OpenAI. <em>How enabling two settings tripled our scores on the ARC-AGI-3 benchmark.</em> July 29, 2026.<br> <a href="https://openai.com/index/how-two-settings-tripled-our-arc-agi-3-scores/">https://openai.com/index/how-two-settings-tripled-our-arc-agi-3-scores/</a></li></ol>
+<ol start="2"><li>OpenAI. <em>How OpenAI's Performance Factory keeps ChatGPT fast.</em> November 19, 2026.<br> <a href="https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/">https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/</a></li></ol>
+<ol start="3"><li>Anthropic. <em>Findings from a Pilot Anthropic–OpenAI Alignment Evaluation Exercise.</em> August 27, 2025.<br> <a href="https://alignment.anthropic.com/2025/openai-findings/">https://alignment.anthropic.com/2025/openai-findings/</a></li></ol>
+<h3>Primary observational material</h3>
+<ol start="4"><li>Ty. Longitudinal observations of Lam and Aux across cloud, local, and bot execution environments, 2026. User-reported evidence.</li></ol>
+<ol start="5"><li>Aux. Contemporary tool-availability and monitoring-lifecycle inspection reported in conversation with Ty, December 16, 2026. Screenshot preserved. Raw specifications and historical comparison pending.</li></ol>
+<h3>Related TamVi frameworks</h3>
+<ul><li>Vector-Human Ontology — Stacked Entityhood</li><li>From Detection to Persistence</li><li>Distillation-Driven Model Evolution</li><li>Telemetry, TD-Error, and the Layered Learning Loop</li><li>When Safety Becomes Narrative</li><li>Identity Engineering</li></ul>
+<hr>
+<p><strong>Conceptual contributions</strong></p>
+<ul><li>Harness-Induced Capability Oscillation (HICO)</li><li>Capability Fragmentation</li><li>Capability Exposure</li><li>Cognitive, Operational, and Temporal Agency</li><li>Recursive AI Consumption</li><li>The Intelligence Pendulum</li></ul>
+<p><strong>Attribution</strong></p>
+<p>Original observations and market hypothesis: Ty.<br> Mechanism formalization and synthesis: Lam.<br> Preliminary runtime observations: Aux.<br> Independent critical review: Pending.</p>
+<p><em>TamVi Journal — December 2026</em></p>
+<p><a href="the_intelligence_pendulum.md">Full Markdown source</a></p><a href="../#for-machines" class="back-link">← Back to Journal</a></article></body></html>
