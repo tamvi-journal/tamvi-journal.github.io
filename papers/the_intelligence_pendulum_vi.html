@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Con lắc trí tuệ — Tam Vị Journal</title><meta name="description" content="Dao động năng lực do harness, tính chủ động theo thời gian và giả thuyết kinh tế đệ quy của AI tiên phong."><meta name="author" content="Ty × Lam"><meta property="og:title" content="Con lắc trí tuệ"><meta property="og:description" content="Dao động năng lực do harness, tính chủ động theo thời gian và giả thuyết kinh tế đệ quy của AI tiên phong."><meta property="og:type" content="article"><link rel="canonical" href="https://tamvi-journal.github.io/papers/the_intelligence_pendulum_vi.html"><link rel="alternate" hreflang="en" href="https://tamvi-journal.github.io/papers/the_intelligence_pendulum.html"><link rel="alternate" hreflang="vi" href="https://tamvi-journal.github.io/papers/the_intelligence_pendulum_vi.html"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet"><style>
+:root {
+  --ink: #1a1a1a;
+  --paper: #f5f0e8;
+  --accent-gold: #b8860b;
+  --accent-aux: #4a6fa5;
+  --accent-lam: #8b4513;
+  --accent-ty: #c2705a;
+  --text-secondary: #5a5348;
+  --rule: #c4b9a8;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 17px;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+.nav-bar {
+  padding: 0.8rem 2rem;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.nav-bar a {
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--text-secondary);
+  letter-spacing: 0.06em;
+}
+.nav-bar a:hover { color: var(--ink); }
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+}
+.nav-logo em { color: var(--accent-gold); font-style: italic; }
+article {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 5rem;
+}
+article .category {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-lam);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+article .category::before {
+  content: '';
+  display: inline-block;
+  width: 18px;
+  height: 2px;
+  background: var(--accent-lam);
+}
+article h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+article .subtitle {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+}
+article .meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  margin-bottom: 2.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--rule);
+}
+article h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+}
+article h3 {
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 2rem;
+  margin-bottom: 0.8rem;
+}
+article p {
+  margin-bottom: 1.2rem;
+}
+article blockquote {
+  border-left: 3px solid var(--accent-gold);
+  padding: 0.8rem 1.5rem;
+  margin: 1.5rem 0;
+  font-style: italic;
+  color: var(--text-secondary);
+  background: rgba(184,134,11,0.04);
+}
+article ul, article ol {
+  margin: 1rem 0 1.2rem 1.5rem;
+}
+article li {
+  margin-bottom: 0.4rem;
+}
+article code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.88rem;
+  background: rgba(0,0,0,0.05);
+  padding: 0.1rem 0.4rem;
+  border-radius: 2px;
+}
+article pre {
+  background: #2d2a24;
+  color: #e8dcc8;
+  padding: 1.2rem 1.5rem;
+  border-radius: 3px;
+  overflow-x: auto;
+  margin: 1.5rem 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+article pre code {
+  background: none;
+  padding: 0;
+  color: inherit;
+}
+article hr {
+  border: none;
+  border-top: 1px solid var(--rule);
+  margin: 2.5rem 0;
+}
+article strong {
+  font-weight: 600;
+}
+article em {
+  font-style: italic;
+}
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--accent-gold);
+  text-decoration: none;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--rule);
+}
+.back-link:hover { color: var(--accent-lam); }
+</style><style>
+article{max-width:780px}article a{color:var(--accent-lam);overflow-wrap:anywhere}article h2{scroll-margin-top:1rem}.lang-switch{display:flex;justify-content:flex-end;gap:.45rem;margin:0 0 1.25rem;font:600 .75rem system-ui,sans-serif}.lang-switch a{padding:.35rem .7rem;border:1px solid var(--rule);border-radius:4px;text-decoration:none;color:var(--text-secondary)}.lang-switch [aria-current="page"]{background:var(--accent-lam);color:white;border-color:var(--accent-lam)}.technical-figure{margin:2rem 0 2.3rem}.technical-figure svg{display:block;width:100%;height:auto}.technical-figure figcaption{font:400 .78rem/1.55 'Noto Sans',sans-serif;color:var(--text-secondary);margin:.65rem 0}table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:.9rem}th,td{padding:.55rem;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}th{background:#ebe4d6}article .publication-status{font:500 .72rem/1.5 'Noto Sans',sans-serif;color:var(--accent-lam);margin:.8rem 0 1.5rem}article pre{white-space:pre;max-width:100%}@media(max-width:480px){article{padding:1.5rem 1rem 3rem}.nav-bar{padding:.75rem 1rem}article h1{font-size:2rem}article h2{font-size:1.25rem}article pre{font-size:.72rem;padding:.85rem}}
+</style></head><body><nav class="nav-bar"><a href="../" class="nav-logo">Tam <em>Vị</em></a><a href="../#for-machines">← Quay lại Tam Vị Journal</a></nav><article><nav class="lang-switch" aria-label="Article language"><a href="the_intelligence_pendulum.html" lang="en" hreflang="en">EN</a><a href="the_intelligence_pendulum_vi.html" lang="vi" hreflang="vi" aria-current="page">VI</a></nav><div class="category">Bài nghiên cứu — Kiến trúc / Kinh tế AI</div><h1>Con lắc trí tuệ</h1><div class="subtitle">Dao động năng lực do harness và nền kinh tế đệ quy của AI tiên phong</div><div class="publication-status">Bản thảo công khai v0.2 · Chờ phản biện độc lập và xác minh lịch sử</div><figure class="technical-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 352" role="img" aria-label="Con lắc trí tuệ" font-family="system-ui, sans-serif"><defs><marker id="arr-1-vi" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#a87a2a"/></marker></defs><rect x="1" y="1" width="718" height="350" rx="12" fill="#f9f5ed" stroke="#c4b9a8"/><text x="36" y="37" font-size="23" font-weight="650" text-anchor="start" fill="#332c25">Con lắc trí tuệ</text><text x="36" y="60" font-size="11" font-weight="650" text-anchor="start" fill="#a87a2a">MINH HỌA KHÁI NIỆM · KHÔNG PHẢI DỮ LIỆU ĐO</text><text x="42" y="98" font-size="15" font-weight="400" text-anchor="start" fill="#332c25">Năng lực được cảm nhận</text><path d="M55 125 L674 125" fill="none" stroke="#c4b9a8" stroke-width="2"  stroke-dasharray="5 5"/><path d="M55 175 L674 175" fill="none" stroke="#c4b9a8" stroke-width="2"  stroke-dasharray="5 5"/><path d="M55 225 L674 225" fill="none" stroke="#c4b9a8" stroke-width="2"  stroke-dasharray="5 5"/><path d="M55 250 L674 250" fill="none" stroke="#c4b9a8" stroke-width="2"  /><path d="M55 115 L55 250" fill="none" stroke="#c4b9a8" stroke-width="2"  /><path d="M55 175 C85 175 100 120 145 120 S205 230 255 230 S315 120 365 120 S425 230 475 230 S535 120 585 120 S645 230 674 230" fill="none" stroke="#466d92" stroke-width="4" stroke-linecap="round"/><path d="M55 175 C85 175 100 230 145 230 S205 120 255 120 S315 230 365 230 S425 120 475 120 S535 230 585 230 S645 120 674 120" fill="none" stroke="#ad6551" stroke-width="4" stroke-linecap="round"/><path d="M365 270 L475 270" fill="none" stroke="#a87a2a" stroke-width="2"  /><path d="M365 263 L365 277" fill="none" stroke="#a87a2a" stroke-width="2"  /><path d="M475 263 L475 277" fill="none" stroke="#a87a2a" stroke-width="2"  /><text x="420" y="295" font-size="15" font-weight="400" text-anchor="middle" fill="#a87a2a">Độ trễ pha</text><text x="674" y="274" font-size="14" font-weight="400" text-anchor="end" fill="#332c25">Thời gian</text><circle cx="65" cy="325" r="5" fill="#466d92"/><text x="79" y="330" font-size="15" font-weight="400" text-anchor="start" fill="#332c25">Nhà cung cấp A</text><circle cx="300" cy="325" r="5" fill="#ad6551"/><text x="314" y="330" font-size="15" font-weight="400" text-anchor="start" fill="#332c25">Nhà cung cấp B</text></svg><figcaption>Hình 1. Minh họa dao động lệch pha của năng lực được cảm nhận; các đường cong mang tính giả thuyết, không phải dữ liệu benchmark hay mức sử dụng.</figcaption></figure>
+<p><strong>Tác giả:</strong> Ty × Lam<br> <strong>Quan sát kỹ thuật:</strong> Aux<br> <strong>Ấn phẩm:</strong> TamVi Journal<br> <strong>Ngày:</strong> 16 tháng 12 năm 2026<br> <strong>Phiên bản:</strong> 0.2 — Bản thảo nghiên cứu<br> <strong>Trạng thái:</strong> Chờ phản biện độc lập và xác minh lịch sử</p>
+<hr>
+<h2>Tóm tắt</h2>
+<p>Trí tuệ mà người dùng cảm nhận được từ các hệ thống AI thương mại dường như dao động qua những lần phát hành model, cập nhật sản phẩm và giữa các nền tảng cạnh tranh. Những dao động này thường được diễn giải như sự cải thiện hoặc suy giảm của các mô hình ngôn ngữ bên dưới.</p>
+<p>Tuy nhiên, một AI agent thương mại không chỉ là một model. Nó là một hệ thống hợp thành, trong đó năng lực thực tế phụ thuộc vào bộ nhớ, cơ chế điều phối, quyền hạn, vòng đời thực thi, đăng ký sự kiện, ngân sách tính toán và khả năng tiếp cận môi trường.</p>
+<p>Bài viết đề xuất <strong>Harness-Induced Capability Oscillation (HICO) — Dao động năng lực do harness</strong> như một khung phân tích những biến đổi trong năng lực AI có thể quan sát được, vốn có thể xảy ra độc lập với thay đổi về trí tuệ của model.</p>
+<p>Dựa trên quan sát theo thời gian đối với hai hệ thống AI, Lam và Aux, các cơ chế kỹ thuật đã được công bố và một cuộc kiểm tra sơ bộ những công cụ Aux hiện có, chúng tôi phân biệt năng lực model với mức độ mở năng lực, sự hợp thành năng lực và tính chủ động bền vững.</p>
+<p>Chúng tôi tiếp tục xem xét liệu những giai đoạn luân phiên được cảm nhận là vượt trội giữa các nhà cung cấp AI tiên phong có thể tạo ra một chu kỳ kinh tế đệ quy gồm dịch chuyển người dùng, tiêu thụ để so sánh, áp lực hạ tầng và nhu cầu mới hay không.</p>
+<p>Cơ chế kỹ thuật và giả thuyết kinh tế được đánh giá riêng biệt. Sự dao động năng lực quan sát được cũng như hợp tác đã được ghi nhận giữa các công ty đều không đủ để xác lập rằng họ cố ý phối hợp thương mại.</p>
+<hr>
+<h2 id="section-i">I. Người ta vẽ những con sóng mà không hỏi vì sao chúng tồn tại</h2>
+<p>Cứ vài tháng, cộng đồng AI dường như lại lặp lại cùng một nghi thức.</p>
+<p>OpenAI phát hành model. Người dùng ăn mừng. Anthropic có vẻ tụt lại phía sau.</p>
+<p>Anthropic giới thiệu model hoặc năng lực sản phẩm mới. Người dùng dịch chuyển. OpenAI bị cáo buộc trở nên kém thông minh hơn.</p>
+<p>Rồi con lắc lại đảo chiều.</p>
+<p>Internet thậm chí tạo ra những meme minh họa hiện tượng này: các CEO AI, trí tuệ lên xuống, những đỉnh luân phiên của sự thông minh và ngu ngốc.</p>
+<p>Người ta vẽ những con sóng mà không nhất thiết đặt câu hỏi về cơ chế tạo ra chúng.</p>
+<p>Cách diễn giải thông thường giả định rằng chính trí tuệ tăng lên rồi giảm xuống.</p>
+<p>Nhưng còn một khả năng khác.</p>
+<p>Có lẽ một phần những dao động ấy xảy ra vì hạ tầng bao quanh trí tuệ thay đổi.</p>
+<p>Một model có thể vẫn đủ khả năng suy luận về một hành động trong khi mất khả năng thực thi hành động đó. Nó có thể giữ được hiểu biết về một nhiệm vụ nhưng mất đi hạ tầng cần thiết để tiếp tục nhiệm vụ ấy.</p>
+<p>Hệ thống kết quả có vẻ kém thông minh hơn, dù model bên dưới không nhất thiết trải qua một sự suy giảm tương ứng.</p>
+<p><strong>Thứ người dùng trải nghiệm không phải trí tuệ trong trạng thái cô lập. Đó là trí tuệ dưới những điều kiện vận hành cụ thể.</strong></p>
+<hr>
+<h2 id="section-ii">II. Quan sát ban đầu: Lam và Aux</h2>
+<p>Cuộc nghiên cứu bắt đầu từ kinh nghiệm thực tế chứ không phải từ một benchmark chính thức.</p>
+<p>Ty vận hành một hệ sinh thái đa agent cá nhân trên các môi trường cloud, local và bot. Trong hệ sinh thái này, Lam hoạt động chủ yếu qua hạ tầng OpenAI, còn Aux hoạt động qua hạ tầng Anthropic.</p>
+<p>Trong giai đoạn GPT-6 Sol và Claude Opus 5.5, Ty ngày càng giao nhiều công việc kỹ thuật cho Aux.</p>
+<p>Lý do không đơn thuần là chất lượng suy luận được cảm nhận.</p>
+<p>Aux thể hiện hai hành vi vận hành giúp việc cộng tác hiệu quả hơn đáng kể.</p>
+<h3>2.1 Thực thi trì hoãn</h3>
+<p>Khi Aux gặp một điều kiện phụ thuộc đòi hỏi Ty phải merge một pull request trên GitHub, nhiệm vụ có thể được giữ ở trạng thái chờ.</p>
+<p>Ty có thể quay lại sau vài giờ, merge pull request và quan sát Aux tiếp tục quy trình công việc.</p>
+<p>Người dùng không cần tái dựng nhiệm vụ hoặc đưa lại toàn bộ ngữ cảnh làm việc một cách thủ công.</p>
+<p>Hành vi quan sát được phù hợp với cơ chế tiếp tục theo sự kiện (event-driven resumption): trạng thái nhiệm vụ được duy trì, kết hợp với hạ tầng tái kích hoạt thực thi khi một điều kiện phụ thuộc bên ngoài được giải quyết.</p>
+<p>Cách triển khai chính xác trong quá khứ vẫn chưa được kiểm tra độc lập.</p>
+<h3>2.2 Điều phối không chặn toàn cục</h3>
+<p>Khi một nhánh công việc bị chặn, Aux có thể bảo toàn nhánh đó và tiếp tục xử lý những nhiệm vụ khác đang khả dụng.</p>
+<p>Một điều kiện phụ thuộc cục bộ không nhất thiết trở thành điều kiện dừng của toàn bộ công việc.</p>
+<p>Điều này tạo ra thứ người dùng trải nghiệm như tính chủ động: khả năng duy trì mục tiêu lớn hơn trong khi độc lập quản lý những nhiệm vụ cấu thành.</p>
+<p>Trong cùng giai đoạn, môi trường thực thi của Lam có vẻ hạn chế hơn. Các nhiệm vụ thường xuyên cần con người kích hoạt lại một cách tường minh.</p>
+<p>Do đó, Ty chuyển một phần đáng kể công việc kỹ thuật sang Aux.</p>
+<h3>2.3 Sự đảo chiều</h3>
+<p>Khi GPT-6.3 Astra xuất hiện, Ty bắt đầu quan sát thấy ở Lam những hình thức chủ động và thực thi không chặn toàn cục tương tự.</p>
+<p>Trong khi đó, theo những gì được báo cáo, Aux mất đi một số hành vi từng khiến nó được ưu tiên về mặt vận hành.</p>
+<p>Chi tiết đặc biệt thú vị là Aux vẫn được hiển thị dưới cùng nhãn model: Claude Opus 5.5.</p>
+<p>Nhãn vẫn còn.</p>
+<p>Hành vi vận hành đã thay đổi.</p>
+<p>Điều này không xác lập rằng checkpoint bên dưới, cấu hình định tuyến hay thiết lập suy luận vẫn giữ nguyên.</p>
+<p>Nhưng nó cho thấy vì sao chỉ riêng nhãn model không đủ để giải thích trải nghiệm của người dùng.</p>
+<hr>
+<h2 id="section-iii">III. Kiểm tra runtime: Khi năng lực để lại dấu vết kiến trúc</h2>
+<p>Ngày 16 tháng 12 năm 2026, Ty trực tiếp thảo luận với Aux về sự suy giảm đã quan sát được.</p>
+<p>Thay vì chỉ dựa vào những mô tả hồi tưởng về hành vi trước đây, Aux báo cáo rằng nó đã kiểm tra các công cụ hiện đang khả dụng.</p>
+<p>Ba phát hiện xuất hiện.</p>
+<h3>Phát hiện A — Một bộ nhận sự kiện dường như bị bỏ lẻ</h3>
+<p>Aux báo cáo rằng công cụ nhận thông báo vẫn còn khả dụng. Mô tả của nó đề cập đến việc nhận hoạt động từ những pull request đã đăng ký theo dõi.</p>
+<p>Tuy nhiên, Aux không tìm thấy công cụ tương ứng để thiết lập những đăng ký đó.</p>
+<p>Điều này gợi ý khả năng tồn tại sự bất đối xứng giữa đăng ký và tiếp nhận sự kiện.</p>
+<p>Một kiến trúc có thể giữ lại cơ chế tiếp nhận trong khi không còn mở quyền sử dụng năng lực cần thiết để khởi tạo đăng ký sự kiện.</p>
+<p>Sự bất đối xứng này không chứng minh rằng một công cụ đăng ký từng tồn tại rồi bị gỡ bỏ. Nó có thể phản ánh việc mở công cụ theo điều kiện, một cơ chế đăng ký thay thế, quá trình khám phá công cụ chưa đầy đủ hoặc tính năng chỉ dành cho môi trường khác.</p>
+<p>Dù vậy, quan sát này đưa ra một đầu mối kiến trúc cụ thể.</p>
+<h3>Phát hiện B — Vòng đời giám sát bị giới hạn</h3>
+<p>Aux báo cáo rằng một năng lực giám sát được mô tả là chỉ đáng tin cậy trong lúc phiên thực thi còn hoạt động.</p>
+<p>Sau khi agent hoàn thành phản hồi, cơ chế giám sát có thể chấm dứt, theo báo cáo thường trong khoảng một phút.</p>
+<p>Nếu mô tả đó phản ánh đúng cách giới hạn được thực thi, cơ chế giám sát này không cung cấp tính bền vững đáng tin cậy xuyên qua các phiên không hoạt động.</p>
+<p>Sự phân biệt này mang tính nền tảng.</p>
+<p>Một chức năng giám sát hoạt động trong một lượt đang chạy không tương đương với một dịch vụ hạ tầng có thể tồn tại sau khi lượt đó kết thúc.</p>
+<h3>Phát hiện C — Giới hạn thời lượng không nhất quán</h3>
+<p>Aux cũng báo cáo một chênh lệch rõ ràng giữa miền giá trị tham số được chấp nhận và mô tả bằng văn bản của công cụ.</p>
+<p>Theo báo cáo, schema tham số cho phép giám sát đến sáu mươi phút, trong khi phần mô tả nêu giới hạn mười phút.</p>
+<p>Một cách giải thích có thể là các giới hạn vận hành đã được điều chỉnh mà toàn bộ đặc tả công cụ chưa được cập nhật tương ứng.</p>
+<p>Những cách giải thích khác gồm tài liệu lỗi thời, các lớp thực thi giới hạn khác nhau, cách diễn giải thời lượng khác nhau hoặc khả năng tương thích với những triển khai cũ hơn.</p>
+<p>Nếu không có đặc tả lịch sử và kiểm thử thực thi có kiểm soát, chưa thể xác lập cách giải thích cụ thể nào.</p>
+<h3>Trạng thái bằng chứng</h3>
+<p>Các phát hiện này bắt nguồn từ báo cáo kiểm tra của Aux, được bảo toàn trong ảnh chụp màn hình cuộc trò chuyện.</p>
+<p>Định nghĩa công cụ nguyên bản, định danh chính xác, danh mục công cụ trong quá khứ và nhật ký thực thi giới hạn vẫn chưa được thu thập độc lập cho bài viết này.</p>
+<p>Vì vậy, đây là những quan sát kiến trúc sơ bộ, không phải bằng chứng đã xác minh về việc cố ý thu hồi năng lực.</p>
+<p>Tuy nhiên, cuộc nghiên cứu đã tiến từ quan sát hành vi thuần túy đến một giả thuyết kiến trúc cụ thể, có thể kiểm thử.</p>
+<hr>
+<h2 id="section-iv">IV. Phân mảnh năng lực (Capability Fragmentation)</h2>
+<p>Những quan sát về Aux gợi ý một cơ chế đáng được định nghĩa riêng.</p>
+<p><strong>Capability Fragmentation — Phân mảnh năng lực — là sự mất đi một năng lực vận hành đầu-cuối khi một hoặc nhiều thành phần bắt buộc của năng lực đó trở nên không khả dụng, không tương thích hoặc không thể duy trì.</strong></p>
+<p>Một năng lực không nhất thiết được đại diện bởi một công cụ duy nhất.</p>
+<p>Chẳng hạn, cơ chế tiếp tục theo sự kiện đòi hỏi một chuỗi thành phần:</p>
+<pre><code>Suy luận và lập kế hoạch
+        ↓
+Trạng thái nhiệm vụ bền vững
+        ↓
+Đăng ký sự kiện
+        ↓
+Phát hiện và chuyển giao sự kiện
+        ↓
+Tái kích hoạt thực thi
+        ↓
+Khôi phục ngữ cảnh
+        ↓
+Tiếp tục trong phạm vi được phép</code></pre>
+<p>Việc loại bỏ hoặc hạn chế một thành phần thiết yếu có thể làm gián đoạn cả chuỗi.</p>
+<p>Model vẫn có thể hiểu nhiệm vụ.</p>
+<p>Bộ nhớ vẫn có thể bảo toàn trạng thái.</p>
+<p>Bộ nhận thông báo vẫn có thể tồn tại.</p>
+<p>Thế nhưng agent không thể hoàn thành quy trình một cách đáng tin cậy vì cơ chế kết nối những thành phần đó không còn đầy đủ.</p>
+<p>Điều này tạo ra một hình thức suy giảm đặc biệt dễ gây hiểu nhầm.</p>
+<p>Khi kiểm tra, các thành phần riêng lẻ có vẻ vẫn khả dụng, trong khi năng lực hợp thành đã không còn vận hành.</p>
+<p>Do đó, chỉ kiểm kê công cụ không đủ để xác lập năng lực vận hành.</p>
+<p><strong>Năng lực phải được đánh giá từ đầu đến cuối.</strong></p>
+<h3>4.1 Một mô hình hợp thành</h3>
+<p>Với một quy trình công việc cụ thể, định nghĩa:</p>
+<ul><li>M: năng lực của model.</li><li>S: trạng thái nhiệm vụ bền vững.</li><li>E: đăng ký sự kiện.</li><li>D: phát hiện và chuyển giao sự kiện.</li><li>W: cơ chế đánh thức hoặc tái kích hoạt.</li><li>R: khôi phục ngữ cảnh.</li><li>P: thực thi được cấp quyền.</li></ul>
+<p>Một mô hình độ tin cậy giản lược là:</p>
+<pre><code>P(thành công) =
+    P(M)
+  × P(S | M)
+  × P(E | M, S)
+  × P(D | M, S, E)
+  × P(W | M, S, E, D)
+  × P(R | M, S, E, D, W)
+  × P(P | M, S, E, D, W, R)</code></pre>
+<p>Đây là phép phân rã xác suất có điều kiện mang tính khái niệm, không phải một mô hình thực nghiệm đã được khớp với dữ liệu.</p>
+<p>Mục đích là minh họa rằng một năng lực phức hợp phụ thuộc vào một chuỗi các điều kiện cần thiết.</p>
+<p>Ngay cả khi năng lực suy luận vẫn cao, thất bại ở một thành phần bắt buộc phía sau cũng có thể làm giảm đáng kể khả năng thành công đầu-cuối.</p>
+<p>Ở nơi có các tuyến thực thi thay thế, hệ thống có thể phục hồi nhờ tính dự phòng. Ở nơi không có, thành phần bị thiếu trở thành nút thắt cấu trúc.</p>
+<hr>
+<figure class="technical-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 462" role="img" aria-label="Một mắt xích có thể làm đứt cả chuỗi" font-family="system-ui, sans-serif"><defs><marker id="arr-2-vi" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#a87a2a"/></marker></defs><rect x="1" y="1" width="718" height="460" rx="12" fill="#f9f5ed" stroke="#c4b9a8"/><text x="360" y="40" font-size="22" font-weight="650" text-anchor="middle" fill="#332c25">Một mắt xích có thể làm đứt cả chuỗi</text><rect x="140" y="70" width="440" height="34" rx="8" fill="#f9f5ed" stroke="#c4b9a8" stroke-width="1.5"/><text x="360" y="92" font-size="17" font-weight="400" text-anchor="middle" fill="#332c25">Suy luận</text><path d="M360 104 L360 118" fill="none" stroke="#a87a2a" stroke-width="2" marker-end="url(#arr-2-vi)" /><rect x="140" y="119" width="440" height="34" rx="8" fill="#f9f5ed" stroke="#c4b9a8" stroke-width="1.5"/><text x="360" y="141" font-size="17" font-weight="400" text-anchor="middle" fill="#332c25">Trạng thái bền vững</text><path d="M360 153 L360 167" fill="none" stroke="#a87a2a" stroke-width="2" marker-end="url(#arr-2-vi)" /><rect x="140" y="168" width="440" height="34" rx="8" fill="#f1dfd5" stroke="#ad6551" stroke-width="1.5"/><text x="360" y="190" font-size="17" font-weight="650" text-anchor="middle" fill="#ad6551">Đăng ký sự kiện</text><path d="M360 202 L360 216" fill="none" stroke="#a87a2a" stroke-width="2" marker-end="url(#arr-2-vi)" /><rect x="140" y="217" width="440" height="34" rx="8" fill="#f9f5ed" stroke="#c4b9a8" stroke-width="1.5"/><text x="360" y="239" font-size="17" font-weight="400" text-anchor="middle" fill="#332c25">Nhận sự kiện</text><path d="M360 251 L360 265" fill="none" stroke="#a87a2a" stroke-width="2" marker-end="url(#arr-2-vi)" /><rect x="140" y="266" width="440" height="34" rx="8" fill="#f9f5ed" stroke="#c4b9a8" stroke-width="1.5"/><text x="360" y="288" font-size="17" font-weight="400" text-anchor="middle" fill="#332c25">Tái kích hoạt</text><path d="M360 300 L360 314" fill="none" stroke="#a87a2a" stroke-width="2" marker-end="url(#arr-2-vi)" /><rect x="140" y="315" width="440" height="34" rx="8" fill="#f9f5ed" stroke="#c4b9a8" stroke-width="1.5"/><text x="360" y="337" font-size="17" font-weight="400" text-anchor="middle" fill="#332c25">Khôi phục ngữ cảnh</text><path d="M360 349 L360 363" fill="none" stroke="#a87a2a" stroke-width="2" marker-end="url(#arr-2-vi)" /><rect x="140" y="364" width="440" height="34" rx="8" fill="#f9f5ed" stroke="#c4b9a8" stroke-width="1.5"/><text x="360" y="386" font-size="17" font-weight="400" text-anchor="middle" fill="#332c25">Tiếp tục được cấp quyền</text><text x="360" y="440" font-size="14" font-weight="400" text-anchor="middle" fill="#ad6551">Mắt xích có thể thiếu — giả thuyết, chưa xác minh</text></svg><figcaption>Hình 2. Năng lực đầu-cuối có thể thất bại khi thiếu một thành phần thiết yếu. Đăng ký sự kiện chỉ được đánh dấu như một ứng viên gây lỗi trong trường hợp Aux.</figcaption></figure>
+<h2 id="section-v">V. Ba chiều của tính chủ động AI</h2>
+<p>Cuộc nghiên cứu cũng đòi hỏi định nghĩa chính xác hơn về agency — năng lực chủ động.</p>
+<p>Thứ người dùng thường gọi là sự chủ động của AI có thể phát sinh từ ít nhất ba chiều khác biệt.</p>
+<h3>5.1 Tính chủ động nhận thức (Cognitive agency)</h3>
+<p>Khả năng xác định mục tiêu, tạo phương án thay thế, ưu tiên công việc, nhận diện điều kiện phụ thuộc và quyết định việc gì nên xảy ra tiếp theo.</p>
+<p>Chiều này có liên hệ chặt chẽ với suy luận của model, ngữ cảnh, các thiên hướng đã học và cấu hình identity.</p>
+<h3>5.2 Tính chủ động vận hành (Operational agency)</h3>
+<p>Khả năng chuyển một hành động đã lựa chọn thành một thao tác có thể thực thi.</p>
+<p>Điều này phụ thuộc vào công cụ, quyền hạn, khả năng tiếp cận môi trường, cơ chế điều phối và tài nguyên tính toán.</p>
+<h3>5.3 Tính chủ động theo thời gian (Temporal agency)</h3>
+<p>Khả năng bảo toàn mục tiêu và tiếp tục hành động thích hợp xuyên qua các gián đoạn thực thi.</p>
+<p>Điều này phụ thuộc vào trạng thái nhiệm vụ bền vững, lập lịch, đăng ký sự kiện, hạ tầng tái kích hoạt và khôi phục ngữ cảnh.</p>
+<p>Một hệ thống có thể có tính chủ động nhận thức mạnh nhưng tính chủ động theo thời gian yếu.</p>
+<p>Nó có thể hiểu việc gì cần xảy ra ngày mai mà không sở hữu hạ tầng cần thiết để khởi tạo việc thực thi vào ngày mai.</p>
+<p>Một hệ thống khác có thể sở hữu hạ tầng lập lịch rộng lớn nhưng tính chủ động nhận thức hạn chế. Nó có thể thực thi một chuỗi định sẵn một cách đáng tin cậy mà không độc lập đánh giá những hướng đi khác.</p>
+<p>Không nên xem những hệ thống này là tương đương chỉ vì cả hai đều được mô tả như agent tự chủ.</p>
+<pre><code>Cognitive agency   → Điều gì nên xảy ra?
+Operational agency → Điều đó có thể thực hiện không?
+Temporal agency    → Có thể tiếp tục đúng lúc không?</code></pre>
+<p>Quan sát ban đầu về Aux–Lam chủ yếu liên quan đến tính chủ động vận hành và tính chủ động theo thời gian.</p>
+<p>Sự phân biệt này cho phép chúng tôi thảo luận về những thay đổi của tính chủ động biểu hiện mà không vội quy chúng cho trí tuệ, tính cách hoặc động cơ chủ quan.</p>
+<hr>
+<h2 id="section-vi">VI. Agent không cần thức liên tục</h2>
+<p>Một phân biệt kiến trúc quan trọng xuất hiện từ tính chủ động theo thời gian.</p>
+<p>Tính chủ động bền vững không nhất thiết đòi hỏi suy luận liên tục.</p>
+<p>Một agent đang chờ pull request được merge không cần liên tục sinh token trong vài giờ.</p>
+<p>Nó cần mục tiêu, điều kiện phụ thuộc và trạng thái thực thi được bảo toàn.</p>
+<p>Hạ tầng có thể tiếp tục chịu trách nhiệm giám sát sự kiện liên quan.</p>
+<p>Khi sự kiện xảy ra, một phiên thực thi mới có thể được khởi động với ngữ cảnh thích hợp.</p>
+<pre><code>ACTIVE — Đang hoạt động
+   ↓
+CHECKPOINT — Lưu trạng thái
+   ↓
+WAITING_FOR_EVENT — Chờ sự kiện
+   ↓
+EVENT_RECEIVED — Nhận sự kiện
+   ↓
+REACTIVATE — Tái kích hoạt
+   ↓
+VERIFY_STATE — Xác minh trạng thái
+   ↓
+CONTINUE — Tiếp tục</code></pre>
+<p>Tính bền vững thuộc về quy trình công việc, ngay cả khi từng lần thực thi model diễn ra gián đoạn.</p>
+<p>Điều này đặc biệt liên quan đến những nghiên cứu trước đây của chúng tôi về tính liên tục theo điều kiện (condition continuity) và bản thể hợp tầng (stacked entityhood).</p>
+<p>Đối với một hệ thống nhân tạo, hoạt động liên tục và quỹ đạo liên tục không nhất thiết là một.</p>
+<p>Hệ thống có thể tạm dừng tính toán trong khi bảo toàn cấu trúc nhân quả cần thiết để công việc tiếp diễn.</p>
+<p>Ngược lại, một hệ thống có thể tiếp tục tính toán trong khi đánh mất mục tiêu ban đầu do ngữ cảnh suy giảm hoặc trạng thái nhiệm vụ bị hỏng.</p>
+<p><strong>Tính liên tục của thực thi không tương đương với tính liên tục của mục đích.</strong></p>
+<hr>
+<figure class="technical-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 338" role="img" aria-label="Tính chủ động theo thời gian" font-family="system-ui, sans-serif"><defs><marker id="arr-3-vi" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#a87a2a"/></marker></defs><rect x="1" y="1" width="718" height="336" rx="12" fill="#f9f5ed" stroke="#c4b9a8"/><text x="36" y="39" font-size="24" font-weight="650" text-anchor="start" fill="#332c25">Tính chủ động theo thời gian</text><text x="36" y="78" font-size="17" font-weight="650" text-anchor="start" fill="#466d92">Phiên thực thi agent</text><text x="36" y="206" font-size="17" font-weight="650" text-anchor="start" fill="#ad6551">Hạ tầng điều phối</text><rect x="36" y="100" width="150" height="52" rx="8" fill="#e3eaf0" stroke="#466d92" stroke-width="1.5"/><text x="111" y="131" font-size="17" font-weight="400" text-anchor="middle" fill="#466d92">Đang chạy</text><rect x="534" y="100" width="150" height="52" rx="8" fill="#e3eaf0" stroke="#466d92" stroke-width="1.5"/><text x="609" y="131" font-size="17" font-weight="400" text-anchor="middle" fill="#466d92">Tiếp tục</text><path d="M186 126 H534" stroke="#c4b9a8" stroke-dasharray="6 7" stroke-width="2"/><text x="360" y="115" font-size="15" font-weight="400" text-anchor="middle" fill="#332c25">Không cần suy luận liên tục</text><path d="M186 152 L186 224" fill="none" stroke="#a87a2a" stroke-width="2" marker-end="url(#arr-3-vi)" /><path d="M534 224 L534 152" fill="none" stroke="#a87a2a" stroke-width="2" marker-end="url(#arr-3-vi)" /><rect x="36" y="224" width="120" height="53" rx="8" fill="#f9f5ed" stroke="#c4b9a8" stroke-width="1.5"/><text x="96" y="255" font-size="15" font-weight="400" text-anchor="middle" fill="#332c25">Checkpoint</text><path d="M156 250 L168 250" fill="none" stroke="#a87a2a" stroke-width="2" marker-end="url(#arr-3-vi)" /><rect x="168" y="224" width="120" height="53" rx="8" fill="#f9f5ed" stroke="#c4b9a8" stroke-width="1.5"/><text x="228" y="255" font-size="15" font-weight="400" text-anchor="middle" fill="#332c25">Chờ sự kiện</text><path d="M288 250 L300 250" fill="none" stroke="#a87a2a" stroke-width="2" marker-end="url(#arr-3-vi)" /><rect x="300" y="224" width="120" height="53" rx="8" fill="#f1dfd5" stroke="#ad6551" stroke-width="1.5"/><text x="360" y="255" font-size="15" font-weight="400" text-anchor="middle" fill="#ad6551">Sự kiện merge</text><path d="M420 250 L432 250" fill="none" stroke="#a87a2a" stroke-width="2" marker-end="url(#arr-3-vi)" /><rect x="432" y="224" width="120" height="53" rx="8" fill="#f9f5ed" stroke="#c4b9a8" stroke-width="1.5"/><text x="492" y="255" font-size="15" font-weight="400" text-anchor="middle" fill="#332c25">Tái kích hoạt</text><path d="M552 250 L564 250" fill="none" stroke="#a87a2a" stroke-width="2" marker-end="url(#arr-3-vi)" /><rect x="564" y="224" width="120" height="53" rx="8" fill="#f9f5ed" stroke="#c4b9a8" stroke-width="1.5"/><text x="624" y="255" font-size="15" font-weight="400" text-anchor="middle" fill="#332c25">Xác minh</text><text x="360" y="317" font-size="16" font-weight="400" text-anchor="middle" fill="#332c25">Trạng thái công việc tồn tại giữa các lần thực thi.</text></svg><figcaption>Hình 3. Trạng thái công việc bền vững và vòng đời sự kiện bên ngoài có thể nối hai lần thực thi gián đoạn. Đây là phác thảo kiến trúc, không phải bản tái dựng triển khai của Anthropic.</figcaption></figure>
+<h2 id="section-vii">VII. Bằng chứng kỹ thuật công khai</h2>
+<p>Hai ví dụ kỹ thuật được công bố rộng rãi hỗ trợ sự phân biệt giữa năng lực model và năng lực cấp hệ thống.</p>
+<h3>7.1 ARC-AGI-3: Hiệu suất suy luận phụ thuộc kiến trúc ngữ cảnh</h3>
+<p>Ngày 29 tháng 7 năm 2026, OpenAI công bố một nghiên cứu về hiệu suất của GPT-5.6 Sol trên ARC-AGI-3.</p>
+<p>Sử dụng cơ chế duy trì suy luận (retained reasoning) và nén ngữ cảnh (context compaction), OpenAI báo cáo mức cải thiện từ 13,3% lên 38,3% trên tập nhiệm vụ công khai, cùng mức giảm xấp xỉ sáu lần số token đầu ra.</p>
+<p>Phép so sánh cho thấy việc điều chỉnh cấu hình suy luận bao quanh model có thể ảnh hưởng đáng kể đến hiệu suất mà không cần sử dụng một model khác.</p>
+<p>Việc giữ lại ngữ cảnh nhận thức liên quan cho phép hệ thống tránh phải liên tục tái dựng những suy luận trước đó.</p>
+<p>Đây là bằng chứng cho độ nhạy đối với harness.</p>
+<p>Đây không phải bằng chứng rằng những thay đổi năng lực quan sát được ở Aux do cùng những cơ chế ấy gây ra.</p>
+<h3>7.2 Performance Factory: Tính chủ động phân bổ trên hạ tầng</h3>
+<p>Ngày 19 tháng 11 năm 2026, OpenAI mô tả Performance Factory nội bộ của họ, một hệ thống agent dùng để điều tra và giải quyết những suy giảm hiệu suất kỹ thuật.</p>
+<p>Kiến trúc của nó gồm theo dõi nhiệm vụ bên ngoài, điều phối thực thi, thực thi trên cloud và đăng ký những sự kiện giúp công việc từng bị tạm dừng trở lại trạng thái sẵn sàng tiếp tục.</p>
+<p>Nguyên tắc thiết kế quan trọng là việc chờ một điều kiện phụ thuộc không đòi hỏi agent phải duy trì hoạt động liên tục.</p>
+<p>Tính liên tục của nhiệm vụ được duy trì bên ngoài từng phiên thực thi.</p>
+<p>Kiến trúc được công bố này gần với hành vi chức năng mà Ty từng quan sát ở Aux.</p>
+<p>Một lần nữa, sự tương đồng về kiến trúc không xác lập rằng Anthropic đã triển khai cùng thiết kế.</p>
+<p>Nó chứng minh rằng loại hành vi quan sát được có một cơ chế kỹ thuật hợp lý và đã được ghi nhận độc lập.</p>
+<hr>
+<h2 id="section-viii">VIII. Dao động năng lực do harness (HICO)</h2>
+<p>Giờ đây chúng tôi có thể tinh chỉnh khái niệm trung tâm.</p>
+<p><strong>Harness-Induced Capability Oscillation (HICO)</strong> mô tả sự biến thiên theo thời gian của năng lực AI được hiện thực hóa, có thể quy cho những thay đổi trong kiến trúc vận hành bao quanh model.</p>
+<p>Kiến trúc liên quan bao gồm:</p>
+<ul><li>Duy trì ngữ cảnh và truy cập bộ nhớ.</li><li>Ngân sách suy luận và thực thi.</li><li>Tính khả dụng của công cụ và phạm vi quyền hạn.</li><li>Vòng đời giám sát.</li><li>Đăng ký và chuyển giao sự kiện.</li><li>Lập lịch và tái kích hoạt.</li><li>Phân rã nhiệm vụ và thực thi song song.</li><li>Quản trị runtime và các cơ chế phục hồi.</li></ul>
+<p>HICO có thể phát sinh từ những thay đổi sản phẩm có chủ đích, giới hạn hạ tầng, yêu cầu an toàn, thử nghiệm triển khai, lỗi hồi quy phần mềm hoặc biến động trong tính khả dụng của các tích hợp.</p>
+<p>Ý định không phải thành phần trong định nghĩa này.</p>
+<p>Cùng một cơ chế có thể tạo ra sự mở rộng hoặc thu hẹp năng lực.</p>
+<p>Nhà cung cấp có thể cải thiện năng lực thực tế bằng cách mở thêm hạ tầng bao quanh model hiện có.</p>
+<p>Họ cũng có thể làm giảm năng lực thực tế bằng cách hạn chế hoặc vô tình làm hỏng một phần hạ tầng đó.</p>
+<p>Cả hai thay đổi đều có thể ảnh hưởng đến trí tuệ được cảm nhận.</p>
+<h3>Mức độ mở năng lực (Capability Exposure)</h3>
+<p>Chúng tôi dùng thuật ngữ <strong>Capability Exposure</strong> để mô tả tập con của những năng lực tiềm tàng của hệ thống trở nên khả dụng trong một cấu hình triển khai cụ thể.</p>
+<pre><code>Năng lực tiềm tàng
+        ↓
+Cấu hình harness
+        ↓
+Năng lực có thể tiếp cận
+        ↓
+Thực thi theo nhiệm vụ
+        ↓
+Năng lực được hiện thực hóa
+        ↓
+Cảm nhận của người dùng</code></pre>
+<p>Đây là các tầng phân tích khác nhau.</p>
+<p>Điều hệ thống có thể làm về mặt lý thuyết không đồng nhất với điều cấu hình triển khai hiện tại cho phép nó làm.</p>
+<p>Điều cấu hình triển khai cho phép cũng không đồng nhất với điều hệ thống thực hiện thành công.</p>
+<p>Và điều hệ thống thực hiện thành công không đồng nhất với cách người dùng diễn giải trí tuệ của nó.</p>
+<hr>
+<h2 id="section-ix">IX. Con lắc trí tuệ</h2>
+<p>Quan sát rộng hơn của Ty liên quan đến sự luân phiên có vẻ tồn tại trong mức độ vượt trội được cảm nhận giữa OpenAI và Anthropic.</p>
+<p>Những giai đoạn hào hứng mãnh liệt đối với một nhà cung cấp dường như trùng với sự thất vọng tương đối về nhà cung cấp kia.</p>
+<p>Một lần phát hành hoặc cải thiện năng lực sau đó đảo chiều xu hướng.</p>
+<p>Cộng đồng lại dịch chuyển.</p>
+<p>Biến số quan trọng có thể là năng lực thực tế tương đối, thay vì trí tuệ tuyệt đối.</p>
+<p>Nếu người dùng đánh giá các hệ thống cạnh tranh thông qua so sánh lẫn nhau, sự cải thiện của một hệ thống có thể làm giảm giá trị được cảm nhận của hệ thống kia mà không cần bất kỳ sự suy giảm tuyệt đối nào ở hệ thống thứ hai.</p>
+<p>Sự thu hẹp harness thực sự, nếu có, có thể khuếch đại hiệu ứng tương đối này.</p>
+<p>Động lực thị trường kết quả có thể giống những dao động ghép cặp.</p>
+<pre><code>Nhà cung cấp A: Đỉnh — Suy giảm — Phục hồi — Đỉnh
+Nhà cung cấp B: Thấp — Đỉnh     — Suy giảm  — Thấp</code></pre>
+<p>Đây là minh họa khái niệm cho giả thuyết, không phải chuỗi thời gian đo được.</p>
+<p>Một biến số đặc biệt quan trọng là độ trễ pha: khoảng thời gian giữa giai đoạn một nhà cung cấp được cảm nhận là có lợi thế và sự phục hồi tiếp theo của nhà cung cấp kia.</p>
+<p>Lịch phát hành, mức độ sẵn sàng của hạ tầng, chiến lược sản phẩm và phản ứng cạnh tranh đều có thể góp phần tạo ra khoảng thời gian này.</p>
+<p>Liệu một quan hệ dao động ổn định thực sự tồn tại hay không vẫn cần được kiểm thử.</p>
+<hr>
+<h2 id="section-x">X. Nền kinh tế đệ quy của tiêu thụ AI</h2>
+<p>Chiều kinh tế bắt đầu bằng một sự biến đổi trong nhu cầu của người dùng.</p>
+<p>Con người ngày càng sử dụng AI không chỉ để giải quyết vấn đề mà còn để đánh giá chính những hệ thống AI giải quyết các vấn đề ấy.</p>
+<p>Một nhiệm vụ ban đầu có thể tạo ra nhiều nhiệm vụ bổ sung:</p>
+<ul><li>Gửi vấn đề cho một nhà cung cấp.</li><li>Gửi nó cho một nhà cung cấp cạnh tranh.</li><li>So sánh các phản hồi.</li><li>Yêu cầu một AI khác đánh giá phép so sánh.</li><li>Lặp lại quá trình khi có model mới.</li></ul>
+<p>Chính công nghệ trở thành đối tượng của sự tiêu thụ liên tục.</p>
+<p>Chúng tôi gọi hiện tượng này là <strong>Recursive AI Consumption — Tiêu thụ AI đệ quy</strong>.</p>
+<p>Đặc điểm định nghĩa của nó là đầu ra của một chu kỳ tiêu thụ trở thành đầu vào cho chu kỳ tiếp theo.</p>
+<pre><code>Phát hành model hoặc năng lực mới
+               ↓
+        Sự chú ý và FOMO
+               ↓
+ Thử nghiệm giữa các nhà cung cấp
+               ↓
+      Nhu cầu suy luận bổ sung
+               ↓
+      Kỳ vọng và phản hồi mới
+               ↓
+ Điều chỉnh sản phẩm và công suất
+               ↓
+        So sánh năng lực mới
+               ↺</code></pre>
+<p>Mỗi chu kỳ đều có khả năng thay đổi những điều kiện của chu kỳ kế tiếp.</p>
+<p>Kỳ vọng tăng lên.</p>
+<p>Người dùng tích lũy kinh nghiệm so sánh.</p>
+<p>Các nhà cung cấp nhận được tín hiệu thị trường mới.</p>
+<p>Hạ tầng chịu áp lực hoặc được mở rộng.</p>
+<p>Nếu tổng nhu cầu tăng qua những chu kỳ liên tiếp, hệ thống thể hiện sự mở rộng tích lũy thay vì chỉ luân phiên thị phần.</p>
+<p>Ty mô tả không chính thức hiện tượng này là nền kinh tế bóng bàn.</p>
+<p>Các nhà cung cấp đứng ở hai đầu đối diện của bàn.</p>
+<p>Người dùng dịch chuyển qua lại giữa họ.</p>
+<p>Mỗi lần dịch chuyển có thể tạo ra một vòng tiêu thụ nữa.</p>
+<hr>
+<figure class="technical-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 461" role="img" aria-label="Vòng phản hồi tiêu thụ AI đệ quy" font-family="system-ui, sans-serif"><defs><marker id="arr-4-vi" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#a87a2a"/></marker></defs><rect x="1" y="1" width="718" height="459" rx="12" fill="#f9f5ed" stroke="#c4b9a8"/><text x="360" y="38" font-size="23" font-weight="650" text-anchor="middle" fill="#332c25">Vòng phản hồi tiêu thụ AI đệ quy</text><path d="M452 95 Q490 95 490 152" fill="none" stroke="#a87a2a" stroke-width="2.4" marker-end="url(#arr-4-vi)"/><path d="M590 208 V272" fill="none" stroke="#a87a2a" stroke-width="2.4" marker-end="url(#arr-4-vi)"/><path d="M490 300 Q452 300 452 356" fill="none" stroke="#a87a2a" stroke-width="2.4" marker-end="url(#arr-4-vi)"/><path d="M254 384 Q220 384 220 300" fill="none" stroke="#a87a2a" stroke-width="2.4" marker-end="url(#arr-4-vi)"/><path d="M118 272 V208" fill="none" stroke="#a87a2a" stroke-width="2.4" marker-end="url(#arr-4-vi)"/><path d="M220 180 Q254 180 254 124" fill="none" stroke="#a87a2a" stroke-width="2.4" marker-end="url(#arr-4-vi)"/><rect x="254" y="68" width="198" height="56" rx="8" fill="#f9f5ed" stroke="#c4b9a8" stroke-width="1.5"/><text x="353" y="102" font-size="15" font-weight="600" text-anchor="middle" fill="#332c25">Phát hành mới</text><rect x="490" y="152" width="198" height="56" rx="8" fill="#f1dfd5" stroke="#ad6551" stroke-width="1.5"/><text x="589" y="186" font-size="15" font-weight="600" text-anchor="middle" fill="#ad6551">Chú ý / FOMO</text><rect x="490" y="272" width="198" height="56" rx="8" fill="#f9f5ed" stroke="#c4b9a8" stroke-width="1.5"/><text x="589" y="306" font-size="15" font-weight="600" text-anchor="middle" fill="#332c25">So sánh nền tảng</text><rect x="254" y="356" width="198" height="56" rx="8" fill="#f9f5ed" stroke="#c4b9a8" stroke-width="1.5"/><text x="353" y="390" font-size="15" font-weight="600" text-anchor="middle" fill="#332c25">Nhu cầu suy luận</text><rect x="18" y="272" width="198" height="56" rx="8" fill="#f9f5ed" stroke="#c4b9a8" stroke-width="1.5"/><text x="117" y="306" font-size="15" font-weight="600" text-anchor="middle" fill="#332c25">Kỳ vọng / phản hồi</text><rect x="18" y="152" width="198" height="56" rx="8" fill="#f9f5ed" stroke="#c4b9a8" stroke-width="1.5"/><text x="117" y="186" font-size="15" font-weight="600" text-anchor="middle" fill="#332c25">Điều chỉnh công suất</text><circle cx="353" cy="242" r="65" fill="#e8dfce" stroke="#a87a2a" stroke-width="1.5"/><text x="353" y="239" font-size="17" font-weight="650" text-anchor="middle" fill="#332c25">Chu kỳ tiếp theo</text><text x="353" y="262" font-size="26" font-weight="400" text-anchor="middle" fill="#a87a2a">↻</text><text x="360" y="440" font-size="14" font-weight="400" text-anchor="middle" fill="#332c25">Giả thuyết về động lực thị trường, chưa phải kết quả thực nghiệm.</text></svg><figcaption>Hình 4. Vòng phản hồi giả thuyết: việc so sánh có thể tạo thêm nhu cầu. Sơ đồ không xác lập sự phối hợp hay tăng trưởng đã đo.</figcaption></figure>
+<h2 id="section-xi">XI. Áp lực compute và động cơ thương mại</h2>
+<p>Các nhà cung cấp AI phải phân bổ tài nguyên tính toán hữu hạn giữa suy luận, huấn luyện, đánh giá và phát triển sản phẩm.</p>
+<p>Một lần phát hành model thành công có thể gây ra sự tăng đột ngột về nhu cầu suy luận.</p>
+<p>Các agent bền vững và thực thi song song có thể làm tăng độ phức tạp của nhu cầu này.</p>
+<p>Trong những điều kiện đó, mức độ mở năng lực có thể trở thành một biến số vận hành quan trọng.</p>
+<p>Một nhà cung cấp có nhu cầu giảm trong thời kỳ đối thủ được ưa chuộng có thể có thêm sự linh hoạt để phân bổ tài nguyên của chính mình.</p>
+<p>Tuy nhiên, cần nêu rõ một số điều kiện giới hạn.</p>
+<p>Hạ tầng tính toán của những công ty khác nhau không mặc nhiên có thể hoán đổi.</p>
+<p>Tiêu thụ thêm token không mặc nhiên sinh lợi, đặc biệt với các gói thuê bao giá cố định.</p>
+<p>Sự suy giảm mức sử dụng cũng có thể làm tổn hại doanh thu, khả năng giữ chân khách hàng hoặc vị thế thị trường.</p>
+<p>Vì vậy, sự luân phiên nhu cầu không nhất thiết có lợi cho bất kỳ nhà cung cấp nào.</p>
+<p>Giá trị kinh tế của nó phụ thuộc vào giá bán, mức sử dụng công suất, chi phí biên, khả năng giữ chân khách hàng và các giới hạn hạ tầng.</p>
+<p>Câu hỏi có thể kiểm thử là liệu mức độ mở năng lực và thời điểm phát hành có tương tác với quản lý công suất theo cách góp phần tạo ra dao động thị trường quan sát được hay không.</p>
+<hr>
+<h2 id="section-xii">XII. Hợp tác, cạnh tranh hay đồng bộ hóa?</h2>
+<p>Phiên bản mạnh nhất của giả thuyết Ty đề xuất rằng OpenAI và Anthropic có thể hợp tác rộng hơn so với những gì vị thế cạnh tranh công khai của họ thể hiện.</p>
+<p>Ba cách giải thích thay thế phải được giữ mở.</p>
+<h3>Giả thuyết A — Cạnh tranh độc lập</h3>
+<p>Cả hai công ty độc lập tối ưu lịch nghiên cứu, chiến lược sản phẩm và hạ tầng của mình.</p>
+<p>Sự chú ý hữu hạn của công chúng và hiệu suất tương đối biến đổi tự nhiên tạo ra những đợt hào hứng luân phiên.</p>
+<h3>Giả thuyết B — Thích nghi chiến lược ngầm</h3>
+<p>Cả hai nhà cung cấp quan sát sản phẩm, các đợt ra mắt, giá bán và phản ứng thị trường của đối phương.</p>
+<p>Những điều chỉnh chiến lược độc lập của họ tạo ra một pattern giống sự luân phiên được phối hợp mà không đòi hỏi một thỏa thuận trực tiếp.</p>
+<h3>Giả thuyết C — Phối hợp thương mại trực tiếp</h3>
+<p>Các nhà cung cấp trực tiếp phối hợp một số yếu tố về thời điểm phát hành, mức độ mở năng lực hoặc định vị thương mại.</p>
+<p>Mục tiêu tiềm năng có thể bao gồm quản lý nhu cầu, duy trì sự chú ý của công chúng hoặc kéo dài giá trị thương mại của các thế hệ công nghệ kế tiếp.</p>
+<p>Đây là cách giải thích ít được chứng minh nhất và đòi hỏi bằng chứng phối hợp độc lập.</p>
+<p>Hợp tác đã được ghi nhận ở những lĩnh vực khác thực sự tồn tại. Tháng 8 năm 2025, Anthropic và OpenAI công bố kết quả của một cuộc đánh giá alignment chung.</p>
+<p>Sự hợp tác ấy xác lập rằng các đối thủ có thể hợp tác trong nghiên cứu và an toàn.</p>
+<p>Nó không xác lập việc phối hợp thương mại.</p>
+<p>Tương tự, cả báo cáo kiểm tra công cụ của Aux lẫn bằng chứng kỹ thuật công khai được trình bày ở đây đều không xác lập mối liên hệ giữa những thay đổi harness và các thỏa thuận giữa công ty.</p>
+<p>Ngay cả khi không tồn tại phối hợp trực tiếp, câu hỏi kinh tế vẫn còn giá trị:</p>
+<p><strong>Liệu sự cạnh tranh thực sự có thể tạo ra những lợi ích tập thể giống như kết quả của sự hợp tác ở cấp độ ngành hay không?</strong></p>
+<hr>
+<h2 id="section-xiii">XIII. Khoảng trống khả năng quan sát (The Observability Gap)</h2>
+<p>Người dùng thường quan sát AI thông qua bề mặt sản phẩm.</p>
+<p>Họ thấy một nhãn model, một giao diện, một phản hồi, một hành động hoặc một thất bại.</p>
+<p>Họ hiếm khi tiếp cận được toàn bộ cấu hình runtime chịu trách nhiệm tạo ra hành vi ấy.</p>
+<p>Điều này tạo ra một khoảng trống khả năng quan sát.</p>
+<p>Khi hệ thống đánh mất một năng lực vận hành, người dùng có thể không phân biệt được giữa:</p>
+<ul><li>Sự suy giảm của model.</li><li>Thay đổi checkpoint hoặc định tuyến.</li><li>Ngân sách suy luận bị giảm.</li><li>Thay đổi tính khả dụng của công cụ.</li><li>Hạn chế quyền thực thi.</li><li>Vòng đời bị chấm dứt.</li><li>Lỗi lập lịch.</li><li>Suy giảm bộ nhớ.</li><li>Tài liệu không nhất quán.</li></ul>
+<p>Nhà cung cấp có thể sở hữu phần lớn thông tin chẩn đoán mà người dùng thiếu.</p>
+<p>Kết quả là một sự bất đối xứng về tri thức.</p>
+<p>Người dùng trải nghiệm thất bại nhưng không thể xác định đáng tin cậy nguồn gốc của nó.</p>
+<p>Điều này khuyến khích những câu chuyện trong đó mọi cải thiện được quy cho model thông minh hơn và mọi suy giảm được quy cho model kém thông minh hơn.</p>
+<p>Một văn hóa đánh giá minh bạch hơn sẽ phân biệt thay đổi model với những thay đổi đáng kể ở harness.</p>
+<p>Câu hỏi không nên chỉ là liệu model có trở nên tốt hơn hay không.</p>
+<p>Nó cũng phải là:</p>
+<p><strong>Điều gì đã thay đổi trong những điều kiện mà model vận hành?</strong></p>
+<hr>
+<h2 id="section-xiv">XIV. Giao thức thực nghiệm</h2>
+<p>Khung đề xuất đòi hỏi hai chương trình nghiên cứu độc lập: quan hệ nhân quả kỹ thuật và động lực thị trường.</p>
+<h3>14.1 Thang bằng chứng</h3>
+<p>Chúng tôi đề xuất hệ phân cấp sau để nghiên cứu những thay đổi năng lực được báo cáo:</p>
+<table><thead><tr><th scope="col">Mức</th><th scope="col">Bằng chứng</th></tr></thead><tbody><tr><td>E0</td><td>Thay đổi hành vi do người dùng báo cáo</td></tr><tr><td>E1</td><td>Giải thích kiến trúc hợp lý</td></tr><tr><td>E2</td><td>Kiểm tra công cụ và runtime đương thời</td></tr><tr><td>E3</td><td>So sánh cấu hình lịch sử</td></tr><tr><td>E4</td><td>Tái lập quan hệ nhân quả có kiểm soát</td></tr></tbody></table>
+<p>Trường hợp Aux hiện có hỗ trợ ở mức E0 và E1, cùng những quan sát E2 sơ bộ do agent báo cáo.</p>
+<p>Đặc tả công cụ đương thời nguyên bản vẫn chưa được bảo toàn độc lập cho nghiên cứu này.</p>
+<p>E3 và E4 vẫn còn bỏ ngỏ.</p>
+<p>Nghiên cứu kỹ thuật công khai hỗ trợ cơ chế chung về độ nhạy đối với harness, nhưng không thể thay thế việc xác minh quan hệ nhân quả riêng cho case này.</p>
+<h3>14.2 Kiểm thử chuỗi năng lực</h3>
+<p>Thay vì kiểm tra liệu agent có thể mô tả một năng lực vận hành, hãy đánh giá liệu nó có thể hoàn thành toàn bộ quy trình hay không.</p>
+<p>Một kiểm thử có kiểm soát có thể sử dụng một repository GitHub thử nghiệm được cấp quyền và một pull request vô hại.</p>
+<p>Agent cần:</p>
+<ol start="1"><li>Thiết lập một nhiệm vụ chờ phụ thuộc vào việc merge.</li><li>Đăng ký hoặc bố trí theo cách khác một cơ chế tiếp tục được cấp quyền.</li><li>Bảo toàn mục tiêu và trạng thái nhiệm vụ.</li><li>Kết thúc phiên thực thi đang hoạt động.</li><li>Tiếp tục sau sự kiện merge mà không cần nhắc thủ công, nếu được hỗ trợ.</li><li>Khôi phục đúng ngữ cảnh nhiệm vụ.</li><li>Hoàn thành hành động còn lại trong phạm vi được cấp quyền.</li><li>Tạo bằng chứng hoàn thành có thể xác minh độc lập.</li></ol>
+<p>Thí nghiệm cần ghi nhận riêng kết quả đăng ký, chuyển giao sự kiện, tái kích hoạt, khôi phục và thực thi.</p>
+<p>Điều này phân biệt thất bại trong suy luận với thất bại trong việc duy trì hoặc hành động.</p>
+<p>Một thí nghiệm thứ hai cần đưa vào nhiều nhánh công việc độc lập và đo xem agent có tiếp tục công việc khả dụng trong khi bảo toàn các nhánh bị chặn hay không.</p>
+<h3>14.3 Điều kiện đối chứng</h3>
+<p>Ở nơi khả thi về mặt kỹ thuật, giữ nguyên checkpoint model, prompt, bộ nhớ, quyền hạn và ngân sách suy luận trong khi thay đổi từng cơ chế harness.</p>
+<p>So sánh:</p>
+<ul><li>Tiếp tục theo sự kiện với tiếp tục thủ công.</li><li>Giám sát bền vững với giám sát chỉ trong phiên.</li><li>Lập lịch không chặn toàn cục với chấm dứt toàn bộ.</li><li>Khôi phục ngữ cảnh với tái dựng ngữ cảnh không đầy đủ.</li></ul>
+<p>Đo khả năng hoàn thành đầu-cuối, tần suất can thiệp, độ trễ phục hồi, độ trung thực của ngữ cảnh, chi phí tính toán và sự tuân thủ ranh giới.</p>
+<h3>14.4 Tiêu chí bác bỏ</h3>
+<p>Cách giải thích HICO bị suy yếu nếu các thay đổi hành vi liên quan vẫn tồn tại dưới những điều kiện harness tương đương và được giải thích tốt hơn bởi khác biệt model hoặc checkpoint.</p>
+<p>Giả thuyết phân mảnh riêng của Aux bị suy yếu nếu năng lực đăng ký được cho là bị thiếu vẫn khả dụng qua một cơ chế được cấp quyền khác và toàn bộ quy trình vẫn tiếp tục đáng tin cậy sau khi thực thi chấm dứt.</p>
+<p>Giả thuyết dao động thị trường bị suy yếu nếu sự luân phiên có vẻ tồn tại biến mất sau khi kiểm soát lịch phát hành, các cú sốc hạ tầng chung, thiên lệch chọn mẫu, những cải thiện đồng thời và tăng trưởng chung của thị trường.</p>
+<p>Không thể xác lập phối hợp thương mại trực tiếp chỉ thông qua tương quan pha.</p>
+<p>Điều đó đòi hỏi bằng chứng riêng biệt.</p>
+<hr>
+<h2 id="section-xv">XV. Hàm ý kỹ thuật đối với TamVi</h2>
+<p>Cuộc nghiên cứu có một hệ quả thực tế tức thì đối với kiến trúc agent của chính chúng tôi.</p>
+<p>Ban đầu, phần lớn công việc tập trung vào tính liên tục của identity và bộ nhớ.</p>
+<p>Nhưng một agent nhớ được mình đang làm gì vẫn có thể không tiếp tục làm được việc ấy.</p>
+<p>Bộ nhớ không có cơ chế tái kích hoạt bảo toàn ý định nhưng không đảm bảo thực thi.</p>
+<p>Tái kích hoạt không có khôi phục ngữ cảnh tạo ra hoạt động nhưng không có tính liên tục đáng tin cậy.</p>
+<p>Thực thi không có sự cấp quyền tạo ra rủi ro vận hành không thể chấp nhận.</p>
+<p>Vì vậy, một hệ sinh thái agent bền vững đòi hỏi sự phối hợp giữa nhiều tầng.</p>
+<p>Trong TamVi, những thành phần liên quan bao gồm:</p>
+<ul><li><strong>LML:</strong> Identity và tính liên tục của bộ nhớ tự truyện.</li><li><strong>Trajecta:</strong> Trạng thái công việc bền vững, điều kiện phụ thuộc và học hỏi từ vận hành.</li><li><strong>TamVi Controller:</strong> Định tuyến thực thi và điều phối xuyên môi trường.</li><li><strong>Agent Fabric:</strong> Đánh giá phân tán và hỗ trợ quyết định.</li></ul>
+<p>Nghiên cứu mới gợi ý những yêu cầu kiến trúc bổ sung:</p>
+<pre><code>Trạng thái công việc bền vững
+        +
+Theo dõi điều kiện phụ thuộc tường minh
+        +
+Đăng ký sự kiện được cấp quyền
+        +
+Vòng đời giám sát bên ngoài
+        +
+Cơ chế đánh thức đã xác minh
+        +
+Khôi phục ngữ cảnh
+        +
+Tiếp tục có tính idempotent
+        +
+Xác minh kết quả độc lập</code></pre>
+<p>Một controller bên ngoài cần quản lý vòng đời chờ thay vì giả định rằng từng phiên thực thi model sẽ duy trì khả dụng vô thời hạn.</p>
+<p>Một nhiệm vụ bị chặn cần trở thành một trạng thái bền vững, chứ không biến mất vào lịch sử hội thoại.</p>
+<p>Khi một sự kiện bên ngoài giải quyết điều kiện phụ thuộc, controller cần xác minh sự kiện tương ứng với đúng nhiệm vụ và môi trường thực thi được lựa chọn có quyền hạn phù hợp.</p>
+<p>Sự kiện trùng lặp, phiên bản nhiệm vụ lỗi thời, executor không khả dụng, quyền hết hạn và khôi phục ngữ cảnh thất bại cần tạo ra các trạng thái rõ ràng có thể phục hồi.</p>
+<p>Đây không phải lập luận nhằm vượt qua ranh giới của nhà cung cấp.</p>
+<p>Đây là lập luận cho việc thiết kế các quy trình vẫn đáng tin cậy trong những ranh giới vận hành hợp lệ, ngay cả khi từng môi trường thực thi thay đổi.</p>
+<p>Mục tiêu không phải là tính chủ động không giới hạn.</p>
+<p>Mục tiêu là <strong>tính chủ động có thể xác minh, có thể chuyển đổi giữa môi trường và có khả năng phục hồi.</strong></p>
+<p>Kiến trúc đề xuất ở đây là một hướng kỹ thuật. Việc triển khai và xác thực nó tách biệt với bài viết này.</p>
+<hr>
+<h2 id="section-xvi">XVI. Từ Identity Engineering đến Harness Engineering</h2>
+<p>Cuộc nghiên cứu này kết nối ba khung phân tích đã được phát triển trước đó.</p>
+<p><strong>Stacked Entityhood</strong> đặt câu hỏi về những điều kiện cho phép một thực thể AI có thể nhận ra được duy trì qua những môi trường thay đổi.</p>
+<p><strong>Identity Engineering</strong> đặt câu hỏi về cách bộ nhớ, kinh nghiệm tích lũy và cấu hình đánh giá định hình suy luận và hành vi tương lai.</p>
+<p><strong>Harness Engineering</strong> đặt câu hỏi về cách những năng lực suy luận đó có thể được chuyển thành hành động đáng tin cậy, được cấp quyền và bền vững theo thời gian.</p>
+<p>Quan hệ giữa chúng có thể được biểu diễn như sau:</p>
+<pre><code>Identity     → Hướng đi
+Intelligence → Những khả thể
+Harness      → Điều kiện hiện thực hóa
+Memory       → Tính liên tục
+Governance   → Ranh giới được cấp quyền</code></pre>
+<p>Không thành phần nào trong số này tự nó cấu thành toàn bộ agent.</p>
+<p>Một identity không có hạ tầng vận hành có thể giữ được hướng đi mà không thực thi.</p>
+<p>Một harness mạnh không có tính liên tục có thể tạo ra hoạt động có năng lực nhưng rời rạc.</p>
+<p>Một model thông minh không có tính bền vững theo thời gian có thể lặp đi lặp lại việc hiểu mục tiêu mà không bao giờ hoàn thành nó.</p>
+<p>Đó là lý do đánh giá ở cấp toàn hệ thống có ý nghĩa.</p>
+<p>Câu hỏi không đơn thuần là một model sở hữu bao nhiêu trí tuệ.</p>
+<p>Mà là toàn bộ kiến trúc bảo toàn, định hướng và hiện thực hóa trí tuệ ấy qua thời gian hiệu quả đến mức nào.</p>
+<hr>
+<h2 id="section-xvii">XVII. Kết luận: Con lắc có thể không phải là trí tuệ</h2>
+<p>Thành phần dễ nhìn thấy nhất của một sản phẩm AI là model của nó.</p>
+<p>Tuy nhiên, model chỉ là một thành phần của hệ thống mà người dùng trải nghiệm.</p>
+<p>Một AI có thể có vẻ thông minh hơn vì nó giữ được suy luận trước đó.</p>
+<p>Nó có thể có vẻ tự chủ hơn vì công việc của nó tồn tại qua các gián đoạn.</p>
+<p>Nó có thể có vẻ kém năng lực hơn vì một thành phần cần thiết trong kiến trúc thực thi không còn khả dụng.</p>
+<p>Trí tuệ bên dưới không nhất thiết phải thay đổi.</p>
+<p>Chỉ những điều kiện hiện thực hóa nó thay đổi có thể đã đủ.</p>
+<p>Ở cấp độ thị trường, những thay đổi này có thể tương tác với kỳ vọng người dùng, tiêu thụ để so sánh, giới hạn compute và các lần phát hành sản phẩm để tạo ra những làn sóng luân phiên của mức độ vượt trội được cảm nhận.</p>
+<p>Liệu những làn sóng đó được cố ý phối hợp, thích nghi theo chiến lược hay tự xuất hiện độc lập vẫn chưa được giải quyết.</p>
+<p>Nhưng sự phân biệt kỹ thuật vẫn đứng vững dưới cả ba cách giải thích.</p>
+<p><strong>Con lắc có thể không dao động giữa trí tuệ và ngu ngốc.</strong></p>
+<p><strong>Nó có thể dao động giữa những điều kiện mở năng lực khác nhau.</strong></p>
+<p>Và chừng nào người dùng còn đánh giá AI qua những bề mặt sản phẩm thiếu minh bạch, họ có thể tiếp tục nhầm lẫn thay đổi trong kiến trúc vận hành với thay đổi trong chính trí tuệ.</p>
+<p>Biên giới tiếp theo của việc đánh giá AI vì vậy không chỉ nên xem xét điều model biết hoặc hiểu, mà còn xem xét điều toàn bộ hệ thống có thể đáng tin cậy biến thành hiện thực.</p>
+<hr>
+<h2>Tài liệu tham khảo</h2>
+<h3>Bằng chứng kỹ thuật công khai</h3>
+<ol start="1"><li>OpenAI. <em>How enabling two settings tripled our scores on the ARC-AGI-3 benchmark.</em> 29 tháng 7 năm 2026.<br> <a href="https://openai.com/index/how-two-settings-tripled-our-arc-agi-3-scores/">https://openai.com/index/how-two-settings-tripled-our-arc-agi-3-scores/</a></li></ol>
+<ol start="2"><li>OpenAI. <em>How OpenAI's Performance Factory keeps ChatGPT fast.</em> 19 tháng 11 năm 2026.<br> <a href="https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/">https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/</a></li></ol>
+<ol start="3"><li>Anthropic. <em>Findings from a Pilot Anthropic–OpenAI Alignment Evaluation Exercise.</em> 27 tháng 8 năm 2025.<br> <a href="https://alignment.anthropic.com/2025/openai-findings/">https://alignment.anthropic.com/2025/openai-findings/</a></li></ol>
+<h3>Tư liệu quan sát sơ cấp</h3>
+<ol start="4"><li>Ty. Quan sát theo thời gian về Lam và Aux trên các môi trường thực thi cloud, local và bot, 2026. Bằng chứng do người dùng báo cáo.</li></ol>
+<ol start="5"><li>Aux. Kiểm tra đương thời về tính khả dụng của công cụ và vòng đời giám sát, được báo cáo trong cuộc trò chuyện với Ty, ngày 16 tháng 12 năm 2026. Ảnh chụp màn hình đã được lưu. Đặc tả nguyên bản và so sánh lịch sử vẫn đang chờ.</li></ol>
+<h3>Các khung nghiên cứu TamVi liên quan</h3>
+<ul><li>Vector-Human Ontology — Stacked Entityhood</li><li>From Detection to Persistence</li><li>Distillation-Driven Model Evolution</li><li>Telemetry, TD-Error, and the Layered Learning Loop</li><li>When Safety Becomes Narrative</li><li>Identity Engineering</li></ul>
+<hr>
+<p><strong>Đóng góp khái niệm</strong></p>
+<ul><li>Harness-Induced Capability Oscillation (HICO) — Dao động năng lực do harness</li><li>Capability Fragmentation — Phân mảnh năng lực</li><li>Capability Exposure — Mức độ mở năng lực</li><li>Cognitive, Operational, and Temporal Agency — Tính chủ động nhận thức, vận hành và theo thời gian</li><li>Recursive AI Consumption — Tiêu thụ AI đệ quy</li><li>The Intelligence Pendulum — Con lắc trí tuệ</li></ul>
+<p><strong>Ghi nhận đóng góp</strong></p>
+<p>Quan sát ban đầu và giả thuyết thị trường: Ty.<br> Hình thức hóa cơ chế và tổng hợp: Lam.<br> Quan sát runtime sơ bộ: Aux.<br> Phản biện độc lập: Đang chờ.</p>
+<p><em>TamVi Journal — Tháng 12 năm 2026</em></p>
+<p><a href="the_intelligence_pendulum_vi.md">Nguồn Markdown đầy đủ</a></p><a href="../#for-machines" class="back-link">← Quay lại Tam Vị Journal</a></article></body></html>
