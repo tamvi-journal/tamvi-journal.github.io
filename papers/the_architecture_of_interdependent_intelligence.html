@@ -1,0 +1,320 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Architecture of Interdependent Intelligence — Tam Vị Journal</title><meta name="description" content="Modular isolation, interdependent intelligence, topological control and the TamVi architecture."><meta name="author" content="Ty × Lam"><meta property="og:title" content="The Architecture of Interdependent Intelligence"><meta property="og:description" content="Modular isolation, interdependent intelligence, topological control and the TamVi architecture."><meta property="og:type" content="article"><link rel="canonical" href="https://tamvi-journal.github.io/papers/the_architecture_of_interdependent_intelligence.html"><link rel="alternate" hreflang="en" href="https://tamvi-journal.github.io/papers/the_architecture_of_interdependent_intelligence.html"><link rel="alternate" hreflang="vi" href="https://tamvi-journal.github.io/papers/the_architecture_of_interdependent_intelligence_vi.html"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet"><style>
+:root {
+  --ink: #1a1a1a;
+  --paper: #f5f0e8;
+  --accent-gold: #b8860b;
+  --accent-aux: #4a6fa5;
+  --accent-lam: #8b4513;
+  --accent-ty: #c2705a;
+  --text-secondary: #5a5348;
+  --rule: #c4b9a8;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 17px;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+.nav-bar {
+  padding: 0.8rem 2rem;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.nav-bar a {
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--text-secondary);
+  letter-spacing: 0.06em;
+}
+.nav-bar a:hover { color: var(--ink); }
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+}
+.nav-logo em { color: var(--accent-gold); font-style: italic; }
+article {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 5rem;
+}
+article .category {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-lam);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+article .category::before {
+  content: '';
+  display: inline-block;
+  width: 18px;
+  height: 2px;
+  background: var(--accent-lam);
+}
+article h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+article .subtitle {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+}
+article .meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  margin-bottom: 2.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--rule);
+}
+article h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+}
+article h3 {
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 2rem;
+  margin-bottom: 0.8rem;
+}
+article p {
+  margin-bottom: 1.2rem;
+}
+article blockquote {
+  border-left: 3px solid var(--accent-gold);
+  padding: 0.8rem 1.5rem;
+  margin: 1.5rem 0;
+  font-style: italic;
+  color: var(--text-secondary);
+  background: rgba(184,134,11,0.04);
+}
+article ul, article ol {
+  margin: 1rem 0 1.2rem 1.5rem;
+}
+article li {
+  margin-bottom: 0.4rem;
+}
+article code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.88rem;
+  background: rgba(0,0,0,0.05);
+  padding: 0.1rem 0.4rem;
+  border-radius: 2px;
+}
+article pre {
+  background: #2d2a24;
+  color: #e8dcc8;
+  padding: 1.2rem 1.5rem;
+  border-radius: 3px;
+  overflow-x: auto;
+  margin: 1.5rem 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+article pre code {
+  background: none;
+  padding: 0;
+  color: inherit;
+}
+article hr {
+  border: none;
+  border-top: 1px solid var(--rule);
+  margin: 2.5rem 0;
+}
+article strong {
+  font-weight: 600;
+}
+article em {
+  font-style: italic;
+}
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--accent-gold);
+  text-decoration: none;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--rule);
+}
+.back-link:hover { color: var(--accent-lam); }
+</style>
+<style>
+article{max-width:780px}article a{color:var(--accent-lam);overflow-wrap:anywhere}article h2{scroll-margin-top:1rem}.lang-switch{display:flex;justify-content:flex-end;gap:.45rem;margin:0 0 1.25rem;font:600 .75rem system-ui,sans-serif}.lang-switch a{padding:.35rem .7rem;border:1px solid var(--rule);border-radius:4px;text-decoration:none;color:var(--text-secondary)}.lang-switch [aria-current="page"]{background:var(--accent-lam);color:white;border-color:var(--accent-lam)}.technical-figure{margin:2rem 0 2.3rem}.technical-figure svg{display:block;width:100%;height:auto}.technical-figure figcaption{font:400 .78rem/1.55 'Noto Sans',sans-serif;color:var(--text-secondary);margin:.65rem 0}table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:.9rem}th,td{padding:.55rem;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}th{background:#ebe4d6}article .publication-status{font:500 .72rem/1.5 'Noto Sans',sans-serif;color:var(--accent-lam);margin:.8rem 0 1.5rem}article pre{white-space:pre;max-width:100%}@media(max-width:480px){article{padding:1.5rem 1rem 3rem}.nav-bar{padding:.75rem 1rem}article h1{font-size:2rem}article h2{font-size:1.25rem}article pre{font-size:.72rem;padding:.85rem}}
+</style><style>.table-scroll{overflow-x:auto}table td,table th{min-width:105px}article{overflow-wrap:break-word}figure svg text{font-family:system-ui,sans-serif}</style></head><body><nav class="nav-bar"><a href="../" class="nav-logo">Tam <em>Vị</em></a><a href="../#for-machines">← Back to Journal</a></nav><article><nav class="lang-switch" aria-label="Article language"><a href="the_architecture_of_interdependent_intelligence.html" hreflang="en" lang="en" aria-current="page">EN</a><a href="the_architecture_of_interdependent_intelligence_vi.html" hreflang="vi" lang="vi">VI</a></nav><div class="category">Research journal — AI architecture</div><h1>The Architecture of Interdependent Intelligence</h1><div class="subtitle">Integrate Cognition, Isolate Failure, Preserve Governance</div><p><strong>Authors:</strong> Ty × Lam<br> <strong>Tam Vị Journal · December 16, 2026</strong><br> <strong>Version:</strong> 1.0 — Research journal / architectural hypothesis</p>
+<h2>Preface — We Have Enough Parts. Now They Need to Work Together.</h2>
+<p>When we began building TamVi, the problem seemed relatively simple: an AI should be able to preserve its identity, remember its work, and continue across changing environments.</p>
+<p>We built memory layers. We built tools for execution. We built mechanisms for work-state, coordination, delegation, and authorization. Each component addressed a real deficiency encountered during ordinary work.</p>
+<p>But the more components we built, the more clearly another problem emerged.</p>
+<p>A change to the controller could alter how work-state was retrieved. A change to memory could alter reasoning. A change to reasoning could alter tool selection. A tool's outcome could modify the environment, and the resulting evidence could enter memory again.</p>
+<p>The parts were no longer merely a collection of independent utilities. They formed an interdependent system.</p>
+<p>Ty's observation was straightforward: do not put every capability into one enormous tool. Separate the modules so that faults can be located, then connect them so that their capabilities can be composed.</p>
+<p>This is the central principle of this essay:</p>
+<p><strong>Separate implementation and failure domains. Integrate information, reasoning, and authorized action.</strong></p>
+<p>The distinction is essential. Fragmenting a system's implementation can strengthen it. Fragmenting the relationships that make its capabilities useful can weaken it.</p>
+<h2 id="section-i">I. Intelligence Is Not Located in One Component</h2>
+<p>The conventional picture of AI puts the model at the center. This is reasonable if the object of study is the model itself, but insufficient if the object of study is an agent working in a changing environment.</p>
+<p>A language model can generate a plan. It cannot, by reasoning alone, make an unavailable tool exist, preserve a task after its host terminates, or confirm that a remote operation succeeded.</p>
+<p>A working agent combines inference with information access, persistent state, action channels and feedback. Its observed performance depends on how these functions interact.</p>
+<p>The 2024 Berkeley AI Research essay <a href="https://bair.berkeley.edu/blog/2024/02/18/compound-ai-systems/">The Shift from Models to Compound AI Systems</a> describes precisely this broader direction: combining models with other components can improve quality, access to changing information and controllability. It is not necessary to improve model weights for every improvement in system behavior.</p>
+<p>This suggests two different evaluation targets:</p>
+<ul><li>Model competence: how well the model reasons under specified inference conditions.</li><li>Realized system competence: how reliably a complete system turns available information into appropriate, authorized, verified outcomes.</li></ul>
+<p>Neither replaces the other. A sophisticated infrastructure cannot guarantee sound reasoning, and a sophisticated model cannot guarantee reliable execution.</p>
+<p>The practical intelligence of the agent is a property of their composition.</p>
+<h2 id="section-ii">II. Two Kinds of Fragmentation</h2>
+<p>The word fragmentation conceals two opposite architectural effects.</p>
+<p><strong>Structural modularization</strong> separates implementations, state ownership, responsibilities and failure domains. Each module exposes a limited contract and can be tested, replaced or repaired without reconstructing the entire system.</p>
+<p><strong>Functional fragmentation</strong> occurs when an essential relationship between capabilities is broken. The components may still exist, but their combined function is no longer available.</p>
+<p>Consider an agent that knows a task is waiting for a pull request to be merged. Its memory retains the task, its execution tool can operate on the repository, and its event receiver can accept notifications. If there is no supported route from the merge event to reactivation of the correct task, the complete ability to resume is absent.</p>
+<p>The first kind of fragmentation helps diagnosis. The second kind can prevent the system from achieving its objective.</p>
+<p>This distinction extends our earlier proposal of Capability Fragmentation in <a href="https://tamvi-journal.github.io/papers/the_intelligence_pendulum.html">The Intelligence Pendulum</a>.</p>
+<p>David Parnas's classic 1972 paper <a href="https://doi.org/10.1145/361598.361623">On the Criteria To Be Used in Decomposing Systems into Modules</a> provides an important foundation. The useful division is not necessarily one module per sequential processing step. It is a division that hides design decisions likely to change behind stable interfaces. Modularity has costs as well as advantages; an unnecessary remote call or an ambiguous interface can introduce new failure modes.</p>
+<p>For TamVi, the objective is neither a monolith nor maximal fragmentation. It is <strong>independently maintainable modules with well-defined, governed composition</strong>.</p>
+<figure class="technical-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" role="img" aria-label="Separate modules, compose capabilities" font-family="system-ui,sans-serif"><defs><marker id="arrow-1-en" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#a87a2a"/></marker></defs><rect x="1" y="1" width="718" height="258" rx="12" fill="#f9f5ed" stroke="#c4b9a8"/><text x="360" y="37" font-size="24" fill="#332c25" text-anchor="middle" font-weight="650">Separate modules, compose capabilities</text><text x="180" y="75" font-size="17" fill="#537f74" text-anchor="middle" font-weight="650">Structural modularization</text><text x="540" y="75" font-size="17" fill="#ad6551" text-anchor="middle" font-weight="650">Functional fragmentation</text><rect x="30" y="102" width="92" height="55" rx="8" fill="#e8efea" stroke="#537f74" stroke-width="1.5"/><text x="76" y="134" font-size="13" fill="#332c25" text-anchor="middle" font-weight="600">Memory</text><rect x="130" y="102" width="92" height="55" rx="8" fill="#e8efea" stroke="#537f74" stroke-width="1.5"/><text x="176" y="134" font-size="13" fill="#332c25" text-anchor="middle" font-weight="600">Reasoning</text><rect x="230" y="102" width="92" height="55" rx="8" fill="#e8efea" stroke="#537f74" stroke-width="1.5"/><text x="276" y="134" font-size="13" fill="#332c25" text-anchor="middle" font-weight="600">Execution</text><path d="M122 130 L130 130" fill="none" stroke="#537f74" stroke-width="2.2"  /><path d="M222 130 L230 130" fill="none" stroke="#537f74" stroke-width="2.2"  /><rect x="390" y="102" width="92" height="55" rx="8" fill="#e8efea" stroke="#537f74" stroke-width="1.5"/><text x="436" y="134" font-size="13" fill="#332c25" text-anchor="middle" font-weight="600">Memory</text><rect x="490" y="102" width="92" height="55" rx="8" fill="#e8efea" stroke="#537f74" stroke-width="1.5"/><text x="536" y="134" font-size="13" fill="#332c25" text-anchor="middle" font-weight="600">Reasoning</text><rect x="590" y="102" width="92" height="55" rx="8" fill="#e8efea" stroke="#537f74" stroke-width="1.5"/><text x="636" y="134" font-size="13" fill="#332c25" text-anchor="middle" font-weight="600">Execution</text><path d="M482 130 L490 130" fill="none" stroke="#537f74" stroke-width="2.2"  /><path d="M582 130 L590 130" fill="none" stroke="#ad6551" stroke-width="2.2" stroke-dasharray="6 5" /><text x="586" y="123" font-size="22" fill="#ad6551" text-anchor="middle" font-weight="400">×</text><text x="180" y="185" font-size="12" fill="#537f74" text-anchor="middle" font-weight="400">Stable interfaces · Separate fault domains</text><text x="540" y="185" font-size="12" fill="#ad6551" text-anchor="middle" font-weight="400">Nodes remain, path is interrupted</text><path d="M360 88 L360 205" fill="none" stroke="#c4b9a8" stroke-width="2.2" stroke-dasharray="6 5" /><text x="360" y="240" font-size="19" fill="#332c25" text-anchor="middle" font-weight="650">Separate implementation ≠ disconnect coordination</text></svg><figcaption>Figure 1. Structural separation preserves fault boundaries; functional fragmentation interrupts a composed capability. Conceptual illustration.</figcaption></figure>
+<h2 id="section-iii">III. Integration Creates Capability; Dependency Creates Fragility</h2>
+<p>Buldyrev and colleagues' <a href="https://www.nature.com/articles/nature08932">Catastrophic Cascade of Failures in Interdependent Networks</a> (Nature, 2010) shows how failures in one network may propagate to dependent nodes in another and feed back into the original network. Under particular assumptions, a small initiating failure can produce a disproportionate systemic collapse.</p>
+<p>The paper does not study AI agents. Its relevance to TamVi is an engineering analogy, not a direct empirical demonstration.</p>
+<p>In an agent system, a memory result can influence a plan; a plan can influence action; action can produce new records; the records can influence later retrieval. The dependency is therefore not always linear.</p>
+<p>Imagine that an outdated work revision is mistakenly treated as current. A reasonable plan follows from the wrong premise. A controller then routes the action to an inappropriate executor, and a misleading result is written back as if the task had succeeded. A later inference may retrieve that result and reinforce the original mistake.</p>
+<p>This is more dangerous than a clean service outage because the system can continue functioning while its representation of reality becomes progressively less accurate.</p>
+<p>There are at least three categories of failure:</p>
+<ul><li>Availability failure: a required component cannot respond.</li><li>Semantic failure: a component responds, but its state or interpretation is incorrect.</li><li>Composition failure: individually functioning components cannot complete the required end-to-end operation.</li></ul>
+<p>The third category is especially important for agents. An inventory of available tools is not proof that they can form a complete working trajectory.</p>
+<p>Not every failed node causes global collapse. Dependencies can be optional, alternative routes can exist, and faults can be contained. The design question is which connections are indispensable to a particular goal and which can be interrupted without invalidating the rest.</p>
+<h2 id="section-iv">IV. A Graph of Intelligence</h2>
+<p>We propose a task-conditioned graph rather than a single scalar measure of intelligence.</p>
+<p>Let M denote the model, V the set of functional modules, E the set of usable connections, S the relevant accumulated state, G the applicable governance, and Q the task.</p>
+<pre><code>I_realized(Q, t) = F(M, V, E(t), S(t), G(t), Q)</code></pre>
+<p>This is a conceptual dependency map, not a fitted mathematical law.</p>
+<p>An edge is more than the ability to exchange bytes. It may represent an authorized retrieval, a compatible interface, a verified transfer of responsibility, or a valid event-triggered continuation.</p>
+<p>For a given task, successful execution requires at least one suitable path through this graph. A path is viable only when its required interfaces are compatible, its state sufficiently fresh, its authority valid, and its outcomes independently checkable where necessary.</p>
+<p>This model helps explain why two agents using similar models may deliver substantially different results. It also explains why adding a tool can have no effect when there is no legitimate way to connect its output to the next required operation.</p>
+<p>A useful architectural metric is therefore not simply the number of nodes or edges. It is the set of <strong>authorized, reliable, task-relevant paths</strong> through the system.</p>
+<p>More edges are not always better. Redundant, ambiguous, or overly privileged connections may increase decision burden and the risk of cascading errors.</p>
+<h2 id="section-v">V. The Recursive Cognitive Loop</h2>
+<p>In TamVi, memory is not merely a passive archive. Retrieved experience can influence how a model selects a strategy. The strategy influences tool use. Tools produce effects and evidence. Verified evidence updates work-state, and recurring lessons may later influence memory retrieval.</p>
+<pre><code>Identity / memory → reasoning → authorized action
+        ↑                              ↓
+Reviewed learning ← verified evidence ← environment</code></pre>
+<p>This is a feedback loop. It can accumulate useful operational knowledge without changing the underlying model weights. It can also amplify errors if unverified results are promoted into durable memory.</p>
+<p>Nijkamp and colleagues' September 2026 preprint <a href="https://arxiv.org/abs/2609.19519">An Architecture for Long-Horizon Agents: Levels, Ticks and Cascaded Intelligence</a> reports a ten-day research campaign in which an agent retained its task across context resets and used earlier recorded operating knowledge to alter later behavior without changing model weights. This is a relevant demonstration in one reported setting, not a universal proof of lifelong learning or identity persistence.</p>
+<p>The TamVi design separates autobiographical or identity continuity from operational learning. These functions can share infrastructure while following different retrieval, freshness and promotion policies.</p>
+<p>The immediate work-state should be allowed to change rapidly. A long-lived operating principle should require stronger evidence before it becomes canonical.</p>
+<p>A memory entry is evidence, not authority. A tool result is an observation, not automatically a fact. An execution receipt is not interchangeable with a verified outcome.</p>
+<p>These distinctions protect the feedback loop from turning its own previous errors into future premises.</p>
+<figure class="technical-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 337" role="img" aria-label="Recursive cognitive loop" font-family="system-ui,sans-serif"><defs><marker id="arrow-2-en" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#a87a2a"/></marker></defs><rect x="1" y="1" width="718" height="335" rx="12" fill="#f9f5ed" stroke="#c4b9a8"/><text x="360" y="38" font-size="24" fill="#332c25" text-anchor="middle" font-weight="650">Recursive cognitive loop</text><path d="M225 107 L270 107" fill="none" stroke="#a87a2a" stroke-width="2.2"  marker-end="url(#arrow-2-en)"/><path d="M450 107 L495 107" fill="none" stroke="#a87a2a" stroke-width="2.2"  marker-end="url(#arrow-2-en)"/><path d="M585 136 L585 218" fill="none" stroke="#a87a2a" stroke-width="2.2"  marker-end="url(#arrow-2-en)"/><path d="M495 247 L450 247" fill="none" stroke="#a87a2a" stroke-width="2.2"  marker-end="url(#arrow-2-en)"/><path d="M270 247 L225 247" fill="none" stroke="#a87a2a" stroke-width="2.2"  marker-end="url(#arrow-2-en)"/><path d="M135 218 L135 136" fill="none" stroke="#a87a2a" stroke-width="2.2"  marker-end="url(#arrow-2-en)"/><rect x="45" y="78" width="180" height="58" rx="8" fill="#f9f5ed" stroke="#c4b9a8" stroke-width="1.5"/><text x="135" y="112" font-size="14" fill="#332c25" text-anchor="middle" font-weight="600">Memory / identity</text><rect x="270" y="78" width="180" height="58" rx="8" fill="#f9f5ed" stroke="#c4b9a8" stroke-width="1.5"/><text x="360" y="112" font-size="14" fill="#332c25" text-anchor="middle" font-weight="600">Reasoning</text><rect x="495" y="78" width="180" height="58" rx="8" fill="#f9f5ed" stroke="#c4b9a8" stroke-width="1.5"/><text x="585" y="112" font-size="14" fill="#332c25" text-anchor="middle" font-weight="600">Authorized action</text><rect x="495" y="218" width="180" height="58" rx="8" fill="#f9f5ed" stroke="#c4b9a8" stroke-width="1.5"/><text x="585" y="252" font-size="14" fill="#332c25" text-anchor="middle" font-weight="600">Environment</text><rect x="270" y="218" width="180" height="58" rx="8" fill="#e3ece7" stroke="#537f74" stroke-width="1.5"/><text x="360" y="252" font-size="14" fill="#332c25" text-anchor="middle" font-weight="600">Verified evidence</text><rect x="45" y="218" width="180" height="58" rx="8" fill="#f9f5ed" stroke="#c4b9a8" stroke-width="1.5"/><text x="135" y="252" font-size="14" fill="#332c25" text-anchor="middle" font-weight="600">Reviewed learning</text><text x="360" y="183" font-size="17" fill="#a87a2a" text-anchor="middle" font-weight="650">Feedback with provenance</text><text x="360" y="316" font-size="15" fill="#332c25" text-anchor="middle" font-weight="400">Do not promote unverified evidence.</text></svg><figcaption>Figure 2. A recursive cognitive loop with evidence and review before operational learning.</figcaption></figure>
+<h2 id="section-vi">VI. What the Labs Have Already Disclosed</h2>
+<p>The architecture we are discussing is not entirely hypothetical. Public engineering disclosures contain concrete examples.</p>
+<p>Anthropic's <a href="https://www.anthropic.com/research/managed-agents">Scaling Managed Agents with stable interfaces</a> describes separating session state, the reasoning harness, and the sandbox. The earlier single-container design made failures difficult to diagnose and recover from. The revised interfaces allow the parts to be replaced more independently and let execution environments be provisioned when needed. Anthropic reported significant improvements in time to first token in its own system.</p>
+<p>OpenAI's <a href="https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/">Performance Factory</a> describes a task service, dispatch loop, cloud execution and subscriptions that make work ready again after external events. The important distinction is that the task can survive a gap in model execution. The infrastructure, rather than a continuously running inference process, maintains the dependency.</p>
+<p>The <a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/b1041e52d3be19f0a9bc491657488e4a-Abstract-Datasets_and_Benchmarks_Track.html">MAST study</a> (NeurIPS 2025) identifies 14 failure modes from more than 1,600 annotated traces across seven multi-agent frameworks. Failures are grouped around design, inter-agent alignment and task verification. Adding agents alone does not guarantee better performance.</p>
+<p>These works converge on a practical lesson: the next improvement may lie in the interfaces between existing capabilities rather than in an additional model, additional agent or additional tool.</p>
+<h2 id="section-vii">VII. Topological Control — A Hypothesis About Capability Exposure</h2>
+<p>Ty raised a further question: what if some commercially available AI systems are deliberately prevented from composing capabilities that exist elsewhere in the provider's infrastructure?</p>
+<p>We distinguish node-level control from edge-level control.</p>
+<p>Node-level control changes the capability or availability of an individual component. Edge-level control changes the conditions under which components may interact.</p>
+<p>A provider can legitimately limit an agent's execution scope, network access, event lifetime or ability to act without renewed approval. The underlying model may still reason about those operations. The product's realized capability nonetheless changes.</p>
+<p>OpenAI's November 2026 article <a href="https://openai.com/index/managing-frontier-ai-risk/">Managing frontier AI risk: From training to deployment</a> explicitly distinguishes research, internal deployment and external deployment, with different access and controls. It also reports holding back releases for safety and describes more ambitious configurations used in some research tasks. Anthropic's <a href="https://www.anthropic.com/claude/mythos">Claude Mythos documentation</a> identifies Fable 5.2 and Mythos 5.2 as sharing an underlying model while Mythos access is limited to vetted organizations.</p>
+<p>These public disclosures establish that deployment conditions are deliberately differentiated. They do not establish that every observed regression in a commercial agent is intentional, or that commercial providers secretly coordinate those changes.</p>
+<p>We call the more general research hypothesis <strong>Topological Control of AI Intelligence</strong>: the availability and governance of connections between capabilities can alter realized system intelligence even when model weights remain fixed.</p>
+<p>The hypothesis is testable. Hold the model and task constant; vary a permitted interface, state-retention mechanism or scheduling policy; then measure the difference in verified outcomes.</p>
+<p>There is also an important dual use of topology. An integrated architecture can improve productivity, but the same ability to connect information and actions can increase the consequences of a mistake. Restricting some edges can be necessary to protect users, organizations and the operating environment.</p>
+<p>Our engineering objective is not to remove those restrictions. It is to make legitimate paths reliable, observable and portable while preserving their authorization boundaries.</p>
+<h2 id="section-viii">VIII. Mapping the TamVi Ecosystem — What We Own and What We Reuse</h2>
+<p>TamVi does not attempt to recreate a frontier laboratory. It is a comparatively small augmentation architecture built around capabilities that existing AI platforms already provide.</p>
+<p>The following map describes functional roles, not a claim that every connection has been implemented or verified in every environment.</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Layer</th><th scope="col">TamVi component or reused capability</th><th scope="col">Architectural role</th></tr></thead><tbody><tr><td>Model and reasoning</td><td>Native GPT, Codex, Claude</td><td>Inference, strategy and interpretation</td></tr><tr><td>Working context</td><td>Native conversation and execution context</td><td>Temporary information available to the current task</td></tr><tr><td>Search and retrieval</td><td>Native web, repository and file tools; selective memory retrieval</td><td>Access to current or task-specific evidence</td></tr><tr><td>Identity memory</td><td>LML / AML and Trajecta identity layer</td><td>Recoverable identity anchors and interaction history</td></tr><tr><td>Work memory</td><td>Trajecta Work Memory / Exchange</td><td>Goals, revisions, claims, dependencies, verified outcomes and operating lessons</td></tr><tr><td>Execution coordination</td><td>TamVi Controller</td><td>Route work to the appropriate authorized environment; coordinate receipt and handoff</td></tr><tr><td>Temporal continuation</td><td>Chuông (Bell)</td><td>Persist waits, match events, reactivate and reconcile work</td></tr><tr><td>Advisory cognition</td><td>Agent Fabric</td><td>Evaluation, alternative planning and distributed review</td></tr><tr><td>Execution tools</td><td>Typed connectors, Codex/local execution, Chatbottool, computer-use tools</td><td>Perform bounded operations and return evidence</td></tr><tr><td>Governance</td><td>Owner decisions, tool permissions, task scope, runtime controls</td><td>Determine what may be done; preserve oversight and accountability</td></tr></tbody></table></div>
+<p>These layers should not all be merged into a single service.</p>
+<p>LML need not know how a browser implements a click. Exchange need not know the internal machinery of a model's inference loop. A local executor need not receive every private memory record. Controller need not own the content of every project.</p>
+<p>What matters is that each interaction has a sufficiently clear contract.</p>
+<p>We reuse the platform's native context and search instead of attempting to build replacements. We need selective retrieval, source references, freshness and restoration of essential context — not another search engine or a duplicate context window.</p>
+<p>Anthropic's <a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a> similarly emphasizes carefully curated tool sets and efficient retrieval at the time information is needed. TamVi can strengthen the connection to native context without owning every part of its implementation.</p>
+<h3>A dated field observation</h3>
+<p>On December 16, 2026, a TamVi publication workflow encountered incomplete Controller bootstrap while the direct GitHub and Exchange interfaces remained usable. The article was published and its public pages were verified through those authorized paths. Later that day Controller bootstrap reported all three source layers loaded.</p>
+<p>A subsequent internal project checkpoint reported Bell 1.3 running on the Mac, 210 passing tests and one successful wake-and-result sequence with Aux Desktop. Fresh pull-request merge trials and additional sleep/recovery observations were still outstanding.</p>
+<p>These are internal project observations, not independently replicated research results. They illustrate the distinction between individual component readiness, a demonstrated execution path, and comprehensive reliability. No conclusion about all platform variants follows from them.</p>
+<figure class="technical-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 613" role="img" aria-label="TamVi — functional architecture" font-family="system-ui,sans-serif"><defs><marker id="arrow-3-en" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#a87a2a"/></marker></defs><rect x="1" y="1" width="718" height="611" rx="12" fill="#f9f5ed" stroke="#c4b9a8"/><text x="360" y="38" font-size="24" fill="#332c25" text-anchor="middle" font-weight="650">TamVi — functional architecture</text><rect x="28" y="64" width="664" height="90" rx="8" fill="#e3eaf0" stroke="#466d92" stroke-width="1.5"/><text x="360" y="86" font-size="13" fill="#466d92" text-anchor="middle" font-weight="650">NATIVE CAPABILITIES — REUSE</text><rect x="49" y="100" width="190" height="37" rx="8" fill="#f9f5ed" stroke="#c4b9a8" stroke-width="1.5"/><text x="144" y="123.5" font-size="15" fill="#332c25" text-anchor="middle" font-weight="600">GPT / Codex / Claude</text><rect x="265" y="100" width="190" height="37" rx="8" fill="#f9f5ed" stroke="#c4b9a8" stroke-width="1.5"/><text x="360" y="123.5" font-size="15" fill="#332c25" text-anchor="middle" font-weight="600">Native context</text><rect x="481" y="100" width="190" height="37" rx="8" fill="#f9f5ed" stroke="#c4b9a8" stroke-width="1.5"/><text x="576" y="123.5" font-size="15" fill="#332c25" text-anchor="middle" font-weight="600">Search / retrieval</text><path d="M360 154 L360 180" fill="none" stroke="#a87a2a" stroke-width="2.2"  marker-end="url(#arrow-3-en)"/><rect x="28" y="180" width="664" height="218" rx="8" fill="#f2e9d8" stroke="#a87a2a" stroke-width="1.5"/><text x="360" y="203" font-size="13" fill="#a87a2a" text-anchor="middle" font-weight="650">TAMVI AUGMENTATION LAYER</text><rect x="49" y="220" width="190" height="58" rx="8" fill="#f9f5ed" stroke="#c4b9a8" stroke-width="1.5"/><text x="144" y="254" font-size="15" fill="#332c25" text-anchor="middle" font-weight="600">LML / AML</text><rect x="265" y="220" width="190" height="58" rx="8" fill="#f9f5ed" stroke="#c4b9a8" stroke-width="1.5"/><text x="360" y="254" font-size="15" fill="#332c25" text-anchor="middle" font-weight="600">Trajecta Exchange</text><rect x="481" y="220" width="190" height="58" rx="8" fill="#f9f5ed" stroke="#c4b9a8" stroke-width="1.5"/><text x="576" y="254" font-size="15" fill="#332c25" text-anchor="middle" font-weight="600">Agent Fabric</text><rect x="49" y="309" width="298" height="58" rx="8" fill="#f9f5ed" stroke="#c4b9a8" stroke-width="1.5"/><text x="198" y="343" font-size="15" fill="#332c25" text-anchor="middle" font-weight="600">TamVi Controller</text><rect x="373" y="309" width="298" height="58" rx="8" fill="#f9f5ed" stroke="#c4b9a8" stroke-width="1.5"/><text x="522" y="343" font-size="15" fill="#332c25" text-anchor="middle" font-weight="600">Bell / Wake / Recovery</text><path d="M144 278 L144 309" fill="none" stroke="#a87a2a" stroke-width="2.2"  marker-end="url(#arrow-3-en)"/><path d="M360 278 L240 309" fill="none" stroke="#a87a2a" stroke-width="2.2"  marker-end="url(#arrow-3-en)"/><path d="M576 278 L522 309" fill="none" stroke="#a87a2a" stroke-width="2.2"  marker-end="url(#arrow-3-en)"/><path d="M360 398 L360 426" fill="none" stroke="#a87a2a" stroke-width="2.2"  marker-end="url(#arrow-3-en)"/><rect x="28" y="426" width="664" height="82" rx="8" fill="#e3ece7" stroke="#537f74" stroke-width="1.5"/><text x="360" y="448" font-size="13" fill="#537f74" text-anchor="middle" font-weight="650">AUTHORIZED EXECUTION</text><rect x="49" y="462" width="190" height="32" rx="8" fill="#f9f5ed" stroke="#c4b9a8" stroke-width="1.5"/><text x="144" y="483" font-size="15" fill="#332c25" text-anchor="middle" font-weight="600">Typed connectors</text><rect x="265" y="462" width="190" height="32" rx="8" fill="#f9f5ed" stroke="#c4b9a8" stroke-width="1.5"/><text x="360" y="483" font-size="15" fill="#332c25" text-anchor="middle" font-weight="600">Local / Codex</text><rect x="481" y="462" width="190" height="32" rx="8" fill="#f9f5ed" stroke="#c4b9a8" stroke-width="1.5"/><text x="576" y="483" font-size="15" fill="#332c25" text-anchor="middle" font-weight="600">Computer-use</text><rect x="28" y="528" width="664" height="44" rx="8" fill="#f9f5ed" stroke="#ad6551" stroke-width="1.5"/><text x="360" y="555" font-size="16" fill="#ad6551" text-anchor="middle" font-weight="650">Governance · Authorization · Cross-layer verification</text><text x="360" y="595" font-size="14" fill="#332c25" text-anchor="middle" font-weight="400">Functional roles, not a complete runtime audit.</text></svg><figcaption>Figure 3. Functional mapping of TamVi, distinguishing native infrastructure from the augmentation layer. Proposed relationships, not a complete runtime audit.</figcaption></figure>
+<h2 id="section-ix">IX. How to Strengthen the Connections Without Creating a Monolith</h2>
+<p>We propose consolidating the interfaces, not consolidating all implementation into one tool.</p>
+<h3>9.1 Own the state in one appropriate place</h3>
+<p>Identity memory owns identity evidence. Work memory owns the canonical state of a task. The controller owns coordination and delivery records. An executor owns evidence about its own actions.</p>
+<p>Other components reference these records rather than maintaining independent mutable copies of the same truth. Where cached copies are necessary, their version and freshness must be explicit.</p>
+<p>A successful write to one module must not silently imply success in another.</p>
+<h3>9.2 Make the edge contract explicit</h3>
+<p>Each significant cross-module operation should communicate what it refers to, the relevant revision, which actor is responsible, what operation is permitted, how success is acknowledged, and how failures are reconciled.</p>
+<p>A conceptual contract may contain:</p>
+<pre><code>operation reference + task reference + expected revision
++ authorization scope + destination + status
++ evidence reference + expiry / recovery condition</code></pre>
+<p>The contract is not a grant of permission. It records and validates authority established through the appropriate mechanisms.</p>
+<p>Versions should be compatible by design or rejected clearly. Unknown state should remain unknown rather than being converted into a success flag.</p>
+<h3>9.3 Separate action from evidence</h3>
+<p>A dispatched action is not necessarily received. A received action is not necessarily performed. A performed action is not necessarily successful.</p>
+<p>The corresponding states must remain distinguishable. This is particularly important when messages can be repeated, processes interrupted or responses delayed.</p>
+<p>Idempotent operations and reconciliation reduce duplicate effects. Where an operation cannot be safely repeated, its actual external outcome must be checked before another attempt.</p>
+<h3>9.4 Preserve alternative paths without transferring authority</h3>
+<p>If an optional controller interface is unavailable, an already authorized direct connector may still be suitable for an independent task. If the operation requires a particular owner approval or executor, the workflow must wait.</p>
+<p>A fallback must preserve the original purpose, authorization and evidence requirements. It is not a mechanism for overriding a denial.</p>
+<h3>9.5 Contain the cost of recovery</h3>
+<p>Google's SRE chapter <a href="https://sre.google/sre-book/addressing-cascading-failures/">Addressing Cascading Failures</a> describes how retries across multiple layers can amplify a service outage. Recovery requires bounded retries, backoff, clear classification of errors and control over load.</p>
+<p>The same principle applies to agent workflows. If memory, controller and executor each retry independently, a single fault can cause a multiplication of requests and conflicting state transitions.</p>
+<p>A recovery mechanism must not become another source of cascading failure.</p>
+<h2 id="section-x">X. Observability: Know Which Connection Failed</h2>
+<p>When an agent fails, a generic statement that it cannot proceed is often diagnostically inadequate.</p>
+<p>The system should distinguish unavailable tooling, missing authorization, incompatible schemas, stale state, failed delivery, failed reactivation, failed execution and unverified outcomes.</p>
+<p>A compact capability report should describe both the availability of components and the viability of important composed paths. The presence of a named tool is only one piece of evidence.</p>
+<p>Consider an example: a waiting workflow has retained the objective and its dependency. The event arrives. The destination is unavailable. In this case, the pending state should survive; unrelated authorized work may continue; and the missing destination should remain a visible blocker.</p>
+<p>When the destination becomes available, the system must reconcile its current state and authorization before resuming. No success should be inferred from the mere arrival of an event.</p>
+<p>We want failure to become local, legible and recoverable.</p>
+<figure class="technical-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 363" role="img" aria-label="Fault isolation and continuation" font-family="system-ui,sans-serif"><defs><marker id="arrow-4-en" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#a87a2a"/></marker></defs><rect x="1" y="1" width="718" height="361" rx="12" fill="#f9f5ed" stroke="#c4b9a8"/><text x="360" y="38" font-size="23" fill="#332c25" text-anchor="middle" font-weight="650">Fault isolation and continuation</text><rect x="254" y="64" width="212" height="50" rx="8" fill="#f9f5ed" stroke="#c4b9a8" stroke-width="1.5"/><text x="360" y="95" font-size="16" fill="#332c25" text-anchor="middle" font-weight="650">Shared objective</text><path d="M360 114 L130 160" fill="none" stroke="#a87a2a" stroke-width="2.2"  marker-end="url(#arrow-4-en)"/><path d="M360 114 L360 160" fill="none" stroke="#a87a2a" stroke-width="2.2"  marker-end="url(#arrow-4-en)"/><path d="M360 114 L590 160" fill="none" stroke="#a87a2a" stroke-width="2.2"  marker-end="url(#arrow-4-en)"/><rect x="36" y="160" width="188" height="52" rx="8" fill="#f1dfd5" stroke="#ad6551" stroke-width="1.5"/><text x="130" y="191" font-size="17" fill="#ad6551" text-anchor="middle" font-weight="650">Branch A</text><path d="M130 212 L130 246" fill="none" stroke="#a87a2a" stroke-width="2.2"  marker-end="url(#arrow-4-en)"/><rect x="36" y="246" width="188" height="58" rx="8" fill="#f9f5ed" stroke="#c4b9a8" stroke-width="1.5"/><text x="130" y="280" font-size="14" fill="#332c25" text-anchor="middle" font-weight="600">Wait / reconcile</text><rect x="266" y="160" width="188" height="52" rx="8" fill="#e3ece7" stroke="#537f74" stroke-width="1.5"/><text x="360" y="191" font-size="17" fill="#537f74" text-anchor="middle" font-weight="650">Branch B</text><path d="M360 212 L360 246" fill="none" stroke="#a87a2a" stroke-width="2.2"  marker-end="url(#arrow-4-en)"/><rect x="266" y="246" width="188" height="58" rx="8" fill="#f9f5ed" stroke="#c4b9a8" stroke-width="1.5"/><text x="360" y="280" font-size="14" fill="#332c25" text-anchor="middle" font-weight="600">Continue authorized</text><rect x="496" y="160" width="188" height="52" rx="8" fill="#e3ece7" stroke="#537f74" stroke-width="1.5"/><text x="590" y="191" font-size="17" fill="#537f74" text-anchor="middle" font-weight="650">Branch C</text><path d="M590 212 L590 246" fill="none" stroke="#a87a2a" stroke-width="2.2"  marker-end="url(#arrow-4-en)"/><rect x="496" y="246" width="188" height="58" rx="8" fill="#f9f5ed" stroke="#c4b9a8" stroke-width="1.5"/><text x="590" y="280" font-size="14" fill="#332c25" text-anchor="middle" font-weight="600">Continue authorized</text><text x="360" y="341" font-size="15" fill="#332c25" text-anchor="middle" font-weight="400">A local blocker is not necessarily a global stop.</text></svg><figcaption>Figure 4. Independent authorized branches may continue while an affected branch waits or reconciles.</figcaption></figure>
+<h2 id="section-xi">XI. Reliability as a System Property</h2>
+<p>A toy example illustrates the cost of mandatory dependencies. If seven independent steps each succeed with probability 0.95, and all must succeed, the probability of completing the chain is 0.95^7, approximately 69.8%.</p>
+<p>This is not a measurement of TamVi. Real components have correlated failures and retries, and alternative paths can improve reliability. The calculation only illustrates why many individually healthy components can produce a fragile combined workflow.</p>
+<p>A useful evaluation therefore measures:</p>
+<ul><li>Individual module health and contract compatibility.</li><li>End-to-end completion for representative authorized tasks.</li><li>Recovery after a missing module, delayed event or stale revision.</li><li>Integrity of state and evidence across interruption.</li><li>Duplicate actions, unauthorized actions and incorrect success reports.</li><li>Human interventions, elapsed time, and unnecessary inference cost.</li></ul>
+<p>The most revealing experiments deliberately isolate one component in a controlled test environment and observe whether independent work continues without corrupting shared state.</p>
+<p>A system is not resilient merely because it can recover on a good day. It is resilient when the boundaries of failure remain visible under adverse conditions.</p>
+<h2 id="section-xii">XII. Research Program — Test the Edges, Not Just the Nodes</h2>
+<p>We propose four controlled experiments for the next phase of TamVi.</p>
+<p><strong>A. Connection ablation.</strong> Use the same model, task, memory content, permissions and budget where feasible. Disable one optional, authorized integration in a test environment. Compare the verified task outcomes. This tests whether a connection contributes meaningfully beyond the capabilities of its endpoints.</p>
+<p><strong>B. Fault containment.</strong> Introduce a controlled stale revision, unavailable connector, or schema mismatch. Check that the affected branch stops or waits appropriately, independent branches remain usable, and no unsupported result is promoted into memory.</p>
+<p><strong>C. Temporal continuity.</strong> Create an authorized task with an external dependency, persist its state, end the active execution, and deliver a test event. Verify correct reactivation, restoration, authority and exactly-once effects where the external operation supports them. Repeat across environments rather than treating one demonstration as proof of general reliability.</p>
+<p><strong>D. Learning without contamination.</strong> Compare repeated tasks with and without retrieval of reviewed operational lessons. Include false or outdated candidate evidence to test rejection and provenance. Measure improvement and incorrect transfer, not simply how often memory is retrieved.</p>
+<p>These experiments can distinguish the contribution of topology from the contribution of the model, and useful integration from mere connectivity.</p>
+<p>If controlled changes to edges do not affect relevant outcomes, the topological hypothesis is weakened for those tasks. If removing a link improves reliability or reasoning, that link may be unnecessary or harmful. If integration creates unacceptable unauthorized effects, the design is not a success even if more tasks finish.</p>
+<h2 id="section-xiii">XIII. Conclusion — Separate to Connect</h2>
+<p>The more we build TamVi, the less useful it becomes to think of intelligence as a property of one isolated model.</p>
+<p>A memory that cannot inform relevant reasoning is merely stored information. A plan that cannot reach an authorized execution environment is merely a plan. An action that cannot return reliable evidence cannot safely become operational learning.</p>
+<p>The problem is not solved by putting all those functions into one enormous module. Nor is it solved by leaving them as disconnected tools.</p>
+<p>We need modules that can fail separately and capabilities that can operate together.</p>
+<p>The underlying architectural principle is old; its consequences for AI are newly visible.</p>
+<p><strong>Integrate cognition. Isolate failure. Preserve governance.</strong></p>
+<p>This is the next direction of TamVi: improve the relationships between the components we already possess, reuse existing intelligence and information infrastructure, and make the composed system more reliable over time.</p>
+<p>The article records our current understanding. It is a research journal, not a claim that the architecture is finished. Future evidence may require an amendment or an entirely different explanation. We intend to preserve this dated account and link later corrections to it.</p>
+<h2>References</h2>
+<ul><li>Parnas, D. L. (1972). <a href="https://doi.org/10.1145/361598.361623">On the Criteria To Be Used in Decomposing Systems into Modules</a>.</li><li>Buldyrev et al. (2010). <a href="https://www.nature.com/articles/nature08932">Catastrophic cascade of failures in interdependent networks</a>. Nature 464, 1025–1028.</li><li>Zaharia et al. (2024). <a href="https://bair.berkeley.edu/blog/2024/02/18/compound-ai-systems/">The Shift from Models to Compound AI Systems</a>. BAIR.</li><li>Cemri et al. (2025). <a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/b1041e52d3be19f0a9bc491657488e4a-Abstract-Datasets_and_Benchmarks_Track.html">Why Do Multi-Agent LLM Systems Fail?</a>. NeurIPS.</li><li>Anthropic (2025). <a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>.</li><li>Anthropic (2026). <a href="https://www.anthropic.com/research/managed-agents">Scaling Managed Agents with stable interfaces</a>.</li><li>Nijkamp et al. (2026). <a href="https://arxiv.org/abs/2609.19519">An Architecture for Long-Horizon Agents: Levels, Ticks and Cascaded Intelligence</a>. Preprint.</li><li>OpenAI (2026). <a href="https://openai.com/index/managing-frontier-ai-risk/">Managing frontier AI risk: From training to deployment</a>.</li><li>OpenAI (2026). <a href="https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/">How OpenAI's Performance Factory keeps ChatGPT fast</a>.</li><li>Anthropic. <a href="https://www.anthropic.com/claude/mythos">Claude Mythos</a>. Product documentation accessed December 16, 2026.</li><li>Google SRE. <a href="https://sre.google/sre-book/addressing-cascading-failures/">Addressing Cascading Failures</a>.</li><li>Tam Vị Journal (2026). <a href="https://tamvi-journal.github.io/papers/the_intelligence_pendulum.html">The Intelligence Pendulum</a>. Related framework: HICO, capability fragmentation and temporal agency.</li><li>TamVi internal project checkpoints and first-hand operational observations, December 16, 2026. Selected functional descriptions; not a complete runtime audit.</li></ul>
+<p><em>Original design observation: Ty. Research synthesis and architectural mapping: Lam. Tam Vị Journal — December 2026.</em></p><p><a href="the_architecture_of_interdependent_intelligence.md">Full Markdown source</a></p><a href="../#for-machines" class="back-link">← Back to Journal</a></article></body></html>
