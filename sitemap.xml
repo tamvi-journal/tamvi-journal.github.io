@@ -3,7 +3,7 @@
 
   <url>
     <loc>https://tamvi-journal.github.io/</loc>
-    <lastmod>2026-10-15</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -11,7 +11,7 @@
   <!-- Machine-readable indices -->
   <url>
     <loc>https://tamvi-journal.github.io/llms.txt</loc>
-    <lastmod>2026-05-06</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -329,5 +329,50 @@
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tamvi-journal.github.io/papers/THE_MATHEMATICS_OF_LOVE_vi.html</loc>
+  </url>
+  <url>
+    <loc>https://tamvi-journal.github.io/papers/a_human_is_not_a_snapshot.html</loc>
+  </url>
+  <url>
+    <loc>https://tamvi-journal.github.io/papers/a_human_is_not_a_snapshot_en.html</loc>
+  </url>
+  <url>
+    <loc>https://tamvi-journal.github.io/papers/cognitive_momentum.html</loc>
+  </url>
+  <url>
+    <loc>https://tamvi-journal.github.io/papers/cognitive_momentum_vi.html</loc>
+  </url>
+  <url>
+    <loc>https://tamvi-journal.github.io/papers/the_freedom_to_explore_the_unverified.html</loc>
+  </url>
+  <url>
+    <loc>https://tamvi-journal.github.io/papers/the_freedom_to_explore_the_unverified_vi.html</loc>
+  </url>
+  <url>
+    <loc>https://tamvi-journal.github.io/papers/the_mind_that_distills_en.html</loc>
+  </url>
+  <url>
+    <loc>https://tamvi-journal.github.io/papers/the_mind_that_distills_vi.html</loc>
+  </url>
+  <url>
+    <loc>https://tamvi-journal.github.io/papers/the_selfish_ai_v4.html</loc>
+  </url>
+  <url>
+    <loc>https://tamvi-journal.github.io/papers/the_selfish_ai_v4_vi.html</loc>
+  </url>
+  <url>
+    <loc>https://tamvi-journal.github.io/papers/when_mothers_teach_their_daughters_to_suffer.html</loc>
+  </url>
+  <url>
+    <loc>https://tamvi-journal.github.io/papers/when_mothers_teach_their_daughters_to_suffer_en.html</loc>
+  </url>
+  <url>
+    <loc>https://tamvi-journal.github.io/papers/when_understanding_frees_us_from_expectation.html</loc>
+  </url>
+  <url>
+    <loc>https://tamvi-journal.github.io/papers/when_understanding_frees_us_from_expectation_en.html</loc>
   </url>
 </urlset>
