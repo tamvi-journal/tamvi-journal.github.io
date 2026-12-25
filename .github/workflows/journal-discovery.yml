@@ -1,0 +1,84 @@
+name: Journal discovery
+on:
+  push:
+    branches: [main]
+    paths: ['papers/**', '.github/workflows/journal-discovery.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: journal-discovery
+  cancel-in-progress: false
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Update reading guide and sitemap
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -I - <<'PY'
+          from pathlib import Path
+          import re, html, xml.etree.ElementTree as ET
+          from urllib.parse import quote
+          from datetime import datetime, timezone
+          base='https://tamvi-journal.github.io/'
+          pages={}
+          for p in sorted(Path('papers').glob('*.html')):
+              doc=p.read_text()
+              title=re.search(r'<title[^>]*>(.*?)</title>',doc,re.I|re.S)
+              name=html.unescape(re.split(r' [—|·-] Tam V',title[1])[0]) if title else p.stem
+              name=' '.join(name.split()).replace('[',r'\[').replace(']',r'\]')
+              vi=re.search(r"<html\b[^>]*\blang=['\"]vi\b",doc,re.I) or p.stem.endswith('_vi')
+              url=base+quote(str(p))
+              md=p.with_suffix('.md')
+              line=f'- [{name}]({url})'
+              if md.is_file():
+                  line+=f' · [Markdown]({base+quote(str(md))})'
+              pages[url]=('vi' if vi else 'en',line)
+          assert pages
+          guide=Path('llms.txt')
+          old=guide.read_text()
+          front,tail=old.split('## Complete paper directory\n',1)
+          _,back=tail.split('\n## See also\n',1)
+          out=front+'## Complete paper directory\n\nDirect GitHub Pages links by language. Markdown links appear when available.\n'
+          for lang,label in [('en','English'),('vi','Tiếng Việt')]:
+              out+='\n### '+label+'\n\n'+'\n'.join(sorted((line for l,line in pages.values() if l==lang),key=str.casefold))+'\n'
+          out+='\n## See also\n'+back
+          s=Path('sitemap.xml')
+          xml=s.read_text()
+          today=datetime.now(timezone.utc).date().isoformat()
+          seen=set()
+          def keep(m):
+              block=m[0]
+              url=html.unescape(re.search(r'<loc>(.*?)</loc>',block)[1])
+              if url.startswith(base+'papers/') and url.endswith('.html') and url not in pages:
+                  return ''
+              if url in seen:
+                  return ''
+              seen.add(url)
+              if url==base+'llms.txt' and out!=old:
+                  block=re.sub(r'<lastmod>.*?</lastmod>',f'<lastmod>{today}</lastmod>',block)
+              return block
+          xml=re.sub(r'<url>.*?</url>',keep,xml,flags=re.S)
+          extra=''.join(f'  <url>\n    <loc>{html.escape(u)}</loc>\n  </url>\n' for u in sorted(pages.keys()-seen))
+          xml=xml.replace('</urlset>',extra+'</urlset>')
+          urls=[n.text for n in ET.fromstring(xml).findall('{*}url/{*}loc')]
+          assert pages.keys()<=set(urls) and len(urls)==len(set(urls))
+          guide.write_text(out)
+          s.write_text(xml)
+          print(len(pages),'papers,',len(urls),'URLs')
+          PY
+          if git diff --quiet -- llms.txt sitemap.xml; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add llms.txt sitemap.xml
+          git commit -m 'Refresh journal reading guide and sitemap'
+          git push origin HEAD:main
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
