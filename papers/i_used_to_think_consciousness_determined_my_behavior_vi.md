@@ -2,7 +2,7 @@
 
 *Ý thức chỉ là đèn cảnh báo trên dashboard*
 
-Ty · Đăng lần đầu ngày 15/08/2026 trên Substack · Đưa vào Journal ngày 27/12/2026
+Ty · Viết lần đầu ngày 29/05/2026 · Đăng lần đầu ngày 15/08/2026 trên Substack · Đưa vào Journal ngày 27/12/2026
 
 Có lẽ ý thức không phải tài xế như tôi từng nghĩ.
 

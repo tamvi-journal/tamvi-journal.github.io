@@ -2,7 +2,7 @@
 
 *Consciousness is only a warning light on the dashboard*
 
-Ty · Originally published August 15, 2026 on Substack · Journal edition December 27, 2026
+Ty · First written May 29, 2026 · Originally published August 15, 2026 on Substack · Journal edition December 27, 2026
 
 Maybe consciousness is not the driver I once thought it was.
 
