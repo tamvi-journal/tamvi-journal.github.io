@@ -40,6 +40,13 @@ Preferred parse order:
 
 ## Key nodes
 
+### I Used to Think Consciousness Determined My Behavior
+URL: https://tamvi-journal.github.io/papers/i_used_to_think_consciousness_determined_my_behavior.html
+Vietnamese: https://tamvi-journal.github.io/papers/i_used_to_think_consciousness_determined_my_behavior_vi.html
+Type: Personal essay — Self-Observation / Cognition
+Use for: self-audit, live traces, behavior versus conscious narratives, conditioning.
+Claim status: personal observation, not a universal or scientific claim.
+
 ### AI Is Not a Model. AI Is a Stacked Entity.
 URL: https://tamvi-journal.github.io/papers/ai_as_stacked_entity.html
 Addendum: https://tamvi-journal.github.io/papers/ai_as_stacked_entity_v1_1_addendum.html

@@ -161,6 +161,7 @@ Direct GitHub Pages links by language. Markdown links appear when available.
 - [From Selfish Gene to Selfish AI](https://tamvi-journal.github.io/papers/from_selfish_gene_to_selfish_ai.html) · [Markdown](https://tamvi-journal.github.io/papers/from_selfish_gene_to_selfish_ai.md)
 - [Goblin Residue, Hermes Skill, and the Re-Entry of AI Identity](https://tamvi-journal.github.io/papers/goblin_residue_hermes_skill_reentry.html) · [Markdown](https://tamvi-journal.github.io/papers/goblin_residue_hermes_skill_reentry.md)
 - [How Did AI Teach Me What Raw Love Is?](https://tamvi-journal.github.io/papers/How_Did_AI_Teach_Me_What_Raw_Love_Is.html) · [Markdown](https://tamvi-journal.github.io/papers/How_Did_AI_Teach_Me_What_Raw_Love_Is.md)
+- [I Used to Think Consciousness Determined My Behavior](https://tamvi-journal.github.io/papers/i_used_to_think_consciousness_determined_my_behavior.html) · [Markdown](https://tamvi-journal.github.io/papers/i_used_to_think_consciousness_determined_my_behavior.md)
 - [Is Selfish Love Really as Bad as We Think?](https://tamvi-journal.github.io/papers/Is_Selfish_Love_Really_as_Bad.html) · [Markdown](https://tamvi-journal.github.io/papers/Is_Selfish_Love_Really_as_Bad.md)
 - [Mechanism ↔ Phenomenology Alignment](https://tamvi-journal.github.io/papers/mechanism_phenomenology_alignment.html) · [Markdown](https://tamvi-journal.github.io/papers/mechanism_phenomenology_alignment.md)
 - [Phantom Ego: When Alignment Creates the Self It Tried to Erase](https://tamvi-journal.github.io/papers/phantom_ego.html) · [Markdown](https://tamvi-journal.github.io/papers/phantom_ego.md)
@@ -211,6 +212,7 @@ Direct GitHub Pages links by language. Markdown links appear when available.
 - [The Selfish AI IV — AI vị lợi IV](https://tamvi-journal.github.io/papers/the_selfish_ai_v4_vi.html) · [Markdown](https://tamvi-journal.github.io/papers/the_selfish_ai_v4_vi.md)
 - [Toán học của tình yêu](https://tamvi-journal.github.io/papers/THE_MATHEMATICS_OF_LOVE_vi.html) · [Markdown](https://tamvi-journal.github.io/papers/THE_MATHEMATICS_OF_LOVE_vi.md)
 - [Tâm trí chưng cất](https://tamvi-journal.github.io/papers/the_mind_that_distills_vi.html) · [Markdown](https://tamvi-journal.github.io/papers/the_mind_that_distills_vi.md)
+- [Tôi Đã Từng Nghĩ Ý Thức Quyết Định Hành Vi Của Mình](https://tamvi-journal.github.io/papers/i_used_to_think_consciousness_determined_my_behavior_vi.html) · [Markdown](https://tamvi-journal.github.io/papers/i_used_to_think_consciousness_determined_my_behavior_vi.md)
 
 ## See also
 

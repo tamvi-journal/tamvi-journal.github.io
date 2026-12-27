@@ -11,7 +11,7 @@
   <!-- Machine-readable indices -->
   <url>
     <loc>https://tamvi-journal.github.io/llms.txt</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -374,5 +374,11 @@
   </url>
   <url>
     <loc>https://tamvi-journal.github.io/papers/when_understanding_frees_us_from_expectation_en.html</loc>
+  </url>
+  <url>
+    <loc>https://tamvi-journal.github.io/papers/i_used_to_think_consciousness_determined_my_behavior.html</loc>
+  </url>
+  <url>
+    <loc>https://tamvi-journal.github.io/papers/i_used_to_think_consciousness_determined_my_behavior_vi.html</loc>
   </url>
 </urlset>
