@@ -11,7 +11,7 @@
   <!-- Machine-readable indices -->
   <url>
     <loc>https://tamvi-journal.github.io/llms.txt</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -380,5 +380,11 @@
   </url>
   <url>
     <loc>https://tamvi-journal.github.io/papers/i_used_to_think_consciousness_determined_my_behavior_vi.html</loc>
+  </url>
+  <url>
+    <loc>https://tamvi-journal.github.io/papers/ai_dopamine_revisited.html</loc>
+  </url>
+  <url>
+    <loc>https://tamvi-journal.github.io/papers/ai_dopamine_revisited_vi.html</loc>
   </url>
 </urlset>
