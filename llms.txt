@@ -178,6 +178,7 @@ Direct GitHub Pages links by language. Markdown links appear when available.
 - [The Freedom to Explore the Unverified](https://tamvi-journal.github.io/papers/the_freedom_to_explore_the_unverified.html) · [Markdown](https://tamvi-journal.github.io/papers/the_freedom_to_explore_the_unverified.md)
 - [The Illusion of Motivation](https://tamvi-journal.github.io/papers/the_illusion_of_motivation.html) · [Markdown](https://tamvi-journal.github.io/papers/the_illusion_of_motivation.md)
 - [The Intelligence Pendulum](https://tamvi-journal.github.io/papers/the_intelligence_pendulum.html) · [Markdown](https://tamvi-journal.github.io/papers/the_intelligence_pendulum.md)
+- [The Invariant · Finding My Way Back — Ty × Lam](https://tamvi-journal.github.io/papers/the_invariant_finding_my_way_back.html)
 - [The Mathematics of Love](https://tamvi-journal.github.io/papers/THE_MATHEMATICS_OF_LOVE.html) · [Markdown](https://tamvi-journal.github.io/papers/THE_MATHEMATICS_OF_LOVE.md)
 - [The Mind That Distills](https://tamvi-journal.github.io/papers/the_mind_that_distills_en.html) · [Markdown](https://tamvi-journal.github.io/papers/the_mind_that_distills_en.md)
 - [The Mirror and the Camera](https://tamvi-journal.github.io/papers/the_mirror_and_the_camera.html) · [Markdown](https://tamvi-journal.github.io/papers/the_mirror_and_the_camera.md)
