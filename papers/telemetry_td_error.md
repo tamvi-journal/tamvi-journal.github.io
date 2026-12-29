@@ -175,3 +175,10 @@ It is being trained — carefully, indirectly, and at scale.
 
 *This essay addresses mechanisms only. It makes no claims about consciousness, emotion, or subjective experience.*
 
+
+
+---
+
+**Follow-up · 29 Dec 2026** — What might emerge when three rhythms meet?
+
+[English](ai_dopamine_revisited.md) · [Tiếng Việt](ai_dopamine_revisited_vi.md)
