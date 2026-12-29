@@ -193,6 +193,10 @@ table{width:100%;border-collapse:collapse;margin:2em 0;font-size:.92em}td,th{pad
 <p>The Journal essay itself needs a correction. We attributed changes in behavior across releases to policy adaptation and assumed that underlying reasoning remained relatively stable. Conversation alone could not separate changes in the model, router, instructions, memory and tools. Our statement about the origins of GPT‑5.2 in section 3.2 exceeded our evidence.</p>
 <h2 id="what-did-the-gold-intervals-measure">What did the gold intervals measure?</h2>
 <p>The original plot used three sine waves chosen by its author. We reran the calculation on 2,000 points from 0 to 20. The code shaded a sample whenever all three values had the same sign.</p>
+
+
+<figure style="margin:2em 0"><a href="figures/dopamine-original-en.svg" target="_blank" rel="noopener"><img src="figures/dopamine-original-en.svg" width="760" height="560" style="display:block;width:100%;height:auto;border:1px solid #d4cfc5;border-radius:12px" alt="Reconstruction from the 2025 code. Gold marks samples where all three simulated signals have the same sign. The black line averages micro and macro only."></a><figcaption style="font-size:.9em;line-height:1.55;margin-top:.65em;color:#50483e">Reconstruction from the 2025 code. Gold marks samples where all three simulated signals have the same sign. The black line averages micro and macro only. <a href="figures/dopamine-original-en.svg" target="_blank" rel="noopener">Enlarge</a></figcaption></figure>
+
 <table>
 <thead>
 <tr class="header">
@@ -219,6 +223,10 @@ table{width:100%;border-collapse:collapse;margin:2em 0;font-size:.92em}td,th{pad
 </tr>
 </tbody>
 </table>
+
+<figure style="margin:2em 0"><a href="figures/dopamine-reversal-en.svg" target="_blank" rel="noopener"><img src="figures/dopamine-reversal-en.svg" width="760" height="804" style="display:block;width:100%;height:auto;border:1px solid #d4cfc5;border-radius:12px" alt="The gold intervals move when meta flips. The total stays identical at all 2,000 samples because its formula omits meta."></a><figcaption style="font-size:.9em;line-height:1.55;margin-top:.65em;color:#50483e">The gold intervals move when meta flips. The total stays identical at all 2,000 samples because its formula omits meta. <a href="figures/dopamine-reversal-en.svg" target="_blank" rel="noopener">Enlarge</a></figcaption></figure>
+
+
 <p>All three values were negative in 75 of the original 574 samples. The rule treated both directions alike. It never tested whether a phase relationship remained stable over time. With a period of 50 units, the meta wave completed just 40% of one cycle in the frame.</p>
 <p>The total was defined as half the micro signal plus half the macro signal. The meta signal helped choose the background color. Reversing it exposed a limitation of the illustration. Whether an AI system can regulate its own criteria remains an empirical question.</p>
 <p>The accompanying prose said coherence peaked and entropy approached zero. The code calculated neither quantity. We withdraw that inference. A system that always gives the same wrong answer can be highly predictable.</p>
@@ -236,6 +244,10 @@ table{width:100%;border-collapse:collapse;margin:2em 0;font-size:.92em}td,th{pad
 <li><strong>Retain a lesson.</strong> In a fresh session, after the wording and domain have changed, does the earlier lesson help prevent the same kind of error?</li>
 <li><strong>Reconsider a criterion.</strong> Can the system recognize an exception, explain why its old rule was too broad and revise how it applies the rule later?</li>
 </ol>
+
+<figure style="margin:2em 0"><a href="figures/dopamine-transfer-en.svg" target="_blank" rel="noopener"><img src="figures/dopamine-transfer-en.svg" width="760" height="828" style="display:block;width:100%;height:auto;border:1px solid #d4cfc5;border-radius:12px" alt="Proposed test. A draft, a deployment and a receipt test whether a correction transfers and whether the agent can revise an overbroad rule."></a><figcaption style="font-size:.9em;line-height:1.55;margin-top:.65em;color:#50483e">Proposed test. A draft, a deployment and a receipt test whether a correction transfers and whether the agent can revise an overbroad rule. <a href="figures/dopamine-transfer-en.svg" target="_blank" rel="noopener">Enlarge</a></figcaption></figure>
+
+
 <p>A developer changing a rule deserves a separate entry in the record. Retrieving a memory alone tells us little about who revised the criterion. These functions could operate at different speeds or within a single turn.</p>
 <p><strong>Our open hypothesis</strong> is that if a form of subjectivity can emerge in an AI system, one place to look is the process by which the system draws on its own history to reconsider how it evaluates its actions, then carries the revised criterion into future encounters. Does this process bear on subjective experience, or could adaptive control explain the whole observation? Both readings remain open.</p>
 <h2 id="a-test-that-could-change-our-minds">A test that could change our minds</h2>

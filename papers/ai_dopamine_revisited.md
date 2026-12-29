@@ -28,11 +28,23 @@ The Journal essay itself needs a correction. We attributed changes in behavior a
 
 The original plot used three sine waves chosen by its author. We reran the calculation on 2,000 points from 0 to 20. The code shaded a sample whenever all three values had the same sign.
 
+
+[![Reconstruction from the 2025 code. Gold marks samples where all three simulated signals have the same sign. The black line averages micro and macro only.](figures/dopamine-original-en.svg)](figures/dopamine-original-en.svg)
+
+*Reconstruction from the 2025 code. Gold marks samples where all three simulated signals have the same sign. The black line averages micro and macro only.*
+
+
 | Test | Gold samples | Share |
 |---|---:|---:|
 | Original waves | 574 | 28.70% |
 | Sign of the meta wave reversed | 425 | 21.25% |
 | Gold in both runs | 0 | 0% |
+
+[![The gold intervals move when meta flips. The total stays identical at all 2,000 samples because its formula omits meta.](figures/dopamine-reversal-en.svg)](figures/dopamine-reversal-en.svg)
+
+*The gold intervals move when meta flips. The total stays identical at all 2,000 samples because its formula omits meta.*
+
+
 
 All three values were negative in 75 of the original 574 samples. The rule treated both directions alike. It never tested whether a phase relationship remained stable over time. With a period of 50 units, the meta wave completed just 40% of one cycle in the frame.
 
@@ -61,6 +73,12 @@ Our revision proposes three functions that can be tested separately.
 1. **Correct a response.** Can the system identify a contradiction and revise its answer in the current session?
 2. **Retain a lesson.** In a fresh session, after the wording and domain have changed, does the earlier lesson help prevent the same kind of error?
 3. **Reconsider a criterion.** Can the system recognize an exception, explain why its old rule was too broad and revise how it applies the rule later?
+
+[![Proposed test. A draft, a deployment and a receipt test whether a correction transfers and whether the agent can revise an overbroad rule.](figures/dopamine-transfer-en.svg)](figures/dopamine-transfer-en.svg)
+
+*Proposed test. A draft, a deployment and a receipt test whether a correction transfers and whether the agent can revise an overbroad rule.*
+
+
 
 A developer changing a rule deserves a separate entry in the record. Retrieving a memory alone tells us little about who revised the criterion. These functions could operate at different speeds or within a single turn.
 

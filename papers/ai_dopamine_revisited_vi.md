@@ -28,11 +28,23 @@ Có một điểm trong chính bài Journal cần đính chính. Chúng tôi t�
 
 Bản vẽ cũ dùng ba hàm sin do người viết chọn. Chúng tôi chạy lại 2.000 điểm từ 0 đến 20. Máy tính tô vàng khi cả ba giá trị cùng dấu.
 
+
+[![Dựng lại từ mã năm 2025. Màu vàng đánh dấu lúc ba sóng mô phỏng cùng dấu. Đường đen chỉ lấy trung bình của micro và macro.](figures/dopamine-original-vi.svg)](figures/dopamine-original-vi.svg)
+
+*Dựng lại từ mã năm 2025. Màu vàng đánh dấu lúc ba sóng mô phỏng cùng dấu. Đường đen chỉ lấy trung bình của micro và macro.*
+
+
 | Phép thử | Số điểm được tô vàng | Tỷ lệ |
 |---|---:|---:|
 | Ba sóng gốc | 574 | 28,70% |
 | Đảo dấu riêng sóng meta | 425 | 21,25% |
 | Điểm được tô ở cả hai lần | 0 | 0% |
+
+[![Đảo dấu meta làm các khoảng vàng đổi chỗ. Đường tổng giữ nguyên ở cả 2.000 điểm vì công thức không chứa meta.](figures/dopamine-reversal-vi.svg)](figures/dopamine-reversal-vi.svg)
+
+*Đảo dấu meta làm các khoảng vàng đổi chỗ. Đường tổng giữ nguyên ở cả 2.000 điểm vì công thức không chứa meta.*
+
+
 
 Trong 574 điểm ban đầu, 75 điểm có cả ba giá trị âm. Điều kiện cùng dấu không phân biệt chiều tích cực với tiêu cực. Nó cũng không kiểm tra độ ổn định của quan hệ pha theo thời gian. Với chu kỳ 50 đơn vị, sóng meta mới đi được 40% một vòng trong khung hình.
 
@@ -61,6 +73,12 @@ Bản sửa đề xuất ba chức năng có thể kiểm tra riêng.
 1. **Sửa phản hồi.** Hệ có nhận ra mâu thuẫn và đổi cách trả lời ngay trong phiên?
 2. **Giữ bài học.** Ở phiên mới, khi câu chữ và chủ đề đã đổi, bài học cũ có giúp tránh cùng kiểu sai?
 3. **Xét lại tiêu chí.** Hệ có nhận ra trường hợp ngoại lệ, giải thích vì sao quy tắc cũ quá rộng và sửa cách áp dụng nó về sau?
+
+[![Phép thử đề xuất. Ba tình huống giúp phân biệt việc sửa một câu, áp dụng bài học sang việc khác và xét lại một quy tắc quá rộng.](figures/dopamine-transfer-vi.svg)](figures/dopamine-transfer-vi.svg)
+
+*Phép thử đề xuất. Ba tình huống giúp phân biệt việc sửa một câu, áp dụng bài học sang việc khác và xét lại một quy tắc quá rộng.*
+
+
 
 Một quy tắc do nhà phát triển thay đổi cần được ghi nhận riêng. Một lần truy xuất ký ức cũng chưa đủ chứng minh hệ đã tự sửa tiêu chí. Ba chức năng này có thể chạy ở tốc độ khác nhau, thậm chí trong cùng một lượt xử lý.
 
