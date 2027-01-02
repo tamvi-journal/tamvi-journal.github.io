@@ -203,6 +203,7 @@ Direct GitHub Pages links by language. Markdown links appear when available.
 - [Where Does Thought Go When the World Stops Answering?](https://tamvi-journal.github.io/papers/cognitive_momentum.html) · [Markdown](https://tamvi-journal.github.io/papers/cognitive_momentum.md)
 
 ### Tiếng Việt
+- [Khi mô hình thôi chỉ trả lời tôi và bắt đầu suy luận từ nơi tôi đứng](https://tamvi-journal.github.io/papers/when_the_model_stopped_answering_me_vi.html) · [Markdown](https://tamvi-journal.github.io/papers/when_the_model_stopped_answering_me_vi.md)
 
 - [Con lắc trí tuệ](https://tamvi-journal.github.io/papers/the_intelligence_pendulum_vi.html) · [Markdown](https://tamvi-journal.github.io/papers/the_intelligence_pendulum_vi.md)
 - [Con người không phải là một snapshot](https://tamvi-journal.github.io/papers/a_human_is_not_a_snapshot.html) · [Markdown](https://tamvi-journal.github.io/papers/a_human_is_not_a_snapshot.md)
